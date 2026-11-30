@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starter Kit Data Satelit NASA Gratis untuk Indonesia — Panduan Zul Labs</title>
+  <meta name="description" content="Kumpulan dataset satelit NASA 100% gratis (Black Marble, FIRMS, POWER), 3 skrip Python siap jalan di Google Colab, dan pelatihan resmi gratis NASA ARSET bersertifikat dari @zullabs.id." />
+  <link rel="canonical" href="https://zullabs.co.id/nasa/" />
+  <meta name="theme-color" content="#030711" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zullabs.co.id/nasa/" />
+  <meta property="og:title" content="Starter Kit Data Satelit NASA Gratis untuk Indonesia — Zul Labs" />
+  <meta property="og:description" content="4 dataset terbuka resmi, 3 skrip Python Google Colab (Black Marble, FIRMS DBSCAN, POWER PLTS), dan pelatihan gratis NASA ARSET bersertifikat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030711;
+      --card: rgba(11, 20, 38, 0.84);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --card-border-hover: rgba(0, 229, 199, 0.48);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --teal: #00e5c7;
+      --teal-soft: rgba(0, 229, 199, 0.12);
+      --amber: #ff9e4a;
+      --amber-soft: rgba(255, 158, 74, 0.12);
+      --yellow: #facc15;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 500px at 82% -10%, rgba(0, 229, 199, 0.12), transparent 60%),
+        radial-gradient(700px 420px at 8% 14%, rgba(250, 204, 21, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .grid-bg {
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px; pointer-events: none; z-index: -1;
+      mask-image: radial-gradient(circle at 50% 25%, #000 20%, transparent 80%);
+    }
+    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(3, 7, 17, 0.82); border-bottom: 1px solid var(--card-border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Archivo Black', sans-serif; letter-spacing: 0.04em; font-size: 15px; }
+    .brand-dot { color: var(--teal); }
+    .ig-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--card-border); background: rgba(255, 255, 255, 0.03);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--teal);
+    }
+    .hero { padding: 44px 0 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: var(--teal-soft); border: 1px solid rgba(0, 229, 199, 0.28); color: var(--teal);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+    h1 { font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 5.5vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h1 .accent { background: linear-gradient(95deg, #facc15 0%, #00e5c7 60%, #ff9e4a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 700px; margin-bottom: 22px; }
+    .note {
+      border-left: 3px solid var(--amber); background: rgba(255, 158, 74, 0.07);
+      padding: 14px 18px; border-radius: 0 12px 12px 0; font-size: 14px; color: #dbeafe; margin: 18px 0 28px;
+    }
+    section { margin: 36px 0; }
+    h2 { font-family: 'Archivo Black', sans-serif; font-size: 21px; letter-spacing: -0.01em; margin-bottom: 14px; color: #fff; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+      padding: 20px 22px; transition: border-color .2s;
+    }
+    .card:hover { border-color: var(--card-border-hover); }
+    .badge {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+      background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(255, 158, 74, 0.3);
+    }
+    .badge.teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(0, 229, 199, 0.3); }
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .links { display: flex; flex-direction: column; gap: 6px; }
+    .link-btn { color: var(--teal); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+    .link-btn:hover { text-decoration: underline; }
+    .code-box {
+      background: #060b16; border: 1px solid var(--card-border); border-radius: 14px;
+      margin-bottom: 18px; overflow: hidden;
+    }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--card-border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #cbd5e1;
+    }
+    .copy-btn {
+      cursor: pointer; border: 1px solid rgba(0, 229, 199, 0.4); background: var(--teal-soft);
+      color: var(--teal); border-radius: 8px; padding: 5px 11px; font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 700;
+    }
+    .copy-btn:hover { background: rgba(0, 229, 199, 0.22); }
+    pre {
+      padding: 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px; line-height: 1.55; color: #e2e8f0;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(0, 229, 199, 0.12), rgba(255, 158, 74, 0.09));
+      border: 1px solid rgba(0, 229, 199, 0.32); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+      background: var(--teal); color: #031018; font-weight: 700; font-size: 14px;
+    }
+    footer {
+      margin: 44px 0 60px; padding-top: 22px; border-top: 1px solid var(--card-border);
+      font-size: 13px; color: var(--dim);
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="https://zullabs.co.id/">ZUL LABS<span class="brand-dot">.</span></a>
+      <a class="ig-pill" href="https://www.instagram.com/zullabs.id/" target="_blank" rel="noopener">@zullabs.id</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>STARTER KIT GRATIS · 100% OPEN DATA INDONESIA</div>
+      <h1>Data Satelit <span class="accent">NASA Gratis</span> untuk Proyek AI &amp; Indonesia</h1>
+      <p class="lead">
+        Seluruh tautan dataset terbuka resmi NASA, peta bangunan publik, 3 skrip starter Python (siap jalan di Google Colab gratis), serta jalur pelatihan resmi gratis <strong>NASA ARSET</strong> bersertifikat — disusun oleh <strong>Zulhendra (@zullabs.id)</strong>.
+      </p>
+      <div class="note">
+        <strong>Catatan transparansi:</strong> Halaman ini memisahkan secara jujur antara <strong>1 karya nyata tim kami (TERANG — Juara 1 · Stream Distribusi &amp; Niaga · Risk Award 2026 PLN)</strong> dan <strong>2 contoh eksperimen terbuka</strong> untuk kamu coba sendiri. Seluruh skrip di bawah adalah contoh edukasi publik baru (bukan kode sumber internal TERANG dan bebas data internal PLN). Tidak ada afiliasi maupun sponsor resmi dari NASA.
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Dataset Terbuka Resmi (100% Gratis)</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="badge teal">CAHAYA MALAM</span>
+          <h3>NASA Black Marble / VIIRS</h3>
+          <p>Citra cahaya malam bumi untuk memetakan akses elektrifikasi, aktivitas wilayah, dan area minim cahaya.</p>
+          <div class="links">
+            <a class="link-btn" href="https://blackmarble.gsfc.nasa.gov/" target="_blank" rel="noopener">Portal NASA Black Marble →</a>
+            <a class="link-btn" href="https://earthobservatory.nasa.gov/features/NightLights" target="_blank" rel="noopener">NASA Earth Observatory Night Lights →</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">KARHUTLA · REAL-TIME</span>
+          <h3>NASA FIRMS (NOAA-20 VIIRS)</h3>
+          <p>Deteksi titik panas kebakaran hutan &amp; lahan hampir real-time dalam ±3 jam — tersedia CSV publik 7 hari tanpa API key.</p>
+          <div class="links">
+            <a class="link-btn" href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">Portal NASA FIRMS →</a>
+            <a class="link-btn" href="https://firms.modaps.eosdis.nasa.gov/active_fire/" target="_blank" rel="noopener">Unduh CSV 24j / 7 Hari Resmi →</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">ENERGI SURYA · TANPA API KEY</span>
+          <h3>NASA POWER API</h3>
+          <p>Data radiasi surya (kWh/m²/hari), suhu, dan klimatologi historis lewat REST API gratis tanpa perlu mendaftar kunci API.</p>
+          <div class="links">
+            <a class="link-btn" href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">Portal NASA POWER →</a>
+            <a class="link-btn" href="https://power.larc.nasa.gov/docs/services/api/" target="_blank" rel="noopener">Dokumentasi REST API →</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge teal">BUKAN DATA NASA</span>
+          <h3>Peta Bangunan Terbuka</h3>
+          <p>Jejak atap bangunan publik berbasis AI untuk ditumpangkan dengan citra cahaya malam satelit.</p>
+          <div class="links">
+            <a class="link-btn" href="https://sites.research.google/open-buildings/" target="_blank" rel="noopener">Google Open Buildings →</a>
+            <a class="link-btn" href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Tiga Skrip Python Starter (Jalan di Google Colab Gratis)</h2>
+      <p class="lead" style="margin-bottom:16px;">Buka <a href="https://colab.research.google.com/" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">colab.research.google.com</a>, buat notebook baru, lalu tempel salah satu skrip di bawah ini:</p>
+
+      <div class="code-box">
+        <div class="code-head">
+          <span>01 · gibs_nightlight.py — Unduh Cahaya Malam Indonesia (NASA GIBS WMS)</span>
+          <button class="copy-btn" onclick="copyCode('c1', this)">Salin Kode</button>
+        </div>
+        <pre id="c1">import requests
+from PIL import Image
+from io import BytesIO
+import matplotlib.pyplot as plt
+
+wms_url = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi"
+params = {
+    "SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": "1.3.0",
+    "LAYERS": "VIIRS_Black_Marble", "CRS": "EPSG:4326",
+    "BBOX": "-11.0,95.0,6.0,141.0", "WIDTH": 1400, "HEIGHT": 600,
+    "FORMAT": "image/jpeg"
+}
+img = Image.open(BytesIO(requests.get(wms_url, params=params, timeout=30).content))
+plt.figure(figsize=(12, 5))
+plt.imshow(img); plt.axis("off")
+plt.title("Indonesia Malam Hari — NASA Black Marble (VIIRS)")
+plt.show()</pre>
+      </div>
+
+      <div class="code-box">
+        <div class="code-head">
+          <span>02 · firms_dbscan_indo.py — Eksperimen Klaster Titik Api Karhutla Indonesia</span>
+          <button class="copy-btn" onclick="copyCode('c2', this)">Salin Kode</button>
+        </div>
+        <pre id="c2">import pandas as pd
+from sklearn.cluster import DBSCAN
+
+url = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_SouthEast_Asia_7d.csv"
+df = pd.read_csv(url)
+indo = df[(df["latitude"].between(-11, 6)) &amp; (df["longitude"].between(95, 141))].copy()
+
+coords = indo[["latitude", "longitude"]].values
+indo["cluster"] = DBSCAN(eps=0.35, min_samples=3).fit_predict(coords)
+
+n_clusters = len(set(indo["cluster"]) - {-1})
+print(f"Total deteksi 7 hari Indonesia: {len(indo)}")
+print(f"Klaster aktif DBSCAN: {n_clusters} | Puncak FRP: {indo['frp'].max():.1f} MW")</pre>
+      </div>
+
+      <div class="code-box">
+        <div class="code-head">
+          <span>03 · nasa_power_plts_indo.py — Eksperimen Kalkulator Potensi Surya Desa</span>
+          <button class="copy-btn" onclick="copyCode('c3', this)">Salin Kode</button>
+        </div>
+        <pre id="c3">import requests
+
+wilayah = {
+    "Kupang (NTT)": (-10.17, 123.60),
+    "Pesisir Sumut": (1.74, 98.78),
+    "Kalimantan Tengah": (-2.21, 113.92),
+}
+PR = 0.78  # Performance Ratio tipikal sistem PLTS
+
+for nama, (lat, lon) in wilayah.items():
+    url = (
+        "https://power.larc.nasa.gov/api/temporal/climatology/point"
+        f"?parameters=ALLSKY_SFC_SW_DWN&amp;community=RE&amp;longitude={lon}&amp;latitude={lat}&amp;format=JSON"
+    )
+    ann = requests.get(url, timeout=30).json()["properties"]["parameter"]["ALLSKY_SFC_SW_DWN"]["ANN"]
+    print(f"{nama:18s}: {ann:.2f} kWh/m2/hari  ->  estimasi {ann * PR:.2f} kWh/kWp/hari")</pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Pelatihan Resmi Gratis Bersertifikat</h2>
+      <div class="card">
+        <span class="badge teal">100% GRATIS · SERTIFIKAT RESMI</span>
+        <h3>NASA ARSET (Applied Remote Sensing Training)</h3>
+        <p>Program pelatihan daring resmi gratis dari NASA (webinar &amp; belajar mandiri) untuk kebencanaan, energi, iklim, kualitas udara, dan sumber daya air. Menyediakan <em>Certificate of Completion</em> resmi setelah menyelesaikan modul dan evaluasi.</p>
+        <a class="link-btn" href="https://www.earthdata.nasa.gov/learn/trainings" target="_blank" rel="noopener">Daftar Pelatihan Resmi NASA ARSET →</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="cta-box">
+        <div>
+          <h3 style="font-size:18px;margin-bottom:4px;">Mau E-Book &amp; Koleksi Prompt AI Gratis Lainnya?</h3>
+          <p style="font-size:14px;color:var(--muted);">Semua catatan praktis &amp; starter kit gratis dari @zullabs.id tersedia di satu halaman.</p>
+        </div>
+        <a class="btn-primary" href="https://lynk.id/zullabs" target="_blank" rel="noopener">Buka Bonus Gratis Zul Labs →</a>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Atribusi Sumber Terbuka:</strong> Citra &amp; data satelit berasal dari NASA Earth Observatory / NASA GIBS (Black Marble, VIIRS), NASA FIRMS (NOAA-20 VIIRS), dan NASA POWER. Data jejak bangunan publik berasal dari Google Open Buildings dan Overture Maps (bukan data NASA). Disusun untuk edukasi oleh PT Zul Labs Teknologi (<a href="https://zullabs.co.id/" style="color:var(--teal);">zullabs.co.id</a>).</p>
+    </footer>
+  </main>
+
+  <script>
+    function copyCode(id, btn) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Tersalin ✓';
+        setTimeout(() => btn.textContent = old, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
