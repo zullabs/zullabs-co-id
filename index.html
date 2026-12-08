@@ -2,501 +2,261 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zul Labs — Satu studio, empat pintu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Zul Labs — Dibangun lapis demi lapis</title>
+  <meta name="description" content="PT Zul Labs Teknologi: studio video AI, aplikasi mobile & web, alat kerja digital, dan cetak 3D presisi. Dibangun lapis demi lapis di Indonesia." />
   <link rel="canonical" href="https://zullabs.co.id/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#0d0d0b" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zullabs.co.id/" />
-  <meta property="og:title" content="Zul Labs — Satu studio, empat pintu" />
-  <meta property="og:description" content="PT Zul Labs Teknologi — Studio Video AI, Aplikasi Mobile &amp; Web, Alat Kerja Digital, dan Cetak 3D Presisi di Indonesia." />
-  <meta property="og:image" content="https://zullabs.co.id/media/noor.jpg" />
-  <meta name="description" content="PT Zul Labs Teknologi — Studio Video AI, Aplikasi Mobile & Web, Alat Kerja Digital, dan Cetak 3D Presisi di Indonesia." />
+  <meta property="og:title" content="Zul Labs — Dibangun lapis demi lapis" />
+  <meta property="og:description" content="Video yang menjual, aplikasi yang bekerja, alat yang menghemat waktu, dan benda cetak 3D yang bisa Anda pegang." />
+  <meta property="og:image" content="https://zullabs.co.id/v3/media/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script type="importmap">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3/vendor/lenis.css" />
+  <link rel="stylesheet" href="v3/site.css" />
+  <link rel="modulepreload" href="v3/vendor/three.module.min.js" />
+  <script type="importmap">{ "imports": { "three": "./v3/vendor/three.module.min.js" } }</script>
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
   {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "PT Zul Labs Teknologi",
+    "alternateName": "Zul Labs",
+    "url": "https://zullabs.co.id/",
+    "email": "admin@zullabs.co.id",
+    "description": "Studio video AI, aplikasi mobile & web, alat kerja digital, dan cetak 3D presisi.",
+    "address": { "@type": "PostalAddress", "streetAddress": "Jl. KH Dewantara Blok C11 RT/RW 001/001, Kel. Pandan Wangi", "addressLocality": "Pandan, Kab. Tapanuli Tengah", "addressRegion": "Sumatera Utara", "postalCode": "22611", "addressCountry": "ID" },
+    "sameAs": ["https://www.instagram.com/zullabs.id/", "https://www.youtube.com/@zullabs"]
   }
   </script>
 </head>
 <body>
-  <!-- Fixed 3D WebGL Stage -->
-  <div id="webgl-wrap" aria-hidden="true">
-    <canvas id="scene3d"></canvas>
-    <div class="stage-vignette"></div>
-    <div class="stage-grid"></div>
-  </div>
+  <a class="skip" href="#konten">Lewati ke konten</a>
 
-  <!-- 3D-to-2D Projected Exploded Callouts Layer -->
-  <div id="callouts-layer" aria-hidden="true">
-    <div class="callout" data-target="shell">
-      <div class="callout-dot"></div>
-      <div class="callout-line"></div>
-      <div class="callout-card">
-        <span class="callout-code">04 · ATOMS / 3D PRINT</span>
-        <strong>Cangkang Presisi 0,4 mm</strong>
-        <p>PLA &amp; PETG · Purwarupa &amp; Katalog</p>
-      </div>
-    </div>
-    <div class="callout callout--left" data-target="optics">
-      <div class="callout-dot"></div>
-      <div class="callout-line"></div>
-      <div class="callout-card">
-        <span class="callout-code">01 · STUDIO</span>
-        <strong>Optik &amp; Motion AI</strong>
-        <p>Iklan vertikal 9:16 · Demo SaaS · Tutorial</p>
-      </div>
-    </div>
-    <div class="callout" data-target="core">
-      <div class="callout-dot"></div>
-      <div class="callout-line"></div>
-      <div class="callout-card">
-        <span class="callout-code">03 · TOOLS / AI</span>
-        <strong>Neural AI Core</strong>
-        <p>GasPDF · Otomasi · Alat kerja cepat</p>
-      </div>
-    </div>
-    <div class="callout callout--left" data-target="pcb">
-      <div class="callout-dot"></div>
-      <div class="callout-line"></div>
-      <div class="callout-card">
-        <span class="callout-code">02 · DEV</span>
-        <strong>Arsitektur Sistem &amp; IoT</strong>
-        <p>Flutter · React · Firebase · Hardware</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Interactive 3D HUD Dock (Visible during Hero & Exploded View) -->
-  <div id="hud-dock" class="hud-dock">
-    <div class="hud-group">
-      <span class="hud-label">MATERIAL</span>
-      <button class="swatch active" data-preset="obsidian" title="Obsidian Teal" style="--sw:#00e5c7;--sw2:#0b1526"></button>
-      <button class="swatch" data-preset="amber" title="Amber Forge" style="--sw:#ff9e4a;--sw2:#24150a"></button>
-      <button class="swatch" data-preset="ivory" title="Arctic Ivory" style="--sw:#f1f5f9;--sw2:#94a3b8"></button>
-      <button class="swatch" data-preset="carbon" title="Stealth Carbon" style="--sw:#38bdf8;--sw2:#090d16"></button>
-    </div>
-    <div class="hud-divider"></div>
-    <button id="btn-explode" class="hud-btn" type="button">
-      <span class="hud-dot"></span>
-      <span id="btn-explode-txt">Buka Lapisan</span>
-    </button>
-    <button id="btn-inspect" class="hud-btn hud-btn--ghost" type="button">
-      Putar 360°
-    </button>
-  </div>
-
-  <!-- Scroll Progress Telemetry -->
-  <div class="scroll-rail" aria-hidden="true">
-    <div class="scroll-rail-fill" id="scroll-fill"></div>
-  </div>
-
-  <!-- Glass Navigation -->
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a href="#hero" class="brand">
-        <span class="brand-mark">
-          <svg viewBox="0 0 64 64" width="32" height="32">
-            <defs>
-              <linearGradient id="zl-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#00e5c7" />
-                <stop offset="0.5" stop-color="#00c4a8" />
-                <stop offset="1" stop-color="#ff9e4a" />
-              </linearGradient>
-            </defs>
-            <rect width="64" height="64" rx="16" fill="url(#zl-grad)" />
-            <path d="M18 18h28v6L27 40h19v6H18v-6l19-16H18z" fill="#030711" />
-          </svg>
-        </span>
-        <span class="brand-name">ZUL LABS<span class="brand-dot">.</span></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#exploded">Arsitektur 3D</a>
-        <a href="#pintu">4 Pintu</a>
-        <a href="#karya">Karya</a>
-        <a href="#cetak3d">Cetak 3D</a>
-        <a href="#ulasan">Ulasan</a>
-      </nav>
-      <a href="#kontak" class="btn btn--primary btn--sm">Mulai proyek →</a>
-    </div>
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="#top" aria-label="Zul Labs, ke atas">
+      <svg viewBox="0 0 24 30" aria-hidden="true"><path d="M0 0h24v6.2H10L24 23.8V30H0v-6.2h14L0 6.2z"/></svg>
+      <span>Zul Labs</span>
+    </a>
+    <nav aria-label="Utama">
+      <a href="#pintu">Pintu</a>
+      <a href="#karya">Karya</a>
+      <a href="#cetak3d">Cetak 3D</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a class="btn btn--sm" href="#kontak">Mulai proyek</a>
   </header>
 
-  <main>
-    <!-- CHAPTER 0: HERO -->
-    <section id="hero" class="hero">
-      <div class="hero-backdrop-word" aria-hidden="true">BITS TO ATOMS</div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="chip">
-            <span class="chip-pulse"></span>
-            PT ZUL LABS TEKNOLOGI — INDONESIA
-          </div>
-          <h1 class="hero-title">
-            Satu studio.<br />
-            <span class="serif-italic">Empat</span> pintu.
-          </h1>
-          <p class="hero-sub">
-            Video yang menjual, aplikasi yang bekerja, alat yang menghemat waktu, dan benda cetak 3D yang bisa Anda pegang. Semuanya dirakit di satu meja rekayasa.
-          </p>
-          <div class="hero-actions">
-            <a href="#kontak" class="btn btn--primary">Mulai proyek →</a>
-            <a href="#exploded" class="btn btn--glass">Bedah 3D Core ↓</a>
-          </div>
-          <div class="hero-metrics">
-            <div>
-              <strong>5,0 ★</strong>
-              <span>Rating Upwork</span>
-            </div>
-            <div>
-              <strong>100%</strong>
-              <span>Bintang Lima</span>
-            </div>
-            <div>
-              <strong>20+</strong>
-              <span>Video Demo</span>
-            </div>
-            <div>
-              <strong>0,4 mm</strong>
-              <span>Presisi 3D</span>
-            </div>
-          </div>
+  <main id="konten">
+    <!-- ============ SIGNATURE: dicetak saat di-scroll ============ -->
+    <section class="cetak" id="top" data-cetak>
+      <div class="cetak__sticky">
+        <canvas class="cetak__gl" data-gl role="img" aria-label="Huruf Z dicetak printer 3D lapis demi lapis, lalu terurai menjadi empat lempeng: Studio, Dev, Tools, dan Cetak 3D."></canvas>
+        <img class="cetak__poster" src="v3/media/poster.jpg" alt="" aria-hidden="true" />
+
+        <div class="hud mono" aria-hidden="true">
+          <div class="hud__row"><span>LAPIS</span><b data-hud="layer">001/067</b></div>
+          <div class="hud__row"><span>Z</span><b data-hud="z">00.45 mm</b></div>
+          <div class="hud__row"><span>NOZEL</span><b data-hud="temp">215 °C</b></div>
+          <div class="hud__g" data-hud="g">G1 X0.00 Y0.00 E0.0412</div>
+          <div class="hud__bar"><i data-hud="bar"></i></div>
         </div>
-        <div class="hero-stage-spacer" aria-hidden="true">
-          <div class="stage-hint">Seret objek 3D untuk memutar · Gulir untuk membedah</div>
+
+        <div class="cap cap--hero" data-from="-1" data-to="0.15">
+          <p class="eyebrow mono"><span class="dot"></span>PT Zul Labs Teknologi · Indonesia</p>
+          <h1 class="display">Kami membangun<br /><em>lapis demi lapis.</em></h1>
+          <p class="lede">Video yang menjual, aplikasi yang bekerja, alat yang menghemat waktu, dan benda cetak 3D yang bisa Anda pegang. Dirakit di satu meja rekayasa.</p>
+          <div class="cta-row">
+            <a class="btn" href="#kontak">Mulai proyek <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#karya">Lihat karya</a>
+          </div>
+          <p class="hint mono" aria-hidden="true">Gulir untuk mencetak ↓</p>
         </div>
+
+        <div class="cap cap--mid" data-from="0.19" data-to="0.47">
+          <p class="eyebrow mono">0,4 mm · satu garis, lalu ratusan</p>
+          <p class="statement">Setiap proyek dimulai dari <em>satu garis.</em> Lalu lapis demi lapis yang presisi, sampai ide Anda bisa dipegang.</p>
+        </div>
+
+        <div class="cap cap--cool" data-from="0.5" data-to="0.6">
+          <p class="eyebrow mono">Cetakan selesai · mendingin</p>
+          <p class="statement">Satu studio.<br /><em>Empat pintu.</em></p>
+        </div>
+
+        <div class="doors" id="pintu">
+          <h2 class="sr">Empat pintu layanan</h2>
+          <article class="door" data-door="0" data-from="0.62" data-to="0.7125">
+            <p class="door__n mono">01 / 04 · Studio</p>
+            <h3>Video &amp; iklan AI</h3>
+            <p>Video demo produk, tutorial dwibahasa, dan iklan vertikal 9:16 berbasis AI yang membuat orang berhenti menggulir.</p>
+            <p class="tags mono">Demo SaaS · Tutorial · Iklan 9:16</p>
+          </article>
+          <article class="door" data-door="1" data-from="0.7125" data-to="0.805">
+            <p class="door__n mono">02 / 04 · Dev</p>
+            <h3>Aplikasi mobile &amp; web</h3>
+            <p>Dibangun rapi dari ide pertama sampai arsitektur produksi: Flutter, React, Firebase, hingga perangkat IoT.</p>
+            <p class="tags mono">Flutter · React · Firebase</p>
+          </article>
+          <article class="door" data-door="2" data-from="0.805" data-to="0.8975">
+            <p class="door__n mono">03 / 04 · Tools</p>
+            <h3>Alat kerja digital</h3>
+            <p>Alat siap pakai untuk kerja kantoran dan produktivitas AI. Lebih sedikit klik, lebih banyak selesai.</p>
+            <p class="tags mono">GasPDF · AI Agent · Template</p>
+          </article>
+          <article class="door" data-door="3" data-from="0.8975" data-to="2">
+            <p class="door__n mono">04 / 04 · Cetak 3D</p>
+            <h3>Dari file jadi benda</h3>
+            <p>Katalog cetak 3D dan purwarupa teknik dengan harga jelas, dicetak lapis demi lapis, dikirim ke seluruh Indonesia.</p>
+            <p class="tags mono">PLA · PETG · STL Anda</p>
+          </article>
+        </div>
+
+        <ol class="pins mono" aria-hidden="true">
+          <li data-pin="0">01 Studio</li><li data-pin="1">02 Dev</li><li data-pin="2">03 Tools</li><li data-pin="3">04 Cetak 3D</li>
+        </ol>
       </div>
     </section>
 
-    <!-- CHAPTER 1: SCROLL-DRIVEN 3D EXPLODED VIEW -->
-    <section id="exploded" class="exploded-section">
-      <div class="exploded-sticky">
-        <div class="exploded-bg-word" id="exploded-word" aria-hidden="true">PRECISION</div>
-        <div class="wrap exploded-header">
-          <div>
-            <span class="sh-label">BITS-TO-ATOMS CORE · INTERAKTIF 3D</span>
-            <h2 class="sh-title">Dari baris kode<br />sampai wujud fisik.</h2>
-          </div>
-          <div class="exploded-phase" id="exploded-phase">
-            <span class="phase-num">01 / 04</span>
-            <strong id="phase-title">Lapisan Terbuka</strong>
-            <p id="phase-desc">Gulir perlahan — setiap lapisan memisah memperlihatkan 4 pintu layanan Zul Labs.</p>
-          </div>
-        </div>
+    <!-- ============ KARYA ============ -->
+    <section class="karya" id="karya" aria-labelledby="karya-h">
+      <div class="sec-head">
+        <p class="eyebrow mono" data-r>[ 2025 — 2026 ] Karya pilihan</p>
+        <h2 id="karya-h" class="h2" data-r>Konsep, gerak, kode, <em>sampai benda fisik.</em></h2>
       </div>
-      <!-- Scroll track height to drive smooth 3D explode & orbit -->
-      <div class="exploded-track" aria-hidden="true"></div>
-    </section>
 
-    <!-- TRUST MARQUEE -->
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Video Demo SaaS</span><span>Iklan AI Vertikal 9:16</span><span>Aplikasi Flutter &amp; React</span>
-        <span>Otomasi &amp; AI Agents</span><span>GasPDF &amp; Dev Tools</span><span>Cetak 3D PLA · PETG</span>
-        <span>Video Demo SaaS</span><span>Iklan AI Vertikal 9:16</span><span>Aplikasi Flutter &amp; React</span>
-        <span>Otomasi &amp; AI Agents</span><span>GasPDF &amp; Dev Tools</span><span>Cetak 3D PLA · PETG</span>
-      </div>
-    </div>
-
-    <!-- CHAPTER 2: 4 PINTU LAYANAN -->
-    <section id="pintu" class="sect">
-      <div class="wrap">
-        <div class="sect-head">
-          <div>
-            <span class="sh-label">[ 04 PINTU ]</span>
-            <h2 class="sh-title">Apa yang Anda butuhkan?</h2>
-          </div>
-          <p class="sh-sub">
-            Kami percaya ide bagus tidak butuh tim besar. Ia butuh <em>tangan yang teliti</em>, alat yang tepat, dan seseorang yang benar-benar peduli pada hasil akhirnya.
-          </p>
-        </div>
-
-        <div class="doors-grid">
-          <article class="glow-card" data-focus="optics">
-            <div class="glow-card-inner">
-              <div class="door-top">
-                <span class="door-num">01</span>
-                <span class="door-tag">STUDIO</span>
-              </div>
-              <h3>Video &amp; Iklan AI</h3>
-              <p>Video demo produk, tutorial dwibahasa, dan iklan vertikal berbasis AI yang membuat orang berhenti menggulir.</p>
-              <div class="pills">
-                <span>Demo SaaS</span><span>Tutorial</span><span>Iklan 9:16</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="glow-card" data-focus="pcb">
-            <div class="glow-card-inner">
-              <div class="door-top">
-                <span class="door-num">02</span>
-                <span class="door-tag">DEV</span>
-              </div>
-              <h3>Aplikasi Mobile &amp; Web</h3>
-              <p>Aplikasi mobile dan web yang dibangun rapi, dari ide pertama sampai arsitektur produksi siap dipakai.</p>
-              <div class="pills">
-                <span>Flutter</span><span>React</span><span>Firebase</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="glow-card" data-focus="core">
-            <div class="glow-card-inner">
-              <div class="door-top">
-                <span class="door-num">03</span>
-                <span class="door-tag">TOOLS</span>
-              </div>
-              <h3>Alat Kerja Digital</h3>
-              <p>Alat siap pakai untuk kerja kantoran dan produktivitas AI: lebih sedikit klik, lebih banyak selesai.</p>
-              <div class="pills">
-                <span>GasPDF</span><span>AI Agent</span><span>Template</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="glow-card" data-focus="shell">
-            <div class="glow-card-inner">
-              <div class="door-top">
-                <span class="door-num">04</span>
-                <span class="door-tag">3D PRINT</span>
-              </div>
-              <h3>Dari File Jadi Benda</h3>
-              <p>Katalog cetak 3D dan purwarupa teknik dengan harga jelas, dicetak lapis demi lapis, dikirim se-Indonesia.</p>
-              <div class="pills">
-                <span>PLA · PETG</span><span>Purwarupa</span><span>Custom STL</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 3: KARYA PILIHAN & 11 PROYEK -->
-    <section id="karya" class="sect sect--alt">
-      <div class="wrap">
-        <div class="sect-head">
-          <div>
-            <span class="sh-label">[ 2025 — 2026 ]</span>
-            <h2 class="sh-title">Karya pilihan.</h2>
-          </div>
-          <p class="sh-sub">Konsep, gambar, gerak, kode, hingga benda fisik — seluruhnya dikerjakan di Zul Labs.</p>
-        </div>
-
-        <div class="featured-grid">
-          <article class="feat-card feat-card--teal">
-            <div class="feat-media">
-              <video autoplay muted loop playsinline poster="media/noor.jpg" src="media/noor.mp4"></video>
-            </div>
-            <div class="feat-meta"><span>STUDIO · 00:20</span><span>9:16</span></div>
+      <div class="reel">
+        <figure class="reel__item reel__item--tall" data-r>
+          <video class="reel__media" data-autoplay muted loop playsinline preload="none" poster="media/noor.jpg" aria-label="Cuplikan iklan NOOR">
+            <source src="media/noor.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <p class="mono">Studio · 00:20 · 9:16</p>
             <h3>NOOR</h3>
-            <p>Iklan vertikal 20 detik untuk koleksi busana malam — konsep, visual AI, beat-sync, hingga audio -14 LUFS.</p>
-            <span class="feat-note">Merek contoh · Spec Ad</span>
-          </article>
-          <article class="feat-card feat-card--amber">
-            <div class="feat-media">
-              <img src="media/gaspdf.jpg" alt="GasPDF — 19 alat PDF di browser" loading="lazy" />
-            </div>
-            <div class="feat-meta"><span>TOOLS · WEB APP</span><span>TAYANG</span></div>
+            <p>Iklan vertikal 20 detik untuk koleksi busana malam: konsep, visual AI, beat-sync, hingga audio −14 LUFS.</p>
+            <p class="mono muted">Merek contoh · Spec ad</p>
+          </figcaption>
+        </figure>
+
+        <figure class="reel__item reel__item--wide" data-r>
+          <img class="reel__media" src="media/gaspdf.jpg" alt="Tampilan GasPDF, 19 alat PDF dalam satu halaman" loading="lazy" />
+          <figcaption>
+            <p class="mono">Tools · Web app · Tayang</p>
             <h3>GasPDF</h3>
-            <p>19 alat PDF dalam satu halaman, diproses langsung di browser tanpa unggah ke server, dilengkapi ringkasan AI.</p>
-            <span class="feat-note">Produk Zul Labs</span>
-          </article>
-          <article class="feat-card feat-card--cyan">
-            <div class="feat-media">
-              <video autoplay muted loop playsinline poster="media/luma.jpg" src="media/luma.mp4"></video>
-            </div>
-            <div class="feat-meta"><span>STUDIO · 00:20</span><span>9:16</span></div>
+            <p>19 alat PDF dalam satu halaman, diproses langsung di browser tanpa unggah ke server, dengan ringkasan AI.</p>
+            <p class="mono muted">Produk Zul Labs</p>
+          </figcaption>
+        </figure>
+
+        <figure class="reel__item reel__item--tall reel__item--late" data-r>
+          <video class="reel__media" data-autoplay muted loop playsinline preload="none" poster="media/luma.jpg" aria-label="Cuplikan iklan LUMA">
+            <source src="media/luma.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <p class="mono">Studio · 00:20 · 9:16</p>
             <h3>LUMA</h3>
-            <p>Iklan vertikal 20 detik berirama dinamis untuk kelas yoga di atap kota — visual atmosferik dan tipografi kinetik.</p>
-            <span class="feat-note">Merek contoh · Spec Ad</span>
-          </article>
-        </div>
+            <p>Iklan vertikal berirama dinamis untuk kelas yoga di atap kota: visual atmosferik dan tipografi kinetik.</p>
+            <p class="mono muted">Merek contoh · Spec ad</p>
+          </figcaption>
+        </figure>
+      </div>
 
-        <div class="projects-ledger">
-          <div class="ledger-head">
-            <h3>Yang sudah kami kerjakan</h3>
-            <span class="sh-label">[ 11 PROYEK ]</span>
-          </div>
-          <div class="ledger-list">
-            <div class="ledger-row"><span>01</span><strong>20+ video demo &amp; pelatihan</strong><em>Platform software SEO — video utama, per fitur, template seri</em><span class="badge">Studio · Selesai</span></div>
-            <div class="ledger-row"><span>02</span><strong>Tutorial dwibahasa EN + ES</strong><em>Aplikasi daftar belanja — desktop &amp; mobile, UI &amp; suara Spanyol</em><span class="badge badge--amber">Studio · Berjalan</span></div>
-            <div class="ledger-row"><span>03</span><strong>Seri video tutorial aplikasi</strong><em>Aplikasi manajemen pekerjaan untuk usaha jasa</em><span class="badge badge--amber">Studio · Berjalan</span></div>
-            <div class="ledger-row"><span>04</span><strong>Reel demo situs web 60 detik</strong><em>Dari 3 menit rekaman layar jadi 1 reel vertikal tajam</em><span class="badge">Studio · Selesai</span></div>
-            <div class="ledger-row"><span>05</span><strong>Reels TikTok &amp; Instagram</strong><em>Empat reel per paket, meniru gaya editing referensi klien</em><span class="badge">Studio · Selesai</span></div>
-            <div class="ledger-row"><span>06</span><strong>MVP aplikasi navigasi motor</strong><em>Aplikasi Flutter: peta, rute, dan dasbor perjalanan</em><span class="badge">Dev · Selesai</span></div>
-            <div class="ledger-row"><span>07</span><strong>GasPDF</strong><em>19 alat PDF dalam satu halaman, termasuk ringkasan AI</em><span class="badge badge--teal">Tools · Tayang</span></div>
-            <div class="ledger-row"><span>08</span><strong>SupervisiAja</strong><em>Platform AI merancang produk digital dari ide sampai PRD</em><span class="badge badge--teal">Dev · Tayang</span></div>
-            <div class="ledger-row"><span>09</span><strong>Titik Bilas</strong><em>SaaS laundry: web kasir dan aplikasi mobile pelanggan</em><span class="badge badge--amber">Dev · Pengembangan</span></div>
-            <div class="ledger-row"><span>10</span><strong>NOOR &amp; LUMA</strong><em>Iklan vertikal 20 detik berbasis AI untuk merek contoh</em><span class="badge">Studio · Selesai</span></div>
-            <div class="ledger-row"><span>11</span><strong>Produk digital di Lynk.id</strong><em>E-book &amp; kelas: AI Influencer, 100 Prompt Kerja Kantoran</em><span class="badge badge--teal">Tools · Tayang</span></div>
-          </div>
-          <p class="ledger-footnote">Nama klien disamarkan. Proyek internal instansi tidak ditampilkan.</p>
+      <div class="index" aria-labelledby="index-h">
+        <div class="index__head" data-r>
+          <h3 id="index-h" class="h3">Yang sudah kami kerjakan</h3>
+          <p class="mono muted">[ 11 proyek ]</p>
         </div>
+        <ol class="index__list">
+          <li data-r><span class="mono">01</span><b>20+ video demo &amp; pelatihan</b><span>Platform software SEO: video utama, per fitur, template seri</span><span class="mono">Studio · Selesai</span></li>
+          <li data-r><span class="mono">02</span><b>Tutorial dwibahasa EN + ES</b><span>Aplikasi daftar belanja: desktop &amp; mobile, UI &amp; suara Spanyol</span><span class="mono">Studio · Berjalan</span></li>
+          <li data-r><span class="mono">03</span><b>Seri video tutorial aplikasi</b><span>Aplikasi manajemen pekerjaan untuk usaha jasa</span><span class="mono">Studio · Berjalan</span></li>
+          <li data-r><span class="mono">04</span><b>Reel demo situs web 60 detik</b><span>Dari 3 menit rekaman layar jadi satu reel vertikal tajam</span><span class="mono">Studio · Selesai</span></li>
+          <li data-r><span class="mono">05</span><b>Reels TikTok &amp; Instagram</b><span>Empat reel per paket, mengikuti gaya editing referensi klien</span><span class="mono">Studio · Selesai</span></li>
+          <li data-r><span class="mono">06</span><b>MVP aplikasi navigasi motor</b><span>Aplikasi Flutter: peta, rute, dan dasbor perjalanan</span><span class="mono">Dev · Selesai</span></li>
+          <li data-r><span class="mono">07</span><b>GasPDF</b><span>19 alat PDF dalam satu halaman, termasuk ringkasan AI</span><span class="mono">Tools · Tayang</span></li>
+          <li data-r><span class="mono">08</span><b>SupervisiAja</b><span>Platform AI merancang produk digital dari ide sampai PRD</span><span class="mono">Dev · Tayang</span></li>
+          <li data-r><span class="mono">09</span><b>Titik Bilas</b><span>SaaS laundry: web kasir dan aplikasi mobile pelanggan</span><span class="mono">Dev · Pengembangan</span></li>
+          <li data-r><span class="mono">10</span><b>NOOR &amp; LUMA</b><span>Iklan vertikal 20 detik berbasis AI untuk merek contoh</span><span class="mono">Studio · Selesai</span></li>
+          <li data-r><span class="mono">11</span><b>Produk digital di Lynk.id</b><span>E-book &amp; kelas: AI Influencer, 100 Prompt Kerja Kantoran</span><span class="mono">Tools · Tayang</span></li>
+        </ol>
+        <p class="mono muted note" data-r>Nama klien disamarkan. Proyek internal instansi tidak ditampilkan.</p>
       </div>
     </section>
 
-    <!-- CHAPTER 4: PINTU 04 CETAK 3D -->
-    <section id="cetak3d" class="sect">
-      <div class="wrap">
-        <div class="sect-head">
-          <div>
-            <span class="sh-label">PINTU 04 — CETAK 3D · 0,4 MM LAPIS DEMI LAPIS</span>
-            <h2 class="sh-title">Dari file jadi benda.</h2>
-          </div>
-          <p class="sh-sub">
-            Pilih dari katalog atau kirim file <strong>STL · 3MF · OBJ</strong> Anda sendiri. Penawaran jelas dulu, bayar setelah harga sepakat, dikirim ke seluruh Indonesia.
-          </p>
+    <!-- ============ CETAK 3D ============ -->
+    <section class="p3d" id="cetak3d" aria-labelledby="p3d-h">
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow mono" data-r>Pintu 04 · Cetak 3D · 0,4 mm</p>
+          <h2 id="p3d-h" class="h2" data-r>Dari file <em>jadi benda.</em></h2>
         </div>
-
-        <div class="catalog-grid">
-          <div class="cat-card">
-            <div class="cat-thumb"><img src="media/p3d-vas-spiral.jpg" alt="Vas spiral cetak 3D" loading="lazy" /></div>
-            <span class="cat-tag">DEKORASI</span>
-            <h3>Vas spiral</h3>
-            <p>PLA · tinggi 15 cm · mode vas</p>
-            <div class="cat-price"><span>mulai</span><strong>Rp119.900</strong></div>
-          </div>
-          <div class="cat-card">
-            <div class="cat-thumb"><img src="media/p3d-vas-mesh.jpg" alt="Vas jala cetak 3D" loading="lazy" /></div>
-            <span class="cat-tag">DEKORASI</span>
-            <h3>Vas jala</h3>
-            <p>PLA/PETG · tinggi 12 cm · pola jala</p>
-            <div class="cat-price"><span>mulai</span><strong>Rp93.900</strong></div>
-          </div>
-          <div class="cat-card">
-            <div class="cat-thumb"><img src="media/p3d-figur.jpg" alt="Figur dan miniatur cetak 3D" loading="lazy" /></div>
-            <span class="cat-tag">FIGUR</span>
-            <h3>Figur &amp; miniatur</h3>
-            <p>PLA · 8–10 cm · bisa dari file Anda</p>
-            <div class="cat-price"><span>mulai</span><strong>Rp47.900</strong></div>
-          </div>
-          <div class="cat-card">
-            <div class="cat-thumb"><img src="media/p3d-mangkuk.jpg" alt="Mangkuk ulir cetak 3D" loading="lazy" /></div>
-            <span class="cat-tag">RUMAH</span>
-            <h3>Mangkuk ulir</h3>
-            <p>PETG aman kering · Ø 14 cm</p>
-            <div class="cat-price"><span>mulai</span><strong>Rp79.900</strong></div>
-          </div>
-          <div class="cat-card">
-            <div class="cat-thumb"><img src="media/p3d-kotak.jpg" alt="Kotak susun cetak 3D" loading="lazy" /></div>
-            <span class="cat-tag">RUMAH</span>
-            <h3>Kotak susun</h3>
-            <p>PETG translucent · 15 × 10 × 6 cm</p>
-            <div class="cat-price"><span>mulai</span><strong>Rp145.900</strong></div>
-          </div>
-          <div class="cat-card cat-card--highlight">
-            <div class="cat-thumb"><img src="media/p3d-teknik.jpg" alt="Purwarupa teknik cetak 3D" loading="lazy" /></div>
-            <span class="cat-tag">PESANAN KHUSUS</span>
-            <h3>Purwarupa teknik</h3>
-            <p>PETG · sesuai gambar kerja · per bagian</p>
-            <div class="cat-price"><span>mulai</span><strong>Rp67.900</strong></div>
-          </div>
-        </div>
-
-        <div class="cat-cta">
-          <a href="mailto:admin@zullabs.co.id?subject=Pesan%20cetak%203D" class="btn btn--primary">Pesan atau kirim file STL →</a>
-          <span>Harga mulai, belum termasuk ongkir · menyesuaikan ukuran, bahan &amp; warna.</span>
-        </div>
+        <p class="lede" data-r>Pilih dari katalog atau kirim file STL · 3MF · OBJ Anda sendiri. Penawaran jelas dulu, bayar setelah harga sepakat, dikirim ke seluruh Indonesia.</p>
       </div>
+      <ul class="shelf">
+        <li data-r><img src="media/p3d-vas-spiral.jpg" alt="Vas spiral cetak 3D" loading="lazy" /><p class="mono">Dekorasi</p><h3>Vas spiral</h3><p class="muted">PLA · tinggi 15 cm · mode vas</p><p class="price mono">mulai Rp119.900</p></li>
+        <li data-r><img src="media/p3d-vas-mesh.jpg" alt="Vas jala cetak 3D" loading="lazy" /><p class="mono">Dekorasi</p><h3>Vas jala</h3><p class="muted">PLA/PETG · tinggi 12 cm · pola jala</p><p class="price mono">mulai Rp93.900</p></li>
+        <li data-r><img src="media/p3d-figur.jpg" alt="Figur dan miniatur cetak 3D" loading="lazy" /><p class="mono">Figur</p><h3>Figur &amp; miniatur</h3><p class="muted">PLA · 8–10 cm · bisa dari file Anda</p><p class="price mono">mulai Rp47.900</p></li>
+        <li data-r><img src="media/p3d-mangkuk.jpg" alt="Mangkuk ulir cetak 3D" loading="lazy" /><p class="mono">Rumah</p><h3>Mangkuk ulir</h3><p class="muted">PETG aman kering · Ø 14 cm</p><p class="price mono">mulai Rp79.900</p></li>
+        <li data-r><img src="media/p3d-kotak.jpg" alt="Kotak susun cetak 3D" loading="lazy" /><p class="mono">Rumah</p><h3>Kotak susun</h3><p class="muted">PETG translucent · 15 × 10 × 6 cm</p><p class="price mono">mulai Rp145.900</p></li>
+        <li data-r><img src="media/p3d-teknik.jpg" alt="Purwarupa teknik cetak 3D" loading="lazy" /><p class="mono">Pesanan khusus</p><h3>Purwarupa teknik</h3><p class="muted">PETG · sesuai gambar kerja · per bagian</p><p class="price mono">mulai Rp67.900</p></li>
+      </ul>
+      <div class="p3d__foot" data-r>
+        <a class="btn" href="mailto:admin@zullabs.co.id?subject=Pesan%20cetak%203D">Pesan atau kirim file STL <span aria-hidden="true">→</span></a>
+        <p class="mono muted">Harga mulai, belum termasuk ongkir; menyesuaikan ukuran, bahan &amp; warna.</p>
+      </div>
+      <p class="credit mono">Foto ilustrasi, bukan hasil cetak kami: <a href="https://commons.wikimedia.org/wiki/File:3D_Printed_Vase.jpg" target="_blank" rel="noopener">D Eaketts</a> (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Orange_3D-printed_vase_with_wilted_flower.jpg" target="_blank" rel="noopener">GrinningIodize</a> (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:White_PLA_Spool.jpg" target="_blank" rel="noopener">Dennis Sylvester Hurd</a> (CC0); <a href="https://commons.wikimedia.org/wiki/File:Candy_bowl_v01_(16611191811).jpg" target="_blank" rel="noopener">Creative Tools</a> (CC BY 2.0); <a href="https://commons.wikimedia.org/wiki/File:Stacking_box_v03_(16426523399).jpg" target="_blank" rel="noopener">Creative Tools</a> (CC BY 2.0); <a href="https://commons.wikimedia.org/wiki/File:3D_printed_motor_parts_(15951650844).jpg" target="_blank" rel="noopener">Oak Ridge National Laboratory</a> (CC BY 2.0), via Wikimedia Commons.</p>
     </section>
 
-    <!-- CHAPTER 5: KATA KLIEN & CARA KERJA -->
-    <section id="ulasan" class="sect sect--alt">
-      <div class="wrap">
-        <div class="sect-head">
-          <div>
-            <span class="sh-label">ULASAN ASLI UPWORK</span>
-            <h2 class="sh-title">Kata klien.</h2>
-          </div>
-          <a href="https://www.upwork.com/freelancers/~019297416949d4bdf7" target="_blank" rel="noopener" class="btn btn--glass btn--sm">
-            Cek langsung di Upwork →
-          </a>
-        </div>
-
-        <div class="reviews-grid">
-          <blockquote class="review-card">
-            <div class="stars">★★★★★ <span>5,0</span></div>
-            <p class="review-en">“Thorough, responsive, and even offered ideas I hadn’t thought of. He delivered ahead of schedule and provided everything I needed in multiple formats, including editable files. I would 1,000% hire him again.”</p>
-            <p class="review-id">“Teliti, cepat tanggap, bahkan memberi ide yang belum terpikir oleh saya. Selesai lebih cepat dari jadwal, lengkap dalam beberapa format termasuk file yang bisa diedit.”</p>
-            <footer><strong>Nicole H.</strong> · Reel demo situs web 60 detik · Okt 2026</footer>
-          </blockquote>
-
-          <blockquote class="review-card">
-            <div class="stars">★★★★★ <span>5,0</span></div>
-            <p class="review-en">“He completed the project successfully. Would hire again.”</p>
-            <p class="review-id">“Proyek diselesaikan dengan baik. Akan memakai jasanya lagi.”</p>
-            <footer><strong>John T.</strong> · Video demo &amp; pelatihan platform SEO · Okt–Nov 2026</footer>
-          </blockquote>
-        </div>
-
-        <div class="steps-wrap">
-          <div class="steps-head">
-            <span class="sh-label">[ 03 LANGKAH ]</span>
-            <h3>Cara kerja</h3>
-          </div>
-          <div class="steps-grid">
-            <div class="step-card">
-              <span>01</span>
-              <h4>Ceritakan</h4>
-              <p>Sampaikan kebutuhan Anda dengan bahasa sehari-hari. Tidak perlu istilah teknis.</p>
-            </div>
-            <div class="step-card">
-              <span>02</span>
-              <h4>Lihat arahnya</h4>
-              <p>Anda menerima rencana, harga, dan contoh awal sebelum pekerjaan dimulai.</p>
-            </div>
-            <div class="step-card">
-              <span>03</span>
-              <h4>Terima hasilnya</h4>
-              <p>Hasil dikirim, direvisi bersama, sampai benar-benar sesuai harapan Anda.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- ============ ULASAN ============ -->
+    <section class="ulasan" id="ulasan" aria-labelledby="ulasan-h">
+      <h2 id="ulasan-h" class="eyebrow mono" data-r>Ulasan asli Upwork · ★★★★★ 5,0</h2>
+      <figure class="quote" data-r>
+        <blockquote lang="en">“Thorough, responsive, and even offered ideas I hadn’t thought of. He delivered ahead of schedule … <em>I would 1,000% hire him again.</em>”</blockquote>
+        <p class="quote__id">“Teliti, cepat tanggap, bahkan memberi ide yang belum terpikir oleh saya. Selesai lebih cepat dari jadwal.”</p>
+        <figcaption class="mono">Nicole H. · Reel demo situs web 60 detik · Okt 2026</figcaption>
+      </figure>
+      <figure class="quote quote--sm" data-r>
+        <blockquote lang="en">“He completed the project successfully. Would hire again.”</blockquote>
+        <figcaption class="mono">John T. · Video demo &amp; pelatihan platform SEO · Okt–Nov 2026</figcaption>
+      </figure>
+      <a class="link mono" href="https://www.upwork.com/freelancers/~019297416949d4bdf7" target="_blank" rel="noopener" data-r>Cek langsung di Upwork →</a>
     </section>
 
-    <!-- CHAPTER 6: KONTAK & FOOTER -->
-    <section id="kontak" class="sect kontak-sect">
-      <div class="wrap">
-        <div class="cta-glass">
-          <span class="sh-label">KONTAK LANGSUNG</span>
-          <h2 class="cta-title">Punya ide?<br /><span class="serif-italic">Mari wujudkan.</span></h2>
-          <p class="cta-code"><code>build(ide).rancang().uji().rilis()</code></p>
-          <div class="cta-buttons">
-            <a href="mailto:admin@zullabs.co.id" class="btn btn--primary">admin@zullabs.co.id →</a>
-            <a href="https://wa.me/62895626932545" target="_blank" rel="noopener" class="btn btn--glass">WhatsApp →</a>
-          </div>
-          <div class="cta-socials">
-            <a href="https://www.instagram.com/zullabs.id/" target="_blank" rel="noopener">Instagram @zullabs.id →</a>
-            <a href="https://www.youtube.com/@zullabs" target="_blank" rel="noopener">YouTube @zullabs →</a>
-            <a href="https://www.upwork.com/freelancers/~019297416949d4bdf7" target="_blank" rel="noopener">Upwork 5,0 ★ →</a>
-          </div>
-        </div>
-      </div>
+    <!-- ============ CARA KERJA ============ -->
+    <section class="cara" aria-labelledby="cara-h">
+      <h2 id="cara-h" class="h2" data-r>Cara kerja, <em>tiga lapis.</em></h2>
+      <ol class="layers">
+        <li data-r><span class="mono">Lapis 01</span><h3>Ceritakan</h3><p>Sampaikan kebutuhan Anda dengan bahasa sehari-hari. Tidak perlu istilah teknis.</p></li>
+        <li data-r><span class="mono">Lapis 02</span><h3>Lihat arahnya</h3><p>Anda menerima rencana, harga, dan contoh awal sebelum pekerjaan dimulai.</p></li>
+        <li data-r><span class="mono">Lapis 03</span><h3>Terima hasilnya</h3><p>Hasil dikirim dan direvisi bersama sampai benar-benar sesuai harapan Anda.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ KONTAK ============ -->
+    <section class="kontak" id="kontak" aria-labelledby="kontak-h">
+      <p class="eyebrow mono" data-r>Kontak langsung · G28 ; siap mencetak</p>
+      <h2 id="kontak-h" class="mega" data-r>Mari cetak<br /><em>ide Anda.</em></h2>
+      <ul class="kontak__list">
+        <li data-r><a href="mailto:admin@zullabs.co.id"><span class="mono">Email</span>admin@zullabs.co.id<i aria-hidden="true">→</i></a></li>
+        <li data-r><a href="https://wa.me/62895626932545" target="_blank" rel="noopener"><span class="mono">WhatsApp</span>Chat sekarang<i aria-hidden="true">→</i></a></li>
+        <li data-r><a href="https://www.instagram.com/zullabs.id/" target="_blank" rel="noopener"><span class="mono">Instagram</span>@zullabs.id<i aria-hidden="true">→</i></a></li>
+        <li data-r><a href="https://www.youtube.com/@zullabs" target="_blank" rel="noopener"><span class="mono">YouTube</span>@zullabs<i aria-hidden="true">→</i></a></li>
+        <li data-r><a href="https://www.upwork.com/freelancers/~019297416949d4bdf7" target="_blank" rel="noopener"><span class="mono">Upwork</span>5,0 ★ Top Rated<i aria-hidden="true">→</i></a></li>
+      </ul>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>© 2026 PT ZUL LABS TEKNOLOGI</strong> · NIB 1810260016169
-        <p>Jl. KH Dewantara Blok C11 RT/RW 001/001, Kel. Pandan Wangi, Kec. Pandan, Kab. Tapanuli Tengah, Sumatera Utara 22611</p>
-      </div>
-      <div class="footer-right">
-        <a href="kebijakan-privasi.html">Kebijakan privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; ketentuan</a> · Dibuat di Indonesia
-      </div>
-    </div>
+  <footer class="foot">
+    <p class="mono">© 2026 PT Zul Labs Teknologi · NIB 1810260016169</p>
+    <p class="muted">Jl. KH Dewantara Blok C11 RT/RW 001/001, Kel. Pandan Wangi, Kec. Pandan, Kab. Tapanuli Tengah, Sumatera Utara 22611</p>
+    <p><a href="kebijakan-privasi.html">Kebijakan privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; ketentuan</a> · <a href="profil/">Profil perusahaan</a> · <span class="muted">Dibuat di Indonesia</span></p>
   </footer>
 
-  <!-- GSAP + ScrollTrigger + Lenis -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script type="module" src="main.js"></script>
+  <script type="module" src="v3/app.js"></script>
 </body>
 </html>
