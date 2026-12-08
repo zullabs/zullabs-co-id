@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROMPT TO ANSWER — Ensiklopedia 3D Cara Kerja AI | Zul Labs</title>
+  <style>
+    :root {
+      --paper: #f6f1e5;
+      --paper-card: #fcf9f2;
+      --ink: #1e242b;
+      --muted: #5b6470;
+      --crimson: #8f231e;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --border: #d8ccb8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      background-image:
+        linear-gradient(to right, rgba(143, 35, 30, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(143, 35, 30, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px 28px;
+    }
+    /* Top Vintage Engineering Manual Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2.5px solid var(--crimson);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(143,35,30,0.3);
+    }
+    .brand h1 {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-chip {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-chip:hover { border-color: var(--crimson); }
+    .btn-chip.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    /* 3D Cutaway Viewport Card */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 465px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: radial-gradient(ellipse at 50% 42%, #fdfaf3 0%, #f1e8d6 100%);
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(30, 36, 43, 0.08);
+    }
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #canvas3d:active { cursor: grabbing; }
+
+    /* Floating 3D-Projected Technical Callout Pills */
+    #labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pin-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(252, 249, 242, 0.96);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(30,36,43,0.14);
+    }
+    .pin-label::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Viewport HUD Controls */
+    .stage-top-right {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 20;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: rgba(252, 249, 242, 0.94);
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+    .icon-btn.accent { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .stage-bot-right {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      background: rgba(252, 249, 242, 0.94);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .stage-bot-right button {
+      width: 34px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .stage-bot-right button:hover { background: rgba(143,35,30,0.1); }
+
+    .watermark {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(30,36,43,0.42);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    /* Lesson Strip (Exact Spark-to-Wheels Style) */
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 10px;
+      background: var(--crimson);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .lesson-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .lesson-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .lesson-card:hover { border-color: var(--crimson); transform: translateY(-1px); }
+    .lesson-card.active {
+      border: 2px solid var(--crimson);
+      background: #fff6f3;
+      box-shadow: 0 4px 12px rgba(143,35,30,0.12);
+    }
+    .lesson-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e2d8c5;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+    .lesson-card.active .lesson-num { background: var(--crimson); color: #fff; }
+    .lesson-title {
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .lesson-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* Detail Tabs Panel */
+    .panel {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #eee6d6;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(143,35,30,0.25);
+    }
+    .tab-body {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .part-box {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .part-box strong {
+      display: block;
+      font-size: 13px;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+    .part-box span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    /* Live Controls Tab */
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .ctrl-row:last-child { border-bottom: none; }
+    .ctrl-row label { font-weight: 800; font-size: 13px; min-width: 170px; }
+    .ctrl-row input[type="range"] { flex: 1; accent-color: var(--crimson); }
+    .ctrl-val { font-family: monospace; font-weight: 800; font-size: 14px; min-width: 54px; text-align: right; color: var(--crimson); }
+
+    .prompt-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .prompt-box input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .token-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tk-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1.5px solid var(--ink);
+    }
+
+    @media (max-width: 720px) {
+      .lesson-strip { grid-template-columns: repeat(2, 1fr); }
+      .stage-wrap { height: 390px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">Z</div>
+        <div>
+          <h1>PROMPT TO ANSWER</h1>
+          <small id="sub-brand">ENSIKLOPEDIA 3D CARA KERJA AI · @ZULLABS.ID</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-lang" class="btn-chip active" title="Ganti Bahasa">🌐 ID</button>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <canvas id="canvas3d"></canvas>
+      <div id="labels-layer"></div>
+      <div class="stage-top-right">
+        <button id="btn-labels" class="icon-btn accent" title="Tampilkan Label">🏷</button>
+        <button id="btn-play" class="icon-btn" title="Putar / Jeda">⏸</button>
+      </div>
+      <div class="stage-bot-right">
+        <button id="btn-zoom-in" title="Perbesar">+</button>
+        <button id="btn-zoom-out" title="Perkecil">−</button>
+        <button id="btn-reset" title="Reset Kamera">⌂</button>
+      </div>
+      <div class="watermark">zullabs.co.id · 3D INTERAKTIF</div>
+    </section>
+
+    <div class="chapter-pill" id="chapter-pill">ARSITEKTUR LLM · 5 BAB INTERAKTIF</div>
+
+    <nav class="lesson-strip" id="lesson-strip"></nav>
+
+    <section class="panel">
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="overview" id="t-overview">IKHTISAR</button>
+        <button class="tab-btn" data-tab="parts" id="t-parts">BAGIAN UTAMA</button>
+        <button class="tab-btn" data-tab="steps" id="t-steps">LANGKAH</button>
+        <button class="tab-btn" data-tab="controls" id="t-controls">KONTROL</button>
+      </div>
+      <div class="tab-body" id="tab-body"></div>
+    </section>
+  </div>
+
+  <script src="./lib/three.min.js"></script>
+  <script src="./lib/OrbitControls.js"></script>
+  <script src="./scenes.js"></script>
+  <script>
+    const LESSONS = [
+      {
+        key: 'tokenizer',
+        num: 1,
+        title: { id: 'TOKENIZER BPE', en: 'BPE TOKENIZER' },
+        sub: { id: '5 bagian · Pemecah Kata', en: '5 parts · Text Slicer' },
+        overview: {
+          id: 'AI tidak pernah membaca huruf seperti manusia. Sebelum diproses, kalimat prompt yang kamu ketik masuk ke mesin Tokenizer BPE (Byte-Pair Encoding), dipotong menjadi potongan kecil bernama token, lalu tiap token diubah menjadi nomor ID dari kamus berisi ~100.000 entri.',
+          en: 'AI never reads raw letters like humans. Your prompt enters a BPE Tokenizer, gets sliced into compact subword chunks called tokens, and each token maps to a numeric ID in a ~100,000-entry vocabulary.'
+        },
+        parts: [
+          { n: { id: 'Pemotong BPE', en: 'BPE Slicer' }, d: { id: 'Memecah kata panjang menjadi suku kata efisien yang sering muncul.', en: 'Splits words into frequent subword units.' } },
+          { n: { id: 'Blok Token', en: 'Token Blocks' }, d: { id: 'Unit terkecil yang diproses LLM (~3-4 huruf per token).', en: 'Smallest processing unit (~3-4 chars per token).' } },
+          { n: { id: 'Kamus 100K ID', en: '100K Vocabulary' }, d: { id: 'Tabel pencocokan potongan teks menjadi bilangan bulat unik.', en: 'Lookup table mapping text chunks to integer IDs.' } },
+          { n: { id: 'Konveyor Input', en: 'Input Conveyor' }, d: { id: 'Menyalurkan urutan ID token secara berurutan ke lapisan embedding.', en: 'Streams ordered token IDs into the embedding layer.' } },
+        ],
+        steps: {
+          id: ['1. Teks prompt masuk ke jalur input.', '2. Pisau BPE memotong teks menjadi potongan token.', '3. Tiap token dicocokkan ke Kamus ID menjadi angka unik.', '4. Urutan angka dikirim ke tahap Embedding 3D.'],
+          en: ['1. Raw prompt text enters the intake.', '2. BPE blade slices text into subword tokens.', '3. Each token looks up its unique integer ID.', '4. Ordered IDs advance to 3D Embedding.']
+        }
+      },
+      {
+        key: 'embedding',
+        num: 2,
+        title: { id: 'EMBEDDING 3D', en: '3D EMBEDDING' },
+        sub: { id: '5 bagian · Ruang Makna', en: '5 parts · Meaning Space' },
+        overview: {
+          id: 'Nomor ID token belum punya makna. Di tahap Embedding, tiap token ditempatkan sebagai titik koordinat di ruang vektor berdimensi ribuan (digambarkan sebagai ruang 3D di sini). Kata dengan makna dekat—seperti AI, LLM, dan Kode—otomatis mengumpul berdekatan!',
+          en: 'Raw token IDs carry no meaning yet. Embedding places every token as a coordinate vector in high-dimensional space (visualized in 3D here). Words with related meanings automatically cluster together.'
+        },
+        parts: [
+          { n: { id: 'Klaster AI & Kode', en: 'AI & Code Cluster' }, d: { id: 'Kata teknis berdekatan secara geometris karena sering dipakai bersama.', en: 'Technical terms cluster geometrically from shared context.' } },
+          { n: { id: 'Sumbu Koordinat', en: 'Coordinate Axes' }, d: { id: 'Model modern memakai 4.096 hingga 12.288 sumbu makna sekaligus.', en: 'Modern LLMs use 4,096 to 12,288 semantic axes.' } },
+          { n: { id: 'Jarak Cosine', en: 'Cosine Distance' }, d: { id: 'Sudut antar vektor menentukan seberapa mirip makna dua konsep.', en: 'Angle between vectors measures semantic similarity.' } },
+          { n: { id: 'Titik Asal', en: 'Origin Hub' }, d: { id: 'Pusat referensi arah seluruh vektor kata di ruang makna.', en: 'Central anchor for every semantic vector direction.' } },
+        ],
+        steps: {
+          id: ['1. Setiap ID token mengambil deretan angka vektor dari matriks Embedding.', '2. Vektor dipetakan ke koordinat ruang makna.', '3. Konsep serupa saling berdekatan (AI dekat Kode, Kopi dekat Teh).', '4. Posisi urutan kata ditambahkan agar AI tahu tata bahasa.'],
+          en: ['1. Each token ID looks up its dense vector row.', '2. Vectors map into semantic space.', '3. Similar concepts cluster closely.', '4. Positional encoding injects word order.']
+        }
+      },
+      {
+        key: 'attention',
+        num: 3,
+        title: { id: 'SELF-ATTENTION', en: 'SELF-ATTENTION' },
+        sub: { id: '4 Heads · Mesin Fokus', en: '4 Heads · Context Engine' },
+        overview: {
+          id: 'Inilah jantung revolusi AI modern! Mesin Self-Attention memungkinkan setiap kata "saling melirik" lewat Query (Q), Key (K), dan Value (V). Pada kalimat "Bank di tepi sungai", bobot fokus antara "Bank" dan "sungai" langsung melonjak (0.86) sehingga AI paham itu tepian sungai, bukan bank uang!',
+          en: 'The heart of modern AI! Self-Attention lets every token attend to others via Query (Q), Key (K), and Value (V). In "Bank by the river", attention weight surges between "Bank" and "river" so AI resolves context instantly.'
+        },
+        parts: [
+          { n: { id: '4 Attention Heads', en: '4 Attention Heads' }, d: { id: 'Bekerja paralel melacak subjek, lokasi, waktu, dan relasi kalimat.', en: 'Run in parallel tracking grammar, entities, and context.' } },
+          { n: { id: 'Query · Key · Value', en: 'Query · Key · Value' }, d: { id: 'Tiga proyeksi matriks untuk bertanya, mencocokkan, dan menyerap konteks.', en: 'Three projections to query, match, and blend context.' } },
+          { n: { id: 'Busur Fokus Kuat', en: 'High Attention Arc' }, d: { id: 'Jalur bobot tinggi (0.86) yang menyatukan makna "Bank" dan "sungai".', en: 'High-weight bridge disambiguating context.' } },
+          { n: { id: 'Token Konteks', en: 'Context Tokens' }, d: { id: 'Setiap token diperbarui maknanya berdasarkan seluruh kalimat.', en: 'Every token updates its meaning from surrounding words.' } },
+        ],
+        steps: {
+          id: ['1. Tiap token membuat vektor Query, Key, dan Value.', '2. Skor kecocokan Q × K dihitung ke seluruh kata di kalimat.', '3. Busur fokus menyala tebal pada pasangan kata paling relevan.', '4. Makna token diperkaya konteks sebelum lanjut ke lapisan berikutnya.'],
+          en: ['1. Each token projects Query, Key, and Value vectors.', '2. Dot-product scores compare Q × K across all tokens.', '3. Strong attention arcs illuminate relevant pairs.', '4. Contextualized vectors pass forward.']
+        }
+      },
+      {
+        key: 'transformer',
+        num: 4,
+        title: { id: 'TRANSFORMER STACK', en: 'TRANSFORMER STACK' },
+        sub: { id: '96 Lapisan · Mesin Inti', en: '96 Layers · Core Stack' },
+        overview: {
+          id: 'Satu blok Attention & MLP saja belum cukup untuk bernalar. LLM modern menumpuk 32 hingga 96+ blok Transformer secara vertikal—seperti blok mesin bertingkat! Pipa Residual di sisi luar menjaga informasi asli tidak hilang saat sinyal naik dari lapisan ke lapisan.',
+          en: 'One Attention + MLP block is not enough for reasoning. Modern LLMs stack 32 to 96+ Transformer blocks vertically like a multi-stage engine, while outer Residual Bypass pipes preserve signal integrity.'
+        },
+        parts: [
+          { n: { id: 'Blok Attention', en: 'Attention Block' }, d: { id: 'Menggabungkan informasi antar-token di tiap lantai arsitektur.', en: 'Mixes contextual information across tokens at every layer.' } },
+          { n: { id: 'Neural MLP', en: 'Feed-Forward MLP' }, d: { id: 'Gudang memori fakta & penalaran tempat miliaran bobot tersimpan.', en: 'Deep knowledge & reasoning bank storing billions of weights.' } },
+          { n: { id: 'Pipa Residual', en: 'Residual Bypass' }, d: { id: 'Jalur pintas luar agar sinyal tetap tajam melewati puluhan lapisan.', en: 'Outer highway preventing signal decay across deep stacks.' } },
+          { n: { id: 'Layer Norm', en: 'Layer Norm' }, d: { id: 'Menstabilkan angka aktivasi di setiap tahap pemrosesan.', en: 'Keeps numerical activations stable between stages.' } },
+        ],
+        steps: {
+          id: ['1. Sinyal vektor masuk dari dasar blok Transformer.', '2. Melewati Layer Norm → Multi-Head Attention → Neural MLP.', '3. Pipa Residual menambahkan sinyal asli ke hasil olahan.', '4. Proses diulang puluhan kali hingga pemahaman penuh terbentuk.'],
+          en: ['1. Vectors enter the bottom of the Transformer stack.', '2. Pass through Layer Norm → Attention → MLP.', '3. Residual pipes add original features back cleanly.', '4. Repeated dozens of times for deep reasoning.']
+        }
+      },
+      {
+        key: 'softmax',
+        num: 5,
+        title: { id: 'PROBABILITAS TOKEN', en: 'TOKEN PROBABILITY' },
+        sub: { id: 'Softmax & Temperature', en: 'Softmax & Temperature' },
+        overview: {
+          id: 'Di puncak arsitektur, AI tidak mengambil jawaban jadi dari database—melainkan menghitung peluang untuk setiap kata berikutnya lewat Softmax! Geser tuas Temperature di tab KONTROL: angka rendah (0.2) membuat AI fokus & konsisten, angka tinggi (1.2) membuatnya lebih kreatif.',
+          en: 'At the top, AI does not pull a canned answer from a database—it computes a probability distribution over the next token via Softmax! Adjust Temperature in CONTROLS: low values stay deterministic, high values explore creative words.'
+        },
+        parts: [
+          { n: { id: 'Kolom Probabilitas', en: 'Probability Pillars' }, d: { id: 'Tinggi kolom menunjukkan persentase peluang tiap kandidat kata.', en: 'Column heights display exact next-token likelihoods.' } },
+          { n: { id: 'Pengatur Temperature', en: 'Temperature Head' }, d: { id: 'Menentukan apakah AI selalu memilih juara #1 atau berani bereksplorasi.', en: 'Controls deterministic precision vs creative sampling.' } },
+          { n: { id: 'Fungsi Softmax', en: 'Softmax Layer' }, d: { id: 'Mengubah skor mentah (logit) menjadi persentase total 100%.', en: 'Converts raw logits into normalized percentages.' } },
+          { n: { id: 'Loop Autoregresif', en: 'Autoregressive Loop' }, d: { id: 'Kata terpilih langsung dimasukkan ulang sebagai input untuk kata selanjutnya!', en: 'Chosen token feeds right back in to predict the next!' } },
+        ],
+        steps: {
+          id: ['1. Lapisan akhir menghasilkan skor untuk semua kandidat kata.', '2. Softmax mengubah skor menjadi tinggi kolom probabilitas.', '3. Parameter Temperature mengatur ketajaman pilihan.', '4. Satu token dipilih, ditampilkan ke layar, lalu siklus diulang!'],
+          en: ['1. Final layer outputs scores across vocabulary.', '2. Softmax turns scores into probability columns.', '3. Temperature shapes the distribution sharpness.', '4. One token is sampled and fed back for the next step!']
+        }
+      }
+    ];
+
+    const state = {
+      lang: 'id',
+      lessonIdx: 0,
+      tab: 'overview',
+      playing: true,
+      showLabels: true,
+      speed: 1.0,
+      temperature: 0.45,
+      samplePrompt: 'Halo, jelaskan cara kerja AI!'
+    };
+
+    // Three.js Setup
+    const canvas = document.getElementById('canvas3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    const controls = new THREE.OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 4.2;
+    controls.maxDistance = 15.0;
+
+    // Warm Vintage Drafting Studio Lighting
+    scene.add(new THREE.AmbientLight(0xfff8eb, 0.72));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.92);
+    dirLight.position.set(6, 10, 7);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.35);
+    rimLight.position.set(-7, 4, -6);
+    scene.add(rimLight);
+
+    let activeBuild = null;
+    const labelsLayer = document.getElementById('labels-layer');
+    let labelEls = [];
+
+    function resize() {
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function loadLesson(idx) {
+      state.lessonIdx = idx;
+      const L = LESSONS[idx];
+      if (window.location.hash !== '#' + L.key) {
+        history.replaceState(null, '', '#' + L.key);
+      }
+      if (activeBuild) {
+        scene.remove(activeBuild.root);
+      }
+      activeBuild = window.AI3D_SCENES[L.key]();
+      scene.add(activeBuild.root);
+      camera.position.set(...activeBuild.cameraPos);
+      controls.target.set(...activeBuild.target);
+      controls.update();
+
+      // Rebuild 3D callout labels
+      labelsLayer.innerHTML = '';
+      labelEls = activeBuild.labels.map((lb) => {
+        const el = document.createElement('div');
+        el.className = 'pin-label';
+        el.textContent = lb[state.lang];
+        labelsLayer.appendChild(el);
+        return { el, lb };
+      });
+      renderUI();
+    }
+
+    function simpleTokenize(txt) {
+      const raw = (txt || '').match(/[A-Za-z0-9]+|[^\sA-Za-z0-9]/g) || [];
+      const out = [];
+      raw.forEach((tok) => {
+        if (tok.length > 6) {
+          out.push(tok.slice(0, 4), tok.slice(4));
+        } else {
+          out.push(tok);
+        }
+      });
+      return out.map((t) => {
+        let h = 1047;
+        for (let i = 0; i < t.length; i++) h = (h * 33 + t.charCodeAt(i)) % 98000;
+        return { text: t, id: h + 1000 };
+      });
+    }
+
+    function renderUI() {
+      const lang = state.lang;
+      const L = LESSONS[state.lessonIdx];
+
+      document.getElementById('sub-brand').textContent =
+        lang === 'id' ? 'ENSIKLOPEDIA 3D CARA KERJA AI · @ZULLABS.ID' : 'INTERACTIVE 3D AI ENGINE · @ZULLABS.ID';
+      document.getElementById('chapter-pill').textContent =
+        lang === 'id' ? 'ARSITEKTUR LLM · 5 BAB INTERAKTIF' : 'LLM ARCHITECTURE · 5 INTERACTIVE LESSONS';
+      document.getElementById('btn-lang').textContent = lang === 'id' ? '🌐 ID' : '🌐 EN';
+      document.getElementById('t-overview').textContent = lang === 'id' ? 'IKHTISAR' : 'OVERVIEW';
+      document.getElementById('t-parts').textContent = lang === 'id' ? 'BAGIAN UTAMA' : 'KEY PARTS';
+      document.getElementById('t-steps').textContent = lang === 'id' ? 'LANGKAH' : 'STEPS';
+      document.getElementById('t-controls').textContent = lang === 'id' ? 'KONTROL' : 'CONTROLS';
+
+      labelEls.forEach(({ el, lb }) => {
+        el.textContent = lb[lang];
+        el.style.display = state.showLabels ? 'block' : 'none';
+      });
+
+      // Lesson strip
+      const strip = document.getElementById('lesson-strip');
+      strip.innerHTML = LESSONS.map((item, i) => `
+        <button class="lesson-card ${i === state.lessonIdx ? 'active' : ''}" data-idx="${i}">
+          <span class="lesson-num">${item.num}</span>
+          <div class="lesson-title">${item.title[lang]}</div>
+          <div class="lesson-sub">${item.sub[lang]}</div>
+        </button>
+      `).join('');
+      strip.querySelectorAll('.lesson-card').forEach((b) => {
+        b.onclick = () => loadLesson(Number(b.dataset.idx));
+      });
+
+      // Tab buttons
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === state.tab);
+      });
+
+      // Tab body
+      const body = document.getElementById('tab-body');
+      if (state.tab === 'overview') {
+        body.innerHTML = `<p>${L.overview[lang]}</p>`;
+      } else if (state.tab === 'parts') {
+        body.innerHTML = `<div class="parts-grid">${L.parts
+          .map((p) => `<div class="part-box"><strong>${p.n[lang]}</strong><span>${p.d[lang]}</span></div>`)
+          .join('')}</div>`;
+      } else if (state.tab === 'steps') {
+        body.innerHTML = L.steps[lang].map((s) => `<p style="margin-bottom:6px"><strong>${s.slice(0, 2)}</strong> ${s.slice(3)}</p>`).join('');
+      } else {
+        const toks = simpleTokenize(state.samplePrompt);
+        const palette = ['#e0f2fe', '#dcfce7', '#fef3c7', '#fee2e2'];
+        body.innerHTML = `
+          <div class="ctrl-row">
+            <label>${lang === 'id' ? 'Kecepatan Animasi' : 'Animation Speed'}</label>
+            <input id="rng-speed" type="range" min="0.2" max="2.2" step="0.1" value="${state.speed}" />
+            <span class="ctrl-val" id="val-speed">${state.speed.toFixed(1)}×</span>
+          </div>
+          <div class="ctrl-row">
+            <label>${lang === 'id' ? 'Temperature (Kreativitas)' : 'Temperature (Creativity)'}</label>
+            <input id="rng-temp" type="range" min="0.15" max="1.3" step="0.05" value="${state.temperature}" />
+            <span class="ctrl-val" id="val-temp">${state.temperature.toFixed(2)}</span>
+          </div>
+          <div class="prompt-box">
+            <label style="font-weight:800;font-size:13px">${lang === 'id' ? 'Uji Tokenizer Langsung:' : 'Live Prompt Tokenizer:'}</label>
+            <input id="inp-prompt" type="text" value="${state.samplePrompt.replace(/"/g, '&quot;')}" />
+            <div class="token-pills" id="tok-pills">
+              ${toks.map((tk, i) => `<span class="tk-chip" style="background:${palette[i % palette.length]}">${tk.text} <small style="opacity:0.6">#${tk.id}</small></span>`).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('rng-speed').oninput = (e) => {
+          state.speed = parseFloat(e.target.value);
+          document.getElementById('val-speed').textContent = state.speed.toFixed(1) + '×';
+        };
+        document.getElementById('rng-temp').oninput = (e) => {
+          state.temperature = parseFloat(e.target.value);
+          document.getElementById('val-temp').textContent = state.temperature.toFixed(2);
+        };
+        document.getElementById('inp-prompt').oninput = (e) => {
+          state.samplePrompt = e.target.value;
+          const tk2 = simpleTokenize(state.samplePrompt);
+          document.getElementById('tok-pills').innerHTML = tk2
+            .map((tk, i) => `<span class="tk-chip" style="background:${palette[i % palette.length]}">${tk.text} <small style="opacity:0.6">#${tk.id}</small></span>`)
+            .join('');
+        };
+      }
+    }
+
+    // Wire UI buttons
+    document.querySelectorAll('.tab-btn').forEach((b) => {
+      b.onclick = () => { state.tab = b.dataset.tab; renderUI(); };
+    });
+    document.getElementById('btn-lang').onclick = () => {
+      state.lang = state.lang === 'id' ? 'en' : 'id';
+      renderUI();
+    };
+    document.getElementById('btn-labels').onclick = (e) => {
+      state.showLabels = !state.showLabels;
+      e.currentTarget.classList.toggle('accent', state.showLabels);
+      renderUI();
+    };
+    document.getElementById('btn-play').onclick = (e) => {
+      state.playing = !state.playing;
+      e.currentTarget.textContent = state.playing ? '⏸' : '▶';
+    };
+    document.getElementById('btn-zoom-in').onclick = () => {
+      camera.position.multiplyScalar(0.86);
+      controls.update();
+    };
+    document.getElementById('btn-zoom-out').onclick = () => {
+      camera.position.multiplyScalar(1.16);
+      controls.update();
+    };
+    document.getElementById('btn-reset').onclick = () => {
+      if (!activeBuild) return;
+      camera.position.set(...activeBuild.cameraPos);
+      controls.target.set(...activeBuild.target);
+      controls.update();
+    };
+
+    // Init from URL hash if present
+    const hashKey = (window.location.hash || '').replace('#', '');
+    const initIdx = Math.max(0, LESSONS.findIndex((l) => l.key === hashKey));
+    loadLesson(initIdx);
+
+    // Animation Loop + 3D->2D Callout Projection
+    let clockT = 0;
+    let lastNow = performance.now();
+    const projV = new THREE.Vector3();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastNow) / 1000);
+      lastNow = now;
+      if (state.playing) {
+        clockT += dt;
+        if (activeBuild && activeBuild.update) {
+          activeBuild.update(clockT, dt, state);
+        }
+      }
+      controls.update();
+      renderer.render(scene, camera);
+
+      if (state.showLabels && activeBuild) {
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        for (let i = 0; i < labelEls.length; i++) {
+          const { el, lb } = labelEls[i];
+          projV.copy(lb.pos).project(camera);
+          const x = (projV.x * 0.5 + 0.5) * w;
+          const y = (-projV.y * 0.5 + 0.5) * h;
+          const visible = projV.z < 1 && x > 36 && x < w - 36 && y > 24 && y < h - 24;
+          el.style.opacity = visible ? '1' : '0';
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
