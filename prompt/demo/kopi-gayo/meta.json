@@ -1,11 +1,11 @@
 {
   "slug": "kopi-gayo",
   "judul": "Dataran Tinggi Roastery",
-  "tipe": "hero",
+  "tipe": "landing",
   "industri": "Makanan & Minuman",
   "nada": "gelap",
   "harga": "gratis",
-  "ringkas": "Hero roastery kopi Gayo: biji kopi canvas jatuh berlapis kedalaman dengan parallax gulir dan judul serif.",
-  "efek": ["parallax scroll", "partikel canvas", "rotasi 3D semu", "hitung naik angka"],
+  "ringkas": "Landing roastery kopi Gayo: foto dokumenter Flow, cerita gulir kebun→cangkir, toko 3 biji & langganan.",
+  "efek": ["video hero", "cerita gulir lekat", "clip-path reveal", "hitung naik angka", "paralaks foto", "keranjang hidup"],
   "baru": true
 }

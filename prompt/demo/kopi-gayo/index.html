@@ -3,267 +3,552 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dataran Tinggi Roastery — Demo Prompt Zul Labs</title>
+<title>Dataran Tinggi Roastery — Arabika Gayo dari Takengon</title>
+<meta name="description" content="Roastery kecil di tepi Danau Lut Tawar. Arabika Gayo dari kebun keluarga, dijemur di para-para bambu, disangrai setiap Kamis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0E0A07;--surface:#1A120C;--text:#F3E9DC;--muted:#B8A48E;--accent:#D9A35B;--cherry:#8C3B1F;
-  --ease:cubic-bezier(.2,.7,.1,1);
+  --kopi:#0E0A07; --kopi-2:#17100B; --kopi-3:#231910;
+  --krem:#F1E8DA; --krem-2:#C9BBA5; --redup:#8E7F6C;
+  --aprikot:#E3A36F; --lumut:#5C6B45; --anggur:#7A2E2A;
+  --garis:rgba(241,232,218,.14);
+  --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{background:var(--kopi);color:var(--krem);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-#beans{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:5;pointer-events:none;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 90% at 30% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
-.glow{position:fixed;z-index:0;pointer-events:none;width:70vw;height:70vw;right:-20vw;top:-25vw;border-radius:50%;
-  background:radial-gradient(circle,rgba(217,163,91,.16),rgba(140,59,31,.06) 45%,transparent 70%)}
-header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
-  padding:22px clamp(20px,4vw,56px)}
-.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
-.logo svg{width:26px;height:26px}
-nav ul{display:flex;gap:34px;list-style:none;font-size:.88rem;color:var(--muted)}
-nav a:hover{color:var(--text)}
-.cart{font-size:.82rem;border:1px solid rgba(243,233,220,.22);padding:9px 16px;border-radius:999px}
-.cart:hover{border-color:var(--accent);color:var(--accent)}
-.hero{position:relative;z-index:3;min-height:100svh;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;
-  align-content:center;padding:120px clamp(20px,4vw,56px) 90px}
-.hero-inner{grid-column:1/10;will-change:transform,opacity}
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.8rem;letter-spacing:.08em;color:var(--accent);margin-bottom:28px}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
-h1{font-family:Fraunces,serif;font-weight:400;font-variation-settings:"opsz" 144;font-size:clamp(3rem,8.2vw,7.5rem);
-  line-height:.95;letter-spacing:-.025em}
-h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
-h1 .line span{display:inline-block}
-h1 em{font-style:italic;font-weight:300;color:var(--accent)}
-.lede{max-width:34rem;margin-top:30px;font-size:clamp(1rem,1.25vw,1.13rem);line-height:1.65;color:var(--muted)}
-.ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;
-  font-size:.95rem;font-weight:500;transition:color .3s var(--ease),border-color .3s}
-.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.btn-primary{background:var(--accent);color:#1A0F07}
-.btn-primary::before{content:"";position:absolute;inset:0;background:var(--text);transform:translateX(-101%);transition:transform .3s var(--ease)}
-.btn-primary:hover::before{transform:none}
-.btn span,.btn svg{position:relative}
-.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--aprikot);color:var(--kopi)}
+
+/* butiran film di seluruh halaman */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:butir 1.2s steps(4) infinite}
+@keyframes butir{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+.label{font:600 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--aprikot)}
+.serif{font-family:var(--serif);font-optical-sizing:auto}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+
+/* ---------- navigasi ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:22px var(--pad);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.nav.padat{background:rgba(14,10,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:14px;border-color:var(--garis)}
+.logo{font:500 21px/1 var(--serif);letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
+.logo small{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--krem-2)}
+.menu{display:flex;gap:34px;font-size:14.5px;color:var(--krem-2)}
+.menu a{position:relative;padding-block:4px}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--aprikot);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.menu a:hover{color:var(--krem)}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.tas{display:flex;align-items:center;gap:10px;font-size:14px;border:1px solid var(--garis);padding:9px 16px;border-radius:99px;transition:border-color .3s}
+.tas:hover{border-color:var(--aprikot)}
+.tas b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--aprikot);color:var(--kopi);font-size:12px}
+.tas.goyang b{animation:goyang .6s}
+@keyframes goyang{30%{transform:scale(1.35)}60%{transform:scale(.9)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.siap .hero-media video,.siap .hero-media img{transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(90deg,rgba(14,10,7,.86) 0%,rgba(14,10,7,.55) 38%,rgba(14,10,7,0) 70%),
+             linear-gradient(0deg,var(--kopi) 0%,rgba(14,10,7,0) 30%)}
+.hero-isi{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(40px,8vh,90px);max-width:1440px;margin-inline:auto}
+.hero h1{font:300 clamp(46px,7.4vw,118px)/.98 var(--serif);letter-spacing:-.035em;max-width:11.5ch;margin:22px 0 28px}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--aprikot)}
+.hero p.lead{max-width:44ch;color:var(--krem-2);font-size:clamp(16px,1.25vw,18.5px)}
+.aksi{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:99px;font-weight:500;font-size:15.5px;transition:background .35s,color .35s,border-color .35s,transform .35s}
+.btn-utama{background:var(--krem);color:var(--kopi)}
+.btn-utama:hover{background:var(--aprikot)}
+.btn-garis{border:1px solid rgba(241,232,218,.4)}
+.btn-garis:hover{border-color:var(--krem);background:rgba(241,232,218,.06)}
+.btn svg{transition:transform .35s}
 .btn:hover svg{transform:translateX(4px)}
-.btn-ghost{border:1px solid rgba(243,233,220,.3);color:var(--text)}
-.btn-ghost:hover{border-color:var(--text)}
-.stats{display:flex;margin-top:52px;max-width:44rem}
-.stat{flex:1;padding:0 28px;border-left:1px solid rgba(243,233,220,.16)}
-.stat:first-child{padding-left:0;border-left:0}
-.stat b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:clamp(1.6rem,2.8vw,2.6rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat b small{font-size:.45em;color:var(--muted);margin-left:4px;font-family:Inter,sans-serif;letter-spacing:0}
-.stat > span{display:block;margin-top:6px;font-size:.78rem;color:var(--muted);line-height:1.4}
-.notes{margin-top:24px;font-size:.85rem;color:var(--muted)}
-.notes i{font-family:Fraunces,serif;color:var(--text)}
-.scroll-cue{position:absolute;z-index:3;right:clamp(20px,4vw,56px);bottom:40px;display:flex;align-items:center;gap:14px;
-  font-size:.75rem;color:var(--muted);letter-spacing:.06em;writing-mode:vertical-rl}
-.scroll-cue i{display:block;width:1px;height:64px;background:linear-gradient(var(--accent),transparent);animation:pulse 2.2s var(--ease) infinite;transform-origin:top}
-@keyframes pulse{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-/* reveal */
-.rv{opacity:0;animation:rise .9s var(--ease) forwards}
-h1 .line span.rv{animation-name:riseLine}
-@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes riseLine{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
-/* section 2 */
-.story{position:relative;z-index:3;min-height:120vh;padding:18vh clamp(20px,4vw,56px) 14vh;
-  background:linear-gradient(180deg,transparent,rgba(26,18,12,.92) 22%,var(--surface));display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-content:center}
-.story blockquote{grid-column:2/9;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.7rem,3.6vw,3.3rem);line-height:1.15;letter-spacing:-.015em}
-.story blockquote em{color:var(--accent)}
-.story cite{display:block;margin-top:26px;font-style:normal;font-family:Inter,sans-serif;font-size:.85rem;color:var(--muted)}
-.contour{grid-column:2/12;margin-top:9vh;width:100%;height:auto}
-.contour text{font:500 11px Inter,sans-serif;fill:var(--muted)}
-.badge{position:fixed;right:12px;bottom:12px;z-index:50;font-size:11px;padding:7px 11px;border-radius:999px;
-  background:rgba(14,10,7,.78);border:1px solid rgba(243,233,220,.16);color:var(--muted);backdrop-filter:blur(6px)}
-.badge:hover{color:var(--text)}
-@media (max-width:900px){nav ul{display:none}.hero,.story{display:block}}
+.hero-bawah{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:clamp(40px,7vh,80px);padding-top:22px;border-top:1px solid var(--garis);font-size:13.5px;color:var(--krem-2)}
+.hero-bawah .koord{font-variant-numeric:tabular-nums}
+.gulir{display:flex;align-items:center;gap:10px}
+.gulir i{display:block;width:1px;height:38px;background:linear-gradient(var(--krem) 50%,transparent 50%);background-size:1px 200%;animation:turun 1.8s linear infinite}
+@keyframes turun{from{background-position:0 -38px}to{background-position:0 38px}}
+
+/* muncul bertahap */
+.m{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.m.on{opacity:1;transform:none}
+.m.d1{transition-delay:.12s}.m.d2{transition-delay:.24s}.m.d3{transition-delay:.36s}.m.d4{transition-delay:.48s}
+
+/* ---------- pembuka ---------- */
+.pembuka{padding:clamp(90px,14vw,190px) 0 clamp(70px,10vw,140px)}
+.pembuka-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(30px,6vw,100px);align-items:start}
+.pembuka h2{font:300 clamp(32px,3.9vw,60px)/1.08 var(--serif);letter-spacing:-.025em}
+.pembuka h2 em{color:var(--aprikot)}
+.pembuka .kanan p{color:var(--krem-2);max-width:52ch;margin-top:18px}
+.pembuka .kanan p:first-child{margin-top:0}
+
+/* ---------- cerita lekat: kebun ke cangkir ---------- */
+.cerita{position:relative}
+.cerita-lekat{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);overflow:hidden}
+.cerita-teks{display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) 60px;position:relative}
+.bab{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-40%);opacity:0;transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.bab.aktif{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.bab .no{font:300 clamp(70px,9vw,140px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(227,163,111,.55);display:block;margin-bottom:26px}
+.bab h3{font:400 clamp(30px,3.2vw,48px)/1.05 var(--serif);letter-spacing:-.02em;margin:14px 0 18px}
+.bab p{color:var(--krem-2);max-width:40ch}
+.bab .fakta{display:flex;gap:28px;margin-top:28px;padding-top:20px;border-top:1px solid var(--garis);font-size:13.5px;color:var(--redup)}
+.bab .fakta b{display:block;font:400 22px/1.2 var(--serif);color:var(--krem)}
+.cerita-foto{position:relative}
+.cerita-foto figure{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.cerita-foto figure.aktif{clip-path:inset(0 0 0 0)}
+.cerita-foto figure.lewat{clip-path:inset(0 0 0 0)}
+.cerita-foto img,.cerita-foto video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.cerita-foto figure.aktif img,.cerita-foto figure.aktif video{transform:scale(1)}
+.kemajuan{position:absolute;left:var(--pad);bottom:44px;display:flex;gap:8px;z-index:2}
+.kemajuan i{width:34px;height:2px;background:var(--garis);position:relative;overflow:hidden}
+.kemajuan i::after{content:"";position:absolute;inset:0;background:var(--aprikot);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.kemajuan i.on::after{transform:scaleX(1)}
+.cerita-ruang{height:400svh}
+
+/* ---------- angka ---------- */
+.angka{position:relative;padding:clamp(90px,12vw,170px) 0;overflow:hidden}
+.angka-bg{position:absolute;inset:0;background:url(assets/tekstur.webp) center/cover;opacity:.32}
+.angka::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 30% 50%,rgba(14,10,7,.55),var(--kopi) 75%)}
+.angka .wrap{position:relative;z-index:2}
+.angka-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:1px solid var(--garis)}
+.angka-grid div{padding:34px 30px 0 0}
+.angka-grid div+div{padding-left:30px;border-left:1px solid var(--garis)}
+.angka-grid strong{display:block;font:300 clamp(54px,6.6vw,104px)/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.angka-grid strong sup{font-size:.32em;letter-spacing:0;color:var(--aprikot);vertical-align:top;margin-left:6px;position:relative;top:.5em}
+.angka-grid>div>span{display:block;margin-top:12px;color:var(--krem-2);font-size:15px;max-width:26ch}
+.angka h2{font:300 clamp(30px,3.4vw,52px)/1.1 var(--serif);letter-spacing:-.02em;max-width:22ch}
+
+/* ---------- produk ---------- */
+.produk{padding:clamp(90px,12vw,170px) 0}
+.kepala{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px}
+.kepala h2{font:300 clamp(36px,4.4vw,68px)/1.02 var(--serif);letter-spacing:-.03em;margin-top:16px}
+.kepala p{color:var(--krem-2);max-width:36ch}
+.produk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.kartu{display:flex;flex-direction:column}
+.kartu-foto{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--kopi-2)}
+.kartu-foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.kartu:hover .kartu-foto img{transform:scale(1.045)}
+.kartu-foto .proses{position:absolute;top:16px;left:16px;background:rgba(14,10,7,.78);backdrop-filter:blur(8px);padding:7px 12px;border-radius:99px;font-size:12px;letter-spacing:.06em}
+.kartu-isi{padding-top:22px;display:flex;flex-direction:column;flex:1}
+.kartu-isi .baris{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.kartu-isi h3{font:400 28px/1.1 var(--serif);letter-spacing:-.015em}
+.kartu-isi .harga{font-variant-numeric:tabular-nums;color:var(--krem)}
+.kartu-isi .rasa{color:var(--krem-2);font-size:15px;margin:10px 0 18px}
+.skala{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:12.5px;color:var(--redup);margin-bottom:22px}
+.skala i{align-self:center;height:3px;background:var(--garis);position:relative}
+.skala i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--n);background:var(--krem-2)}
+.tambah{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border:1px solid var(--garis);border-radius:99px;font-size:15px;transition:background .35s,color .35s,border-color .35s}
+.tambah:hover{background:var(--krem);color:var(--kopi);border-color:var(--krem)}
+.tambah.ok{background:var(--lumut);border-color:var(--lumut);color:var(--krem)}
+
+/* ---------- petani ---------- */
+.petani{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;background:var(--kopi-2)}
+.petani-foto{position:relative;overflow:hidden}
+.petani-foto img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.petani-teks{display:flex;flex-direction:column;justify-content:center;padding:clamp(50px,8vw,130px) var(--pad)}
+.petani blockquote{font:300 clamp(28px,3vw,46px)/1.18 var(--serif);letter-spacing:-.02em;margin:26px 0 34px}
+.petani blockquote::before{content:"“";display:block;font-size:2.4em;line-height:.6;color:var(--aprikot);margin-bottom:10px}
+.petani cite{font-style:normal;color:var(--krem-2);font-size:15px}
+.petani cite b{display:block;color:var(--krem);font-weight:500}
+.mitra{display:flex;gap:40px;margin-top:54px;padding-top:26px;border-top:1px solid var(--garis);color:var(--krem-2);font-size:14px}
+.mitra b{display:block;font:400 30px/1 var(--serif);color:var(--krem);margin-bottom:6px}
+
+/* ---------- galeri seduh ---------- */
+.seduh{padding:clamp(90px,12vw,170px) 0}
+.galeri{display:grid;grid-template-columns:1.25fr .9fr;grid-template-rows:auto auto;gap:clamp(14px,1.6vw,24px)}
+.galeri figure{overflow:hidden;position:relative}
+.galeri img{width:100%;height:100%;object-fit:cover}
+.galeri .g1{grid-row:span 2;aspect-ratio:4/5}
+.galeri .g2{aspect-ratio:16/10}
+.galeri figcaption{position:absolute;left:18px;bottom:16px;font-size:13px;color:var(--krem);background:rgba(14,10,7,.7);padding:6px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+.resep{padding:clamp(26px,3vw,40px);background:var(--kopi-2);border:1px solid var(--garis);display:flex;flex-direction:column;justify-content:space-between}
+.resep h3{font:400 30px/1.1 var(--serif);margin:14px 0 22px}
+.resep ol{list-style:none;counter-reset:r}
+.resep li{counter-increment:r;display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:13px 0;border-top:1px solid var(--garis);font-size:15px;color:var(--krem-2)}
+.resep li::before{content:counter(r,decimal-leading-zero);color:var(--aprikot);font-size:12.5px;padding-top:3px}
+.resep li b{font-weight:500;color:var(--krem);font-variant-numeric:tabular-nums}
+
+/* ---------- langganan ---------- */
+.langganan{position:relative;padding:clamp(100px,14vw,200px) 0;overflow:hidden}
+.langganan-bg{position:absolute;inset:0}
+.langganan-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.langganan::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,10,7,.92) 0%,rgba(14,10,7,.7) 50%,rgba(14,10,7,.35) 100%)}
+.langganan .wrap{position:relative;z-index:2}
+.langganan h2{font:300 clamp(38px,5vw,78px)/1 var(--serif);letter-spacing:-.035em;max-width:12ch;margin:18px 0 22px}
+.langganan p{color:var(--krem-2);max-width:44ch}
+.pilih{display:flex;gap:10px;margin:34px 0 18px;flex-wrap:wrap}
+.pilih button{padding:11px 18px;border:1px solid var(--garis);border-radius:99px;font-size:14.5px;transition:all .3s}
+.pilih button[aria-pressed=true]{background:var(--krem);color:var(--kopi);border-color:var(--krem)}
+.form{display:flex;gap:10px;max-width:520px;flex-wrap:wrap}
+.form input{flex:1;min-width:220px;padding:16px 22px;border-radius:99px;border:1px solid rgba(241,232,218,.3);background:rgba(14,10,7,.5);color:var(--krem);font:inherit;font-size:15.5px;outline:none;transition:border-color .3s}
+.form input:focus{border-color:var(--aprikot)}
+.form-catatan{margin-top:14px;font-size:13.5px;color:var(--redup);min-height:1.4em}
+.form-catatan.ok{color:var(--aprikot)}
+
+/* ---------- kunjungi ---------- */
+.kunjungi{padding:clamp(90px,12vw,170px) 0 clamp(60px,8vw,110px)}
+.kunjungi-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.kunjungi-foto{aspect-ratio:16/10;overflow:hidden}
+.kunjungi-foto img{width:100%;height:100%;object-fit:cover}
+.kunjungi h2{font:300 clamp(34px,3.8vw,58px)/1.04 var(--serif);letter-spacing:-.03em;margin:16px 0 26px}
+.info{display:grid;gap:18px;font-size:15.5px;color:var(--krem-2)}
+.info b{display:block;color:var(--krem);font-weight:500;margin-bottom:2px}
+.buka{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px}
+.buka i{width:8px;height:8px;border-radius:50%;background:var(--redup)}
+.buka.ya i{background:#8FB35E;box-shadow:0 0 0 4px rgba(143,179,94,.18)}
+
+footer{border-top:1px solid var(--garis);padding:40px 0 34px;color:var(--redup);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.besar{font:300 clamp(60px,14vw,230px)/.8 var(--serif);letter-spacing:-.05em;color:var(--kopi-3);padding:20px var(--pad) 0;white-space:nowrap;overflow:hidden;user-select:none}
+
+/* ---------- responsif ---------- */
+@media (max-width:960px){
+  .menu{display:none}
+  .pembuka-grid,.petani,.kunjungi-grid{grid-template-columns:1fr}
+  .petani-foto{min-height:70svh}
+  .cerita-lekat{grid-template-columns:1fr;grid-template-rows:46svh 1fr}
+  .cerita-foto{grid-row:1}
+  .cerita-teks{grid-row:2;padding:20px var(--pad) 80px}
+  .bab{top:24px;transform:translateY(16px)}
+  .bab.aktif{transform:none}
+  .bab .no{font-size:56px;margin-bottom:10px}
+  .bab h3{margin:8px 0 10px}
+  .bab .fakta{margin-top:16px;padding-top:14px}
+  .kemajuan{bottom:26px}
+  .produk-grid{grid-template-columns:1fr;gap:56px}
+  .galeri{grid-template-columns:1fr}
+  .galeri .g1{grid-row:auto}
+  .kepala{flex-direction:column;align-items:start}
+}
 @media (max-width:640px){
-  header{padding:16px 18px}
-  .hero{padding:96px 18px 80px}
-  h1{font-size:clamp(2.55rem,12vw,2.95rem)}
-  .lede{margin-top:20px;font-size:.98rem}
-  .ctas{flex-direction:column}.btn{justify-content:center}
-  .stats{margin-top:40px}
-  .stat{padding:0 12px}.stat > span{font-size:.7rem}
-  .scroll-cue{display:none}
-  .story blockquote{font-size:1.6rem}
-  .cart{padding:8px 12px;font-size:.78rem}
+  body{font-size:16px}
+  .nav{padding-block:16px}
+  .logo small{display:none}
+  .hero::before{background:linear-gradient(0deg,rgba(14,10,7,.95) 8%,rgba(14,10,7,.45) 55%,rgba(14,10,7,.15) 100%)}
+  .hero-bawah .koord{display:none}
+  .angka-grid{grid-template-columns:1fr}
+  .angka-grid div,.angka-grid div+div{padding:28px 0 26px;border-left:0;border-bottom:1px solid var(--garis)}
+  .mitra{gap:24px;flex-wrap:wrap}
+  .btn{padding:15px 22px}
+  .bab .fakta{gap:18px}
 }
 @media (prefers-reduced-motion:reduce){
-  .rv,h1 .line span.rv{opacity:1!important;transform:none!important;animation:none!important}
-  .scroll-cue i{animation:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .m{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<div class="glow"></div>
-<canvas id="beans" aria-hidden="true"></canvas>
-<div class="vignette"></div>
-<div class="grain"></div>
 
-<header>
-  <a class="logo" href="#" aria-label="Dataran Tinggi Roastery, beranda">
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="13" transform="rotate(28 16 16)" fill="#D9A35B"/><path d="M11 6c6 5-1 15 10 20" stroke="#0E0A07" stroke-width="2" stroke-linecap="round"/></svg>
-    Dataran Tinggi
-  </a>
-  <nav aria-label="Utama"><ul><li><a href="#">Biji</a></li><li><a href="#">Kebun</a></li><li><a href="#">Seduh</a></li><li><a href="#">Kunjungi</a></li></ul></nav>
-  <a class="cart" href="#">Keranjang (0)</a>
+<header class="nav" id="nav">
+  <a href="#" class="logo">Dataran Tinggi <small>Roastery · Takengon</small></a>
+  <nav class="menu" aria-label="Utama">
+    <a href="#kebun">Kebun</a><a href="#biji">Biji</a><a href="#seduh">Seduh</a><a href="#kunjungi">Kunjungi</a>
+  </nav>
+  <a href="#biji" class="tas" id="tas" aria-live="polite">Keranjang <b id="jumlah">0</b></a>
 </header>
 
 <main>
-<section class="hero" id="hero">
-  <div class="hero-inner" id="heroInner">
-    <p class="eyebrow rv" style="animation-delay:.05s">Arabika Gayo · Panen Raya 2026</p>
-    <h1>
-      <span class="line"><span class="rv" style="animation-delay:.18s">Tumbuh di atas <em>awan,</em></span></span>
-      <span class="line"><span class="rv" style="animation-delay:.3s">disangrai perlahan.</span></span>
-    </h1>
-    <p class="lede rv" style="animation-delay:.5s">Biji arabika dari kebun keluarga di lereng Bur Ni Telong, dijemur di para-para bambu dan disangrai dalam takaran kecil setiap Kamis.</p>
-    <div class="ctas rv" style="animation-delay:.62s">
-      <a class="btn btn-primary" href="#"><span>Pesan Biji Panen Ini</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost" href="#kebun"><span>Kenali Kebun Kami</span></a>
-    </div>
-    <div class="stats rv" style="animation-delay:.74s">
-      <div class="stat"><b><span data-count="1450" data-fmt="thousand">1.450</span><small>mdpl</small></b><span>Ketinggian kebun di Bies, Aceh Tengah</span></div>
-      <div class="stat"><b><span data-count="86.5" data-fmt="dec">86,5</span></b><span>Skor cupping panel Q-grader</span></div>
-      <div class="stat"><b><span data-count="22">22</span><small>hari</small></b><span>Penjemuran lambat di para-para</span></div>
-    </div>
-    <p class="notes rv" style="animation-delay:.86s">Catatan rasa — <i>gula aren, jeruk nipis, rempah kayu manis.</i></p>
+<section class="hero" id="atas">
+  <div class="hero-media">
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero.webp">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
   </div>
-  <div class="scroll-cue" aria-hidden="true"><i></i>Gulir untuk menyelam</div>
+  <div class="hero-isi">
+    <span class="label m">Arabika Gayo · Panen Raya 2026</span>
+    <h1 class="m d1">Tumbuh di atas awan, <em>disangrai perlahan.</em></h1>
+    <p class="lead m d2">Biji arabika dari kebun keluarga di lereng Bur Ni Telong, dijemur di para-para bambu dan disangrai dalam takaran kecil setiap Kamis.</p>
+    <div class="aksi m d3">
+      <a href="#biji" class="btn btn-utama">Pesan biji panen ini
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a href="#kebun" class="btn btn-garis">Kenali kebun kami</a>
+    </div>
+    <div class="hero-bawah m d4">
+      <span class="koord">4°37′ LU · 96°50′ BT — Danau Lut Tawar, Aceh Tengah</span>
+      <span class="gulir"><i></i> Gulir pelan</span>
+    </div>
+  </div>
 </section>
 
-<section class="story" id="kebun">
-  <blockquote>“Kopi di sini tumbuh pelan karena udaranya dingin. Kami ikut pelan — memetik hanya ceri yang <em>merah penuh</em>, satu per satu.”
-    <cite>— Pak Aman Rahmi, petani mitra sejak 2014</cite></blockquote>
-  <svg class="contour" viewBox="0 0 1000 260" fill="none" aria-label="Peta kontur ketinggian kebun dari Danau Lut Tawar ke lereng gunung">
-    <g stroke="#D9A35B" stroke-width="1">
-      <path opacity=".18" d="M0 240C140 230 220 200 330 196S520 210 640 170 860 120 1000 128"/>
-      <path opacity=".28" d="M0 220C150 210 240 176 350 170S530 180 650 140 860 92 1000 98"/>
-      <path opacity=".38" d="M40 200C170 186 260 150 370 142S540 150 660 110 860 62 1000 66"/>
-      <path opacity=".5" d="M120 180C230 162 300 126 390 116S550 120 670 82 850 36 960 38"/>
-      <path opacity=".7" d="M240 160C310 140 350 104 410 92S560 92 680 58 820 22 900 18"/>
-    </g>
-    <path d="M0 252C200 248 260 236 330 232" stroke="#8C3B1F" stroke-width="2" opacity=".8"/>
-    <circle cx="680" cy="58" r="5" fill="#D9A35B"/><circle cx="680" cy="58" r="12" stroke="#D9A35B" opacity=".4"/>
-    <text x="696" y="54">Kebun Bies · 1.450 mdpl</text>
-    <text x="10" y="236">Danau Lut Tawar · 1.200 mdpl</text>
-  </svg>
+<section class="pembuka wrap" id="kebun">
+  <div class="pembuka-grid">
+    <span class="label m">Kebun ke cangkir</span>
+    <div>
+      <h2 class="m">Kopi yang baik tidak bisa dikejar. Ia ditunggu — <em>sembilan bulan</em> dari bunga sampai ceri merah.</h2>
+      <div class="kanan" style="margin-top:34px">
+        <p class="m d1">Kami bekerja dengan dua belas keluarga petani di Kecamatan Bies dan Pegasing. Mereka memetik hanya ceri yang benar-benar matang, satu per satu, lalu kami bayar di atas harga pasar karena kerja tangan seperti itu pantas dihargai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cerita" id="cerita" aria-label="Proses dari kebun ke cangkir">
+  <div class="cerita-lekat">
+    <div class="cerita-teks">
+      <article class="bab aktif">
+        <span class="no">01</span><span class="label">Petik</span>
+        <h3>Hanya yang merah tua.</h3>
+        <p>Ceri dipetik dengan tangan antara Oktober dan Januari. Yang masih kuning dibiarkan sampai minggu depan — kesabaran ini yang membuat rasa manisnya utuh.</p>
+        <div class="fakta"><span><b>1.450 m</b>ketinggian kebun</span><span><b>±60 kg</b>ceri per petani per hari</span></div>
+      </article>
+      <article class="bab">
+        <span class="no">02</span><span class="label">Jemur</span>
+        <h3>Dua puluh dua hari di para-para.</h3>
+        <p>Biji dijemur di rak bambu beratap plastik, dibalik tiap dua jam agar kering merata. Udara dingin dataran tinggi membuat prosesnya lambat — dan rasanya lebih bersih.</p>
+        <div class="fakta"><span><b>22 hari</b>penjemuran</span><span><b>11%</b>kadar air akhir</span></div>
+      </article>
+      <article class="bab">
+        <span class="no">03</span><span class="label">Sangrai</span>
+        <h3>Lima kilo, setiap Kamis.</h3>
+        <p>Kami menyangrai dalam takaran kecil dengan mesin drum besi tuang, mencatat suhu tiap tiga puluh detik. Profil medium agar gula aren dan jeruknya tetap terdengar.</p>
+        <div class="fakta"><span><b>5 kg</b>per sekali sangrai</span><span><b>11 mnt</b>waktu sangrai</span></div>
+      </article>
+      <article class="bab">
+        <span class="no">04</span><span class="label">Seduh</span>
+        <h3>Sampai di cangkirmu dalam empat hari.</h3>
+        <p>Dikemas di hari yang sama, dikirim Jumat pagi. Kantong berkatup satu arah menjaga aromanya sampai tiga bulan, tapi paling enak diminum di minggu kedua.</p>
+        <div class="fakta"><span><b>4 hari</b>sampai Jawa</span><span><b>Minggu ke-2</b>puncak rasa</span></div>
+      </article>
+    </div>
+    <div class="cerita-foto">
+      <figure class="aktif"><img src="assets/ceri.webp" alt="Tangan petani menggenggam ceri kopi merah yang baru dipetik"></figure>
+      <figure><img src="assets/jemur.webp" alt="Rak bambu para-para berisi kopi yang sedang dijemur"></figure>
+      <figure><video muted loop playsinline preload="none" poster="assets/sangrai.webp" data-src="assets/sangrai.mp4"></video></figure>
+      <figure><img src="assets/seduh.webp" alt="Air panas dituang perlahan ke dripper V60"></figure>
+    </div>
+    <div class="kemajuan" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cerita-ruang"></div>
+</section>
+
+<section class="angka">
+  <div class="angka-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="label m">Asal-usul dalam angka</span>
+    <h2 class="m d1" style="margin-top:16px">Setiap kantong bisa ditelusuri sampai ke kebunnya.</h2>
+    <div class="angka-grid">
+      <div class="m"><strong><span data-angka="1450">0</span><sup>mdpl</sup></strong><span>Ketinggian kebun keluarga di lereng Bur Ni Telong.</span></div>
+      <div class="m d1"><strong><span data-angka="86.5" data-desimal="1">0</span><sup>SCA</sup></strong><span>Skor cupping panen 2026, dinilai Q-grader independen.</span></div>
+      <div class="m d2"><strong><span data-angka="12">0</span><sup>keluarga</sup></strong><span>Petani mitra yang kami bayar di atas harga pasar.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="produk wrap" id="biji">
+  <div class="kepala">
+    <div><span class="label m">Biji panen ini</span><h2 class="m d1">Tiga proses,<br>satu kebun.</h2></div>
+    <p class="m d2">Semua dari ceri yang sama. Yang membedakan hanya cara ia dikeringkan — dan itu mengubah segalanya di cangkir.</p>
+  </div>
+  <div class="produk-grid">
+    <article class="kartu m">
+      <div class="kartu-foto"><img src="assets/natural.webp" alt="Kantong kopi Gayo Natural" loading="lazy"><span class="proses">Natural · 250 g</span></div>
+      <div class="kartu-isi">
+        <div class="baris"><h3>Gayo Natural</h3><span class="harga">Rp95.000</span></div>
+        <p class="rasa">Stroberi matang, cokelat susu, akhir yang panjang.</p>
+        <div class="skala"><span>Keasaman</span><i style="--n:55%"></i><span>Badan</span><i style="--n:80%"></i><span>Manis</span><i style="--n:85%"></i></div>
+        <button class="tambah" data-nama="Gayo Natural">Tambah ke keranjang <span>+</span></button>
+      </div>
+    </article>
+    <article class="kartu m d1">
+      <div class="kartu-foto"><img src="assets/honey.webp" alt="Kantong kopi Gayo Honey" loading="lazy"><span class="proses">Honey · 250 g</span></div>
+      <div class="kartu-isi">
+        <div class="baris"><h3>Gayo Honey</h3><span class="harga">Rp105.000</span></div>
+        <p class="rasa">Gula aren, jeruk nipis, rempah kayu manis.</p>
+        <div class="skala"><span>Keasaman</span><i style="--n:70%"></i><span>Badan</span><i style="--n:65%"></i><span>Manis</span><i style="--n:90%"></i></div>
+        <button class="tambah" data-nama="Gayo Honey">Tambah ke keranjang <span>+</span></button>
+      </div>
+    </article>
+    <article class="kartu m d2">
+      <div class="kartu-foto"><img src="assets/wine.webp" alt="Kantong kopi Gayo Wine" loading="lazy"><span class="proses">Wine · 250 g</span></div>
+      <div class="kartu-isi">
+        <div class="baris"><h3>Gayo Wine</h3><span class="harga">Rp125.000</span></div>
+        <p class="rasa">Anggur merah, kismis, sedikit tanin seperti teh hitam.</p>
+        <div class="skala"><span>Keasaman</span><i style="--n:75%"></i><span>Badan</span><i style="--n:85%"></i><span>Manis</span><i style="--n:70%"></i></div>
+        <button class="tambah" data-nama="Gayo Wine">Tambah ke keranjang <span>+</span></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="petani">
+  <div class="petani-foto"><img src="assets/petani.webp" alt="Petani perempuan Gayo memetik ceri kopi di kebun" loading="lazy" id="petaniFoto"></div>
+  <div class="petani-teks">
+    <span class="label m">Orang di balik kebun</span>
+    <blockquote class="m d1">Dulu kami jual ceri ke tengkulak, tidak tahu ke mana perginya. Sekarang saya tahu kopi saya diminum orang di Bandung — dan mereka tahu nama saya.</blockquote>
+    <cite class="m d2"><b>Inen Sari</b>Petani mitra sejak 2019, Kampung Kute Lot</cite>
+    <div class="mitra m d3">
+      <span><b>3,2 ha</b>kebun keluarga</span>
+      <span><b>+38%</b>pendapatan sejak bermitra</span>
+      <span><b>2026</b>panen ketujuh bersama</span>
+    </div>
+  </div>
+</section>
+
+<section class="seduh wrap" id="seduh">
+  <div class="kepala">
+    <div><span class="label m">Cara kami menyeduh</span><h2 class="m d1">Pelan saja.<br>Kopinya tidak ke mana-mana.</h2></div>
+  </div>
+  <div class="galeri">
+    <figure class="g1 m"><img src="assets/danau.webp" alt="Secangkir kopi hitam di beranda tepi danau berkabut" loading="lazy"><figcaption>Pagi di beranda, Lut Tawar</figcaption></figure>
+    <figure class="g2 m d1"><img src="assets/cupping.webp" alt="Sesi cupping dengan mangkuk kaca dan sendok" loading="lazy"><figcaption>Cupping setiap Rabu sore</figcaption></figure>
+    <div class="resep m d2">
+      <div><span class="label">Resep V60 kami</span><h3>Gayo Honey, 1 cangkir</h3></div>
+      <ol>
+        <li>Kopi, gilingan sedang-halus<b>15 g</b></li>
+        <li>Air, suhu<b>92 °C</b></li>
+        <li>Blooming, tunggu<b>40 dtk</b></li>
+        <li>Tuang melingkar sampai<b>240 g</b></li>
+        <li>Total waktu seduh<b>2:45</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="langganan" id="langganan">
+  <div class="langganan-bg" aria-hidden="true"><img src="assets/jemur.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <span class="label m">Kiriman Kamis</span>
+    <h2 class="m d1">Biji segar, tiap dua minggu.</h2>
+    <p class="m d2">Kami pilihkan dari sangraian minggu itu, kirim ke rumahmu, dan sertakan catatan kecil dari kebun asalnya. Berhenti kapan saja.</p>
+    <div class="pilih m d3" role="group" aria-label="Ukuran langganan">
+      <button aria-pressed="false" data-harga="Rp180.000">2 × 250 g</button>
+      <button aria-pressed="true" data-harga="Rp340.000">4 × 250 g</button>
+      <button aria-pressed="false" data-harga="Rp620.000">1 kg + 2 × 250 g</button>
+    </div>
+    <form class="form m d4" id="formLangganan" novalidate>
+      <input type="email" id="surel" placeholder="Alamat surelmu" aria-label="Alamat surel" required>
+      <button class="btn btn-utama" type="submit">Mulai langganan · <span id="hargaPilih">Rp340.000</span></button>
+    </form>
+    <p class="form-catatan" id="catatan" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="kunjungi wrap" id="kunjungi">
+  <div class="kunjungi-grid">
+    <div class="kunjungi-foto m"><img src="assets/kedai.webp" alt="Interior kedai dan ruang sangrai Dataran Tinggi" loading="lazy"></div>
+    <div>
+      <span class="label m">Kunjungi kami</span>
+      <h2 class="m d1">Mampir, cium aroma sangrai hari Kamis.</h2>
+      <div class="info m d2">
+        <div><b>Alamat</b>Jl. Lebe Kader No. 17, Takengon, Aceh Tengah</div>
+        <div><b>Jam buka</b>Selasa – Minggu, 08.00 – 18.00 WIB<br><span class="buka" id="statusBuka"><i></i><span>Memeriksa…</span></span></div>
+        <div><b>Hubungi</b>halo@datarantinggi.id · 0812 0000 0000</div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
-<a class="badge" href="https://zullabs.co.id/prompt/" target="_blank" rel="noopener">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+<footer>
+  <div class="besar" aria-hidden="true">Dataran Tinggi</div>
+  <div class="wrap">
+    <span>© 2026 Dataran Tinggi Roastery — merek fiktif untuk contoh template.</span>
+    <span>Instagram · Tokopedia · WhatsApp</span>
+  </div>
+</footer>
 
 <script>
-(()=>{
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv = document.getElementById('beans'), ctx = cv.getContext('2d');
-let W=0,H=0,DPR=1, beans=[], sprites=[];
-const mouse={x:0,y:0,tx:0,ty:0}; let scrollY=0, sy=0;
+(() => {
+  const kurangGerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Pre-render bean sprites (front + back views) for performance
-function makeSprite(size, blur){
-  const c=document.createElement('canvas'); const pad=size*0.6;
-  c.width=c.height=Math.ceil((size+pad)*2);
-  const g=c.getContext('2d'); const cx=c.width/2, cy=c.height/2;
-  const rx=size*0.68, ry=size;
-  g.filter = blur>0 ? `blur(${blur}px)` : 'none';
-  // shadow
-  g.save(); g.shadowColor='rgba(0,0,0,.55)'; g.shadowBlur=size*0.5; g.shadowOffsetY=size*0.18;
-  const grd=g.createRadialGradient(cx-rx*0.35,cy-ry*0.4,size*0.1,cx,cy,ry*1.1);
-  grd.addColorStop(0,'#A8724A'); grd.addColorStop(0.35,'#5A3420'); grd.addColorStop(1,'#1F1008');
-  g.fillStyle=grd; g.beginPath(); g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); g.fill(); g.restore();
-  // rim light
-  g.strokeStyle='rgba(217,163,91,.18)'; g.lineWidth=Math.max(1,size*0.04);
-  g.beginPath(); g.ellipse(cx,cy,rx*0.97,ry*0.97,0,Math.PI*1.1,Math.PI*1.6); g.stroke();
-  // S crease
-  g.lineCap='round';
-  g.strokeStyle='#170A04'; g.lineWidth=Math.max(1.2,size*0.12);
-  g.beginPath(); g.moveTo(cx,cy-ry*0.82);
-  g.bezierCurveTo(cx-rx*0.42,cy-ry*0.3,cx+rx*0.42,cy+ry*0.3,cx,cy+ry*0.82); g.stroke();
-  g.strokeStyle='rgba(168,114,74,.35)'; g.lineWidth=Math.max(.6,size*0.035);
-  g.beginPath(); g.moveTo(cx+size*0.08,cy-ry*0.78);
-  g.bezierCurveTo(cx-rx*0.3,cy-ry*0.28,cx+rx*0.5,cy+ry*0.3,cx+size*0.08,cy+ry*0.78); g.stroke();
-  // specular
-  const sp=g.createRadialGradient(cx-rx*0.4,cy-ry*0.45,0,cx-rx*0.4,cy-ry*0.45,size*0.5);
-  sp.addColorStop(0,'rgba(255,225,190,.35)'); sp.addColorStop(1,'rgba(255,225,190,0)');
-  g.fillStyle=sp; g.beginPath(); g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); g.fill();
-  return c;
-}
-function resize(){
-  DPR=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight;
-  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-}
-function seed(){
-  const n = W<=640 ? 22 : 42; beans=[]; sprites=[];
-  // three layers: far, mid, near
-  const layers=[{z:[.3,.55],blur:3},{z:[.6,.95],blur:0},{z:[1.05,1.4],blur:1.2}];
-  layers.forEach((L,i)=>{ const base = (W<=640?14:20)*(i===0?.7:i===1?1.3:2.6); sprites[i]=makeSprite(base,L.blur); });
-  for(let i=0;i<n;i++){
-    const r=Math.random(); const li = r<.45?0:r<.85?1:2; const L=layers[li];
-    const z=L.z[0]+Math.random()*(L.z[1]-L.z[0]);
-    beans.push({li,z,x:Math.random()*W,y:Math.random()*(H*2.2)-H*0.2,
-      rot:Math.random()*Math.PI*2, vr:(Math.random()-.5)*0.8, roll:Math.random()*Math.PI*2, vroll:.6+Math.random()*1.4,
-      vy:8+z*24, s:.75+Math.random()*.5});
-  }
-  // keep near beans away from the very center so headline remains readable
-  beans.sort((a,b)=>a.z-b.z);
-}
-function draw(t, dt){
-  ctx.clearRect(0,0,W,H);
-  mouse.x += (mouse.tx-mouse.x)*0.06; mouse.y += (mouse.ty-mouse.y)*0.06;
-  sy += (scrollY-sy)*0.08;
-  const span=H*2.2;
-  for(const b of beans){
-    if(!reduce){ b.y += b.vy*dt; b.rot += b.vr*dt; b.roll += b.vroll*dt; }
-    let y = b.y - sy*(0.2+b.z*0.9);
-    y = ((y + H*0.3) % span + span) % span - H*0.3;
-    const x = b.x + mouse.x*24*b.z;
-    const yy = y + mouse.y*16*b.z;
-    const sp=sprites[b.li]; const sc=b.s*(b.li===0?1:1)*(0.85+b.z*0.25);
-    const sx=Math.cos(b.roll); // 3D roll
-    ctx.save(); ctx.translate(x,yy); ctx.rotate(b.rot);
-    ctx.scale(sc*(0.25+0.75*Math.abs(sx)), sc);
-    ctx.globalAlpha = b.li===0 ? .55 : b.li===1 ? .95 : .9;
-    // near beans fade when crossing headline area center-left
-    if(b.li===2){ const cx=W*0.35, cy=H*0.45; const d=Math.hypot((x-cx)/(W*.4),(yy-cy)/(H*.3)); if(d<1) ctx.globalAlpha*=0.35+0.65*d; }
-    ctx.drawImage(sp,-sp.width/2,-sp.height/2);
-    ctx.restore();
-  }
-}
-let last=performance.now(), running=true;
-function loop(t){ if(!running) return; const dt=Math.min(.05,(t-last)/1000); last=t;
-  draw(t,dt); hero(); requestAnimationFrame(loop); }
-const inner=document.getElementById('heroInner');
-let hy=0;
-function hero(){
-  hy += (scrollY-hy)*0.08;
-  const p=Math.min(1,hy/(H*0.7));
-  inner.style.transform=`translate3d(0,${hy*0.35}px,0)`; inner.style.opacity=(1-p).toFixed(3);
-}
-addEventListener('resize',()=>{resize();seed(); if(reduce) draw(0,0);});
-addEventListener('scroll',()=>{scrollY=window.scrollY;},{passive:true});
-addEventListener('pointermove',e=>{mouse.tx=(e.clientX/W-.5)*2; mouse.ty=(e.clientY/H-.5)*2;});
-document.addEventListener('visibilitychange',()=>{ if(reduce) return; running=!document.hidden; if(running){last=performance.now();requestAnimationFrame(loop);} });
-resize(); seed();
-if(reduce){ draw(0,0); } else requestAnimationFrame(loop);
+  // navigasi memadat saat digulir
+  const nav = document.getElementById('nav');
+  const cekNav = () => nav.classList.toggle('padat', scrollY > 40);
+  addEventListener('scroll', cekNav, {passive:true}); cekNav();
 
-// count up
-const fmt=(v,el)=>{ const f=el.dataset.fmt; if(f==='dec') return v.toFixed(1).replace('.',','); if(f==='thousand') return Math.round(v).toLocaleString('id-ID'); return Math.round(v).toString(); };
-if(!reduce){
-  document.querySelectorAll('[data-count]').forEach(el=>{
-    const to=parseFloat(el.dataset.count); el.textContent=fmt(0,el);
-    const start=performance.now()+850;
-    const step=now=>{ const k=Math.max(0,Math.min(1,(now-start)/1400)); const e=1-Math.pow(1-k,3);
-      el.textContent=fmt(to*e,el); if(k<1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+  // hero masuk
+  requestAnimationFrame(() => document.body.classList.add('siap'));
+  const hv = document.getElementById('heroVideo');
+  if (kurangGerak) { hv.removeAttribute('autoplay'); hv.pause(); }
+  hv.addEventListener('error', () => hv.removeAttribute('src'), true);
+
+  // muncul saat terlihat
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  }), {threshold:.18, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.m').forEach(el => io.observe(el));
+
+  // hitung naik angka
+  const ioA = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; ioA.unobserve(e.target);
+    const el = e.target, akhir = parseFloat(el.dataset.angka), des = +(el.dataset.desimal || 0);
+    const fmt = v => v.toLocaleString('id-ID', {minimumFractionDigits:des, maximumFractionDigits:des});
+    if (kurangGerak) { el.textContent = fmt(akhir); return; }
+    const t0 = performance.now(), dur = 1800;
+    const jalan = t => { const p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(akhir * k); if (p < 1) requestAnimationFrame(jalan); };
+    requestAnimationFrame(jalan);
+  }), {threshold:.6});
+  document.querySelectorAll('[data-angka]').forEach(el => ioA.observe(el));
+
+  // cerita lekat: bab berganti sesuai posisi gulir
+  const cerita = document.getElementById('cerita');
+  const bab = [...cerita.querySelectorAll('.bab')];
+  const foto = [...cerita.querySelectorAll('.cerita-foto figure')];
+  const titik = [...cerita.querySelectorAll('.kemajuan i')];
+  let aktif = 0;
+  const setBab = i => {
+    if (i === aktif) return; aktif = i;
+    bab.forEach((b, k) => b.classList.toggle('aktif', k === i));
+    foto.forEach((f, k) => { f.classList.toggle('aktif', k === i); f.classList.toggle('lewat', k < i);
+      const v = f.querySelector('video');
+      if (v) { if (k === i) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause(); } });
+    titik.forEach((t, k) => t.classList.toggle('on', k <= i));
+  };
+  const cekCerita = () => {
+    const r = cerita.getBoundingClientRect(), total = cerita.offsetHeight - innerHeight;
+    const p = Math.min(.999, Math.max(0, -r.top / total));
+    setBab(Math.floor(p * bab.length));
+  };
+  addEventListener('scroll', cekCerita, {passive:true}); cekCerita();
+
+  // paralaks halus foto petani
+  const pf = document.getElementById('petaniFoto');
+  if (!kurangGerak) addEventListener('scroll', () => {
+    const r = pf.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+    pf.style.transform = `translateY(${p * -6}%)`;
+  }, {passive:true});
+
+  // keranjang
+  let isi = 0; const jumlah = document.getElementById('jumlah'), tas = document.getElementById('tas');
+  document.querySelectorAll('.tambah').forEach(b => b.addEventListener('click', () => {
+    isi++; jumlah.textContent = isi;
+    tas.classList.remove('goyang'); void tas.offsetWidth; tas.classList.add('goyang');
+    const asal = b.innerHTML; b.classList.add('ok'); b.innerHTML = 'Masuk keranjang <span>✓</span>';
+    setTimeout(() => { b.classList.remove('ok'); b.innerHTML = asal; }, 1600);
+  }));
+
+  // pilihan langganan
+  const hp = document.getElementById('hargaPilih');
+  document.querySelectorAll('.pilih button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pilih button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    hp.textContent = b.dataset.harga;
+  }));
+  document.getElementById('formLangganan').addEventListener('submit', e => {
+    e.preventDefault();
+    const s = document.getElementById('surel'), c = document.getElementById('catatan');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.value)) { c.className = 'form-catatan'; c.textContent = 'Alamat surelnya belum lengkap — coba periksa lagi.'; s.focus(); return; }
+    c.className = 'form-catatan ok'; c.textContent = 'Terima kasih! Kiriman pertamamu berangkat Jumat ini. Cek kotak masuk untuk konfirmasi.'; s.value = '';
   });
-}
+
+  // status buka (WIB)
+  const sb = document.getElementById('statusBuka');
+  const wib = new Date(Date.now() + (new Date().getTimezoneOffset() + 420) * 60000);
+  const buka = wib.getDay() !== 1 && wib.getHours() >= 8 && wib.getHours() < 18;
+  sb.classList.toggle('ya', buka);
+  sb.lastElementChild.textContent = buka ? 'Sedang buka sekarang' : (wib.getDay() === 1 ? 'Tutup hari Senin' : 'Sedang tutup — buka lagi pukul 08.00');
 })();
 </script>
 </body>
