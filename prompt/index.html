@@ -486,7 +486,7 @@
       $('#m-judul').textContent = d.judul;
       $('#m-ringkas').textContent = d.ringkas;
       $('#m-efek').innerHTML = (d.efek || []).map((e) => `<span>${esc(e)}</span>`).join('');
-      const demo = `demo/${d.slug}/`;
+      const demo = `demo/${d.slug}/index.html`;
       const pbox = $('#m-pbox');
       pbox.querySelector('.kunci-cta')?.remove();
       if (d.harga === 'gratis') {
@@ -495,7 +495,7 @@
         $('#m-acts').innerHTML = `
           <button class="btn btn-teal" id="m-salin">Salin prompt</button>
           <a class="btn btn-ghost" href="${demo}" target="_blank" rel="noopener">Lihat demo</a>
-          <a class="btn btn-ghost" href="${demo}index.html" download="${d.slug}.html">Unduh kode</a>`;
+          <a class="btn btn-ghost" href="${demo}" download="${d.slug}.html">Unduh kode</a>`;
         $('#m-salin').onclick = () => salin(d.prompt);
       } else {
         pbox.classList.add('kunci');
