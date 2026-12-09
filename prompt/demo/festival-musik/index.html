@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riuh Deli — Demo Prompt Zul Labs</title>
+<meta name="description" content="Riuh Deli, festival musik tiga hari di Taman Kebun Deli, Medan. Lineup, peta panggung, dan tiket. Demo fiktif dari prompt Zul Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0C0B;--surf:#171514;--line:#2A2724;--text:#F3EEE6;--muted:#A39C91;--bara:#FF5A1F;--mari:#FFC23D;--daun:#4F8A5B;
+--disp:'Bricolage Grotesque',system-ui,sans-serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--mari);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(13,12,11,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.35rem;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:30px;font-size:.95rem;color:var(--muted)}
+.nav a{position:relative;padding:4px 0;transition:color .2s}
+.nav a:hover{color:var(--text)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--bara);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--bara);color:#140A05}
+.btn-p:hover{background:#FF7440}
+.btn-g{border:1px solid rgba(243,238,230,.28);color:var(--text)}
+.btn-g:hover{border-color:var(--text)}
+.btn-g[aria-pressed="true"]{border-color:var(--mari);color:var(--mari)}
+.btn svg{width:18px;height:18px}
+.btn-s{height:40px;padding:0 18px;font-size:.88rem}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:680px;max-height:1000px;overflow:hidden}
+#viz{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:absolute;left:0;right:0;bottom:56px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--mari);display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.title{font-family:var(--disp);font-size:clamp(5.2rem,17vw,16rem);line-height:.82;letter-spacing:-.045em;font-variation-settings:"wght" 760,"opsz" 96;white-space:nowrap;margin-left:-.04em}
+.title span{display:inline-block;will-change:font-variation-settings}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:28px}
+.sub{max-width:440px;color:#D9D2C6;font-size:1.08rem}
+.sub b{color:var(--text);font-weight:600}
+.hero-cta{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hero-cta .row{display:flex;gap:12px}
+.note{font-size:.78rem;color:var(--muted)}
+.meta{position:absolute;top:104px;left:40px;right:40px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.85rem;color:#CFC7BA;pointer-events:none}
+.meta b{color:var(--text);font-weight:500}
+
+/* marquee + countdown */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg)}
+.mq{display:flex;width:max-content;animation:mq 46s linear infinite}
+.band:hover .mq{animation-play-state:paused}
+.mq span{font-family:var(--disp);font-size:clamp(1.6rem,3vw,2.5rem);font-variation-settings:"wght" 500;letter-spacing:-.02em;display:flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap}
+.mq svg{width:22px;height:22px;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.count{padding:96px 0 104px}
+.count .wrap{display:grid;grid-template-columns:4fr 8fr;gap:40px;align-items:end}
+.k-lbl{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.h2{font-family:var(--disp);font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:.98;letter-spacing:-.035em;font-variation-settings:"wght" 650}
+.h2 em{font-style:normal;color:var(--bara)}
+.ics{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-size:.92rem;color:var(--mari);border-bottom:1px solid rgba(255,194,61,.35);padding-bottom:2px}
+.ics:hover{border-color:var(--mari)}
+.digits{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line)}
+.dg{border-right:1px solid var(--line);padding:0 0 0 22px}
+.dg .n{font-family:var(--mono);font-size:clamp(3rem,7.2vw,6.8rem);line-height:1;letter-spacing:-.04em;display:flex;overflow:hidden;height:1.05em}
+.dg .n i{font-style:normal;display:inline-block}
+.dg small{display:block;font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:12px}
+
+/* sections */
+section.sec{padding:120px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:4fr 8fr;gap:40px;align-items:end;margin-bottom:56px}
+.sec-head p{color:var(--muted);max-width:520px}
+
+/* lineup */
+.tabs{position:relative;display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin-bottom:36px}
+.tab{position:relative;z-index:1;height:40px;padding:0 20px;border-radius:999px;font-size:.92rem;color:var(--muted);transition:color .25s}
+.tab[aria-selected="true"]{color:#140A05;font-weight:600}
+.tab small{font-family:var(--mono);font-size:.72rem;margin-left:6px;opacity:.7}
+.tab-ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--mari);transition:transform .45s var(--ease),width .45s var(--ease)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{position:relative;background:var(--bg);padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px;min-height:0;transition:background .3s}
+.card:hover{background:#12110F}
+.card .art{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--surf)}
+.card .art svg{width:100%;height:100%;display:block;transition:transform .9s var(--ease)}
+.card:hover .art svg{transform:scale(1.06) rotate(-1.5deg)}
+.card.hl{grid-column:span 2;grid-row:span 2}
+.card.hl .art{aspect-ratio:auto;flex:1}
+.card h3{font-family:var(--disp);font-size:1.45rem;line-height:1.05;letter-spacing:-.02em;font-variation-settings:"wght" 620;display:inline;background:linear-gradient(var(--bara),var(--bara)) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease)}
+.card:hover h3{background-size:100% 2px}
+.card.hl h3{font-size:clamp(2.2rem,4vw,3.6rem);font-variation-settings:"wght" 760}
+.card .g{color:var(--muted);font-size:.92rem;margin-top:4px}
+.card .when{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.8rem;color:#CFC7BA;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.tagH{position:absolute;top:30px;left:30px;font-family:var(--mono);font-size:.74rem;background:var(--bg);color:var(--text);padding:5px 10px;border-radius:999px}
+.card.in-anim{animation:cardIn .6s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:4fr 8fr;gap:40px;align-items:start}
+.stages{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.stg{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;text-align:left;padding:20px 4px;border-bottom:1px solid var(--line);transition:background .25s,padding .3s var(--ease)}
+.stg:hover,.stg.on{background:var(--surf);padding-left:14px}
+.stg .sw{width:14px;height:14px;border-radius:3px}
+.stg b{color:var(--text);font-family:var(--disp);font-weight:600;font-size:1.25rem;letter-spacing:-.01em;display:block}
+.stg span{color:var(--muted);font-size:.88rem}
+.stg .cap{font-family:var(--mono);font-size:.8rem;color:#CFC7BA}
+.info{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:8px;min-height:132px}
+.info h4{font-family:var(--disp);font-weight:600;font-size:1.1rem;margin-bottom:6px}
+.info p{color:var(--muted);font-size:.92rem}
+.info .cl{margin-top:10px;font-family:var(--mono);font-size:.78rem;color:#CFC7BA}
+.map{border:1px solid var(--line);border-radius:10px;background:#11100E;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map .area{transition:opacity .35s}
+.map.focus .area{opacity:.22}
+.map.focus .area.on{opacity:1}
+.map .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.2s var(--ease)}
+.map.in .draw{stroke-dashoffset:0}
+.map text{font-family:'DM Mono',monospace;font-size:13px;fill:#CFC7BA}
+
+/* tickets */
+.tix{display:grid;grid-template-columns:1fr 1fr 1fr 360px;gap:16px;align-items:stretch}
+.tier{position:relative;border:1px solid var(--line);border-radius:10px;padding:26px 24px 24px;background:var(--surf);display:flex;flex-direction:column;gap:18px;transition:border-color .3s}
+.tier.act{border-color:rgba(255,90,31,.6)}
+.tier .pop{position:absolute;top:-12px;left:22px;background:var(--mari);color:#140A05;font-family:var(--mono);font-size:.74rem;padding:4px 10px;border-radius:999px}
+.tier h3{font-family:var(--disp);font-size:1.6rem;letter-spacing:-.02em;font-variation-settings:"wght" 650}
+.tier .pr{font-family:var(--mono);font-size:1.5rem}
+.tier .pr small{display:block;font-size:.76rem;color:var(--muted);margin-top:2px}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:#D9D2C6}
+.tier li{display:flex;gap:10px;align-items:flex-start}
+.tier li svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--mari)}
+.stock{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.stock .bar{height:4px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.stock .bar i{display:block;height:100%;background:var(--bara);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.days{display:flex;gap:4px}
+.days button{flex:1;height:36px;border:1px solid var(--line);border-radius:6px;font-size:.85rem;color:var(--muted);transition:all .2s}
+.days button[aria-pressed="true"]{border-color:var(--mari);color:var(--mari)}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:auto}
+.step button{width:40px;height:40px;border-radius:50%;font-size:1.3rem;line-height:1;transition:background .2s}
+.step button:hover:not(:disabled){background:var(--line)}
+.step button:disabled{opacity:.3;cursor:not-allowed}
+.step output{font-family:var(--mono);font-size:1.15rem;min-width:2ch;text-align:center;display:inline-block}
+.sum{align-self:start;position:sticky;top:96px;border:1px solid var(--line);border-radius:10px;padding:24px;background:#100F0D}
+.sum h3{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-weight:400;margin-bottom:16px}
+.lines{display:flex;flex-direction:column;gap:10px;min-height:64px;font-size:.92rem}
+.lines .ln{display:flex;justify-content:space-between;gap:12px}
+.lines .ln span:last-child{font-family:var(--mono);white-space:nowrap}
+.lines .empty{color:var(--muted)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.tot b{font-family:var(--mono);font-size:1.7rem;font-weight:500;letter-spacing:-.03em}
+.limit{font-size:.82rem;color:var(--mari);min-height:1.3em;margin-top:10px}
+.sum .btn{width:100%;justify-content:center;margin-top:8px}
+.sum .btn:disabled{opacity:.35;cursor:not-allowed}
+.ok{margin-top:16px;padding:14px;border-radius:8px;background:rgba(79,138,91,.16);border:1px solid rgba(79,138,91,.5);font-size:.88rem}
+.ok b{font-family:var(--mono)}
+.ok[hidden]{display:none}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;text-align:left;font-family:var(--disp);font-size:clamp(1.15rem,2vw,1.5rem);font-variation-settings:"wght" 560;letter-spacing:-.01em}
+.q .pm{position:relative;width:22px;height:22px;flex:none}
+.q .pm::before,.q .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--bara);transition:transform .4s var(--ease)}
+.q .pm::after{transform:rotate(90deg)}
+.q button[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.a>div{overflow:hidden}
+.a p{color:#CFC7BA;max-width:720px;padding-bottom:26px}
+.q.open .a{grid-template-rows:1fr}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:72px 0 90px}
+.ft{display:grid;grid-template-columns:5fr 3fr 3fr 1fr;gap:32px}
+.ft .big{font-family:var(--disp);font-size:clamp(3rem,7vw,6rem);line-height:.9;letter-spacing:-.045em;font-variation-settings:"wght" 760}
+.ft h4{font-family:var(--mono);font-weight:400;font-size:.78rem;color:var(--muted);margin-bottom:12px}
+.ft p,.ft a{font-size:.94rem;color:#D9D2C6}
+.soc{display:flex;gap:10px;justify-content:flex-end}
+.soc a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
+.soc a:hover{border-color:var(--text)}
+.soc svg{width:18px;height:18px}
+.copy{margin-top:56px;font-size:.82rem;color:var(--muted)}
+.badge{position:fixed;right:12px;bottom:12px;z-index:90;font-size:11px;padding:7px 11px;border-radius:999px;background:rgba(13,12,11,.82);border:1px solid var(--line);color:var(--muted);backdrop-filter:blur(6px)}
+.badge:hover{color:var(--text)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1180px){
+  .tix{grid-template-columns:1fr 1fr 1fr}
+  .sum{grid-column:1/-1;position:static}
+}
+@media (max-width:900px){
+  .wrap{padding:0 24px}
+  .nav{display:none}
+  .meta{left:24px;right:24px;top:92px}
+  .hero-row{flex-direction:column;align-items:flex-start;gap:22px}
+  .hero-cta{align-items:flex-start}
+  .count .wrap,.sec-head,.mapwrap{grid-template-columns:1fr}
+  .tix{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr}
+  .ft .big{grid-column:1/-1}
+  .soc{justify-content:flex-start}
+}
+@media (max-width:640px){
+  .hero{min-height:720px;max-height:none}
+  .hero-in{bottom:40px}
+  .title{font-size:clamp(4.6rem,25vw,7rem)}
+  .meta{flex-direction:column;gap:4px;font-size:.78rem}
+  .sub{font-size:1rem}
+  .hero-cta .row{flex-wrap:wrap}
+  .count{padding:64px 0 72px}
+  .digits{grid-template-columns:repeat(2,1fr);border-left:0;gap:22px 0}
+  .dg{padding-left:0;border-right:0;border-left:1px solid var(--line);padding-left:16px}
+  .dg .n{font-size:3.6rem}
+  section.sec{padding:84px 0}
+  .tabs{display:flex;width:100%}
+  .tab{flex:1;padding:0 6px}
+  .tab small{display:none}
+  .grid{grid-template-columns:1fr}
+  .card,.card.hl{grid-column:auto;grid-row:auto;display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;padding:14px}
+  .card .art,.card.hl .art{aspect-ratio:1;flex:none}
+  .card.hl h3,.card h3{font-size:1.3rem}
+  .card .when{grid-column:1/-1;margin-top:0}
+  .tagH{top:20px;left:20px;font-size:.64rem;padding:3px 7px}
+  .ft{grid-template-columns:1fr}
+  .badge{font-size:10px;padding:6px 9px;right:8px;bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mq{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .map .draw{transition:none;stroke-dashoffset:0}
+  .card.in-anim{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Riuh Deli, ke atas">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0Z" fill="#FF5A1F"/><path d="M4 25.5h24M7 28.5h18" stroke="#FFC23D" stroke-width="2" stroke-linecap="round"/><path d="M16 4v4M7 8l2.6 2.6M25 8l-2.6 2.6" stroke="#FFC23D" stroke-width="2" stroke-linecap="round"/></svg>
+      Riuh Deli
+    </a>
+    <nav class="nav" aria-label="Utama"><a href="#lineup">Lineup</a><a href="#panggung">Panggung</a><a href="#tiket">Tiket</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-p btn-s" href="#tiket">Beli tiket</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Riuh Deli 2027">
+    <canvas id="viz" aria-hidden="true"></canvas>
+    <div class="meta"><span><b>2–4 April 2027</b> · Jumat sampai Minggu</span><span>Taman Kebun Deli, <b>Medan</b></span></div>
+    <div class="hero-in">
+      <div class="wrap">
+        <p class="eyebrow">Festival musik tiga hari · edisi ke-4</p>
+        <h1 class="title" id="title" aria-label="Riuh Deli">Riuh Deli</h1>
+        <div class="hero-row">
+          <p class="sub">Tiga hari, tiga panggung, <b>delapan belas penampil</b> di bekas kebun tembakau. Matahari Medan terbenam, lalu suara mengambil alih.</p>
+          <div class="hero-cta">
+            <div class="row">
+              <a class="btn btn-p" href="#tiket">Beli tiket</a>
+              <button class="btn btn-g" id="snd" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+                <span id="sndL">Nyalakan suara</span>
+              </button>
+            </div>
+            <span class="note">Bunyi disintesis langsung di peramban, volume rendah.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+  <section class="count" aria-labelledby="cdH">
+    <div class="wrap">
+      <div class="rv">
+        <p class="k-lbl">Jumat, 2 April 2027 · 16.00 WIB</p>
+        <h2 class="h2" id="cdH">Gerbang dibuka <em>dalam</em></h2>
+        <a class="ics" id="ics" href="#" download="riuh-deli-2027.ics">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          Simpan ke kalender
+        </a>
+      </div>
+      <div class="digits rv" role="timer" aria-live="off" id="cd">
+        <div class="dg"><div class="n" data-u="d"></div><small>hari</small></div>
+        <div class="dg"><div class="n" data-u="h"></div><small>jam</small></div>
+        <div class="dg"><div class="n" data-u="m"></div><small>menit</small></div>
+        <div class="dg"><div class="n" data-u="s"></div><small>detik</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lineup" aria-labelledby="luH">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="k-lbl">01 — Lineup</p><h2 class="h2" id="luH">Delapan belas <em>nama</em>.</h2></div>
+        <p>Satu penutup tiap malam di Panggung Tembakau. Sisanya tersebar di bawah trembesi dan di dalam gudang tua. Pilih harinya.</p>
+      </div>
+      <div class="tabs rv" role="tablist" aria-label="Filter hari" id="tabs">
+        <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+        <button class="tab" role="tab" aria-selected="true" data-d="all" aria-controls="grid">Semua<small>18</small></button>
+        <button class="tab" role="tab" aria-selected="false" data-d="0" aria-controls="grid" tabindex="-1">Jumat<small>2/4</small></button>
+        <button class="tab" role="tab" aria-selected="false" data-d="1" aria-controls="grid" tabindex="-1">Sabtu<small>3/4</small></button>
+        <button class="tab" role="tab" aria-selected="false" data-d="2" aria-controls="grid" tabindex="-1">Minggu<small>4/4</small></button>
+      </div>
+      <div class="grid" id="grid" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="panggung" aria-labelledby="pgH">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="k-lbl">02 — Panggung</p><h2 class="h2" id="pgH">Tiga panggung, <em>satu kebun</em>.</h2></div>
+        <p>Dari gerbang utama ke panggung terjauh hanya tujuh menit jalan kaki. Lorong Kuliner buka sampai panggung terakhir padam.</p>
+      </div>
+      <div class="mapwrap">
+        <div class="rv">
+          <div class="stages" id="stages"></div>
+          <div class="info" id="info" aria-live="polite"></div>
+        </div>
+        <div class="map rv" id="map">
+          <svg viewBox="0 0 800 540" role="img" aria-label="Peta Taman Kebun Deli: Panggung Tembakau di kiri atas, Panggung Ladang di kanan, Gudang di kanan bawah, Lorong Kuliner di bawah, gerbang utama di kiri bawah">
+            <defs>
+              <pattern id="rows" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M0 9h18" stroke="#1E1C19" stroke-width="2"/></pattern>
+              <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 4h8" stroke="#FF5A1F" stroke-opacity=".35" stroke-width="1.4"/></pattern>
+            </defs>
+            <path d="M40 70 Q60 30 140 34 L640 26 Q760 30 768 120 L772 430 Q770 512 680 514 L150 516 Q46 512 36 420Z" fill="url(#rows)"/>
+            <path class="draw" d="M40 70 Q60 30 140 34 L640 26 Q760 30 768 120 L772 430 Q770 512 680 514 L150 516 Q46 512 36 420Z" fill="none" stroke="#3A3631" stroke-width="2" style="--len:2700"/>
+            <path class="draw" d="M96 470 C220 430 250 330 330 300 S520 260 560 200 S620 130 640 110 M330 300 C420 330 520 360 600 380" fill="none" stroke="#5A544C" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" style="--len:1400"/>
+            <g class="area" data-a="tembakau">
+              <path d="M90 90h260v170H90z" fill="url(#hatch)" />
+              <path d="M110 74h220l-14 40H124z" fill="#FF5A1F"/>
+              <path class="draw" d="M90 90h260v170H90z" fill="none" stroke="#FF5A1F" stroke-width="1.5" style="--len:900"/>
+              <text x="104" y="288">Panggung Tembakau</text>
+            </g>
+            <g class="area" data-a="ladang">
+              <circle cx="600" cy="170" r="92" fill="#4F8A5B" fill-opacity=".14"/>
+              <circle class="draw" cx="600" cy="170" r="92" fill="none" stroke="#4F8A5B" stroke-width="1.5" style="--len:580"/>
+              <g fill="#4F8A5B"><circle cx="560" cy="140" r="20"/><circle cx="588" cy="128" r="24"/><circle cx="626" cy="140" r="18"/><circle cx="648" cy="196" r="15"/><circle cx="556" cy="206" r="13"/></g>
+              <rect x="586" y="186" width="44" height="14" rx="3" fill="#6FAA7B"/>
+              <text x="548" y="286">Panggung Ladang</text>
+            </g>
+            <g class="area" data-a="gudang">
+              <path d="M520 330h200v110H520z" fill="#FFC23D" fill-opacity=".14"/>
+              <path class="draw" d="M520 330l25-22 25 22 25-22 25 22 25-22 25 22 25-22 25 22v110H520z" fill="none" stroke="#FFC23D" stroke-width="1.5" style="--len:760"/>
+              <text x="586" y="466">Gudang</text>
+            </g>
+            <g class="area" data-a="kuliner">
+              <g fill="#2A2724" stroke="#A39C91" stroke-width="1">
+                <rect x="210" y="430" width="34" height="26" rx="3"/><rect x="252" y="430" width="34" height="26" rx="3"/><rect x="294" y="430" width="34" height="26" rx="3"/><rect x="336" y="430" width="34" height="26" rx="3"/><rect x="378" y="430" width="34" height="26" rx="3"/><rect x="420" y="430" width="34" height="26" rx="3"/>
+              </g>
+              <text x="252" y="486">Lorong Kuliner</text>
+            </g>
+            <g class="area" data-a="gerbang">
+              <path d="M62 444h56M70 444v-26h40v26" fill="none" stroke="#F3EEE6" stroke-width="2"/>
+              <text x="52" y="476">Gerbang</text>
+            </g>
+            <g class="area" data-a="medis">
+              <rect x="420" y="96" width="34" height="34" rx="6" fill="#171514" stroke="#F3EEE6" stroke-width="1.2"/>
+              <path d="M437 104v18M428 113h18" stroke="#FF5A1F" stroke-width="3"/>
+              <text x="398" y="152">Pos medis</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tiket" aria-labelledby="tkH">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="k-lbl">03 — Tiket</p><h2 class="h2" id="tkH">Pilih <em>gelangmu</em>.</h2></div>
+        <p>Gelombang kedua sedang berjalan. Harga sudah termasuk pajak; biaya layanan Rp 5.000 per tiket. Maksimal enam tiket per pesanan.</p>
+      </div>
+      <div class="tix" id="tix">
+        <aside class="sum rv" aria-labelledby="sumH">
+          <h3 id="sumH">Ringkasan pesanan</h3>
+          <div class="lines" id="lines"></div>
+          <div class="tot"><span>Total</span><b id="total" aria-live="polite">Rp 0</b></div>
+          <p class="limit" id="limit" role="status"></p>
+          <button class="btn btn-p" id="pay" type="button" disabled>Lanjutkan pembayaran</button>
+          <div class="ok" id="ok" hidden></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="fqH">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><p class="k-lbl">04 — Tanya jawab</p><h2 class="h2" id="fqH">Sebelum <em>berangkat</em>.</h2></div>
+        <p>Belum terjawab? Tulis ke halo@riuhdeli.example, kami balas dalam satu hari kerja.</p>
+      </div>
+      <div class="faq rv" id="faqL"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="big">Riuh Deli<br><span style="color:var(--bara)">2027</span></div>
+      <div><h4>Lokasi</h4><p>Taman Kebun Deli<br>Jl. Kebun Tua No. 12, Medan</p></div>
+      <div><h4>Kontak</h4><p><a href="mailto:halo@riuhdeli.example">halo@riuhdeli.example</a><br>061 000 0000</p></div>
+      <div class="soc">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Daftar putar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h11M4 12h11M4 17h7"/><path d="M18 14v6"/><circle cx="16" cy="19.5" r="2"/><path d="M18 14l3-1"/></svg></a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Riuh Deli. Merek fiktif untuk demo. Semua penampil adalah nama rekaan.</p>
+  </div>
+</footer>
+
+<a class="badge" href="https://zullabs.co.id/prompt/" target="_blank" rel="noopener">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+
+/* ---------- data ---------- */
+const STG={
+  tembakau:{n:'Panggung Tembakau',c:'#FF5A1F',cap:'12.000 orang',d:'Panggung utama di tengah bekas kebun. Layar LED setinggi dua lantai, tata suara line array.',cl:'Penutup: Lampu Pelabuhan, Kabut Selatan, Angin Pantai Timur'},
+  ladang:{n:'Panggung Ladang',c:'#4F8A5B',cap:'2.500 orang',d:'Akustik di bawah tiga pohon trembesi. Duduk di rumput, tikar disediakan.',cl:'Penutup: Kopi Tengah Malam, Lembayung Tiga, Rumah Kaca'},
+  gudang:{n:'Gudang',c:'#FFC23D',cap:'1.800 orang',d:'Gudang pengeringan tembakau tahun 1920-an, kini lantai dansa sampai lewat tengah malam.',cl:'Penutup: Gondang Elektrik, Sinar Rel, Lantai Dansa Deli'},
+  kuliner:{n:'Lorong Kuliner',c:'#A39C91',cap:'24 tenda',d:'Mie aceh, bika ambon, sate padang, kopi sidikalang, dan durian yang diletakkan jauh dari panggung.',cl:'Buka 15.30 sampai panggung terakhir selesai'},
+  gerbang:{n:'Gerbang utama',c:'#F3EEE6',cap:'8 jalur',d:'Tukar e-tiket dengan gelang di sini. Jalur khusus untuk pemegang Terusan dan Teras VIP.',cl:'Buka 16.00 WIB tiap hari'},
+  medis:{n:'Pos medis',c:'#F3EEE6',cap:'24 jam',d:'Tenaga medis dan ambulans siaga, juga titik air minum gratis dan tempat titip barang.',cl:'Di antara Panggung Tembakau dan Ladang'}
+};
+const DAYS=['Jumat','Sabtu','Minggu'];
+const L=[
+ ['Lampu Pelabuhan','Synth-pop','tembakau','22.30',0,1],['Dua Tepian','Folk','ladang','20.00',0],['Gondang Elektrik','Elektronik gondang','gudang','23.30',0],['Senyap Kota','Shoegaze','gudang','19.00',0],['Paduan Deras','Brass band','tembakau','17.30',0],['Kopi Tengah Malam','Trio jazz','ladang','21.30',0],
+ ['Kabut Selatan','Rock','tembakau','22.30',1,1],['Rimba Analog','Krautrock','gudang','21.00',1],['Orkes Simpang Lima','Dangdut funk','tembakau','19.30',1],['Nyiur Biru','Dream pop','ladang','18.00',1],['Sinar Rel','Hip-hop','gudang','23.30',1],['Lembayung Tiga','Akustik','ladang','20.30',1],
+ ['Angin Pantai Timur','Pop orkestra','tembakau','21.30',2,1],['Taganing Lab','Perkusi elektronik','gudang','22.30',2],['Lain Kali Saja','Pop-punk','tembakau','19.00',2],['Rumah Kaca','R&B','ladang','20.00',2],['Seribu Payung','Indie folk','ladang','17.30',2],['Lantai Dansa Deli','House','gudang','00.30',2]
+].map(a=>({n:a[0],g:a[1],s:a[2],t:a[3],d:a[4],h:!!a[5]}));
+const TIERS=[
+ {id:'harian',n:'Harian',p:350000,sub:'satu hari pilihan',f:['Akses tiga panggung','Gelang kain bermotif','Isi ulang air gratis'],st:41,stl:'Gelombang 2 · tersisa 41%',day:true},
+ {id:'terusan',n:'Terusan 3 Hari',p:850000,sub:'hemat Rp 200.000',f:['Jumat sampai Minggu','Gelang chip, keluar-masuk bebas','Jalur masuk khusus'],st:18,stl:'Tersisa 18%',pop:true},
+ {id:'vip',n:'Teras VIP',p:1900000,sub:'tiga hari',f:['Teras pandang Panggung Tembakau','Bar dan toilet khusus','Parkir di dalam area'],st:9,stl:'Tersisa 9 kursi'}
+];
+const FAQ=[
+ ['Berapa batas usia penonton?','Penonton di bawah 16 tahun wajib didampingi orang dewasa pemegang tiket. Anak di bawah 6 tahun masuk gratis tanpa gelang, cukup didaftarkan di gerbang.'],
+ ['Boleh membawa makanan dan minuman dari luar?','Botol minum kosong boleh, isi ulang gratis di tiga titik air. Makanan dari luar tidak diizinkan kecuali makanan bayi dan kebutuhan medis.'],
+ ['Tiket harian bisa ditukar ke hari lain?','Bisa satu kali, paling lambat H-7 lewat tautan di surel konfirmasi, selama kuota hari tujuan masih ada. Tidak ada biaya tambahan.'],
+ ['Bagaimana kalau hujan?','Acara tetap berjalan. Gudang dan teras VIP beratap; Panggung Tembakau dan Ladang punya tenda berteduh. Jas hujan plastik dibagikan gratis di gerbang.'],
+ ['Ada parkir dan shuttle?','Parkir motor di dalam area, mobil di lahan sebelah dengan tarif tetap. Shuttle gratis dari tiga titik kota tiap 20 menit, mulai 15.00 sampai 01.30.'],
+ ['Metode pembayaran dan pengembalian dana?','Transfer bank, QRIS, dan kartu kredit. Dana dikembalikan penuh hanya bila acara dibatalkan penyelenggara, paling lambat 30 hari kerja.']
+];
+
+/* ---------- seeded art ---------- */
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function art(a){
+  const r=rng(hash(a.n)),c=STG[a.s].c,alt=a.s==='gudang'?'#FF5A1F':'#FFC23D',bg=['#1A1816','#211E1B','#141312'][Math.floor(r()*3)];
+  const W=400,H=300,k=[0,3,1,4,2][L.indexOf(a)%5];let g='';
+  if(k===0){const cx=60+r()*280,cy=60+r()*180;for(let i=9;i>0;i--)g+=`<circle cx="${cx}" cy="${cy}" r="${i*26}" fill="${i%2?c:bg}" opacity="${i%2?.9:1}"/>`;g+=`<circle cx="${cx}" cy="${cy}" r="12" fill="${alt}"/>`}
+  else if(k===1){const n=10+Math.floor(r()*8);for(let i=0;i<n;i++){const y=i*(H/n);g+=`<rect x="${-20+r()*60}" y="${y}" width="${200+r()*220}" height="${H/n*.55}" fill="${i%3?c:alt}" opacity="${.55+r()*.45}"/>`}}
+  else if(k===2){for(let i=0;i<4;i++){const x=i*100+50,y=H-20-r()*80,R=60+r()*50;g+=`<path d="M${x-R} ${y}A${R} ${R} 0 0 1 ${x+R} ${y}Z" fill="${i%2?alt:c}"/>`}g+=`<rect y="${H-40}" width="${W}" height="40" fill="${c}" opacity=".35"/>`}
+  else if(k===3){for(let y=20;y<H;y+=24)for(let x=20;x<W;x+=24){const d=Math.hypot(x-200,y-150)/250;g+=`<circle cx="${x}" cy="${y}" r="${(1-d)*9*(.6+r()*.5)}" fill="${r()>.86?alt:c}"/>`}}
+  else{for(let i=0;i<9;i++){let p=`M-10 ${40+i*30}`;const amp=10+r()*26,f=.01+r()*.02,ph=r()*6;for(let x=0;x<=W+10;x+=10)p+=`L${x} ${40+i*30+Math.sin(x*f+ph+i*.5)*amp}`;g+=`<path d="${p}" fill="none" stroke="${i%4?c:alt}" stroke-width="${4+r()*8}" stroke-linecap="round"/>`}}
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${bg}"/>${g}</svg>`;
+}
+
+/* ---------- marquee ---------- */
+const sunG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0Z" fill="#FF5A1F"/><path d="M3 19h18" stroke="#FFC23D" stroke-width="2"/></svg>';
+const mqHtml=L.map(a=>`<span>${a.n}${sunG}</span>`).join('');$('#mq').innerHTML=mqHtml+mqHtml;
+
+/* ---------- lineup ---------- */
+const grid=$('#grid');
+function renderGrid(f){
+  const list=f==='all'?L:L.filter(a=>a.d==+f);
+  grid.innerHTML=list.map((a,i)=>`<article class="card${a.h?' hl':''}${RM?'':' in-anim'}" style="animation-delay:${i*45}ms">
+    <div class="art">${art(a)}</div>${a.h?`<span class="tagH">Penutup ${DAYS[a.d]}</span>`:''}
+    <div><h3>${a.n}</h3><p class="g">${a.g}</p></div>
+    <p class="when"><span><i class="dot" style="background:${STG[a.s].c}"></i>${STG[a.s].n}</span><span>${f==='all'?DAYS[a.d].slice(0,3)+' · ':''}${a.t}</span></p>
+  </article>`).join('');
+}
+const tabs=$$('.tab'),ind=$('#tabInd');
+function moveInd(t){ind.style.width=t.offsetWidth+'px';ind.style.transform=`translateX(${t.offsetLeft}px)`}
+function selTab(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});moveInd(t);renderGrid(t.dataset.d);if(focus)t.focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selTab(t));t.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;if(j!==null){e.preventDefault();selTab(tabs[j],true)}})});
+renderGrid('all');
+addEventListener('resize',()=>moveInd($('.tab[aria-selected="true"]')));
+document.fonts&&document.fonts.ready.then(()=>moveInd($('.tab[aria-selected="true"]')));
+moveInd(tabs[0]);
+
+/* ---------- stages / map ---------- */
+const map=$('#map'),info=$('#info');
+$('#stages').innerHTML=['tembakau','ladang','gudang','kuliner'].map(k=>`<button class="stg" type="button" data-a="${k}"><i class="sw" style="background:${STG[k].c}"></i><span><b>${STG[k].n}</b><span>${STG[k].d.split('.')[0]}.</span></span><span class="cap">${STG[k].cap}</span></button>`).join('');
+function showInfo(k){const s=STG[k];info.innerHTML=`<h4>${s.n} <span class="mono" style="color:var(--muted);font-size:.8rem;font-weight:400">· ${s.cap}</span></h4><p>${s.d}</p><p class="cl">${s.cl}</p>`}
+function focusA(k){map.classList.toggle('focus',!!k);$$('.map .area').forEach(a=>a.classList.toggle('on',a.dataset.a===k));$$('.stg').forEach(b=>b.classList.toggle('on',b.dataset.a===k));showInfo(k||'tembakau')}
+$$('.stg').forEach(b=>{b.addEventListener('mouseenter',()=>focusA(b.dataset.a));b.addEventListener('focus',()=>focusA(b.dataset.a));b.addEventListener('click',()=>focusA(b.dataset.a))});
+$('#stages').addEventListener('mouseleave',()=>{if(!$('#stages').contains(document.activeElement))focusA(null)});
+$$('.map .area').forEach(a=>{a.addEventListener('mouseenter',()=>focusA(a.dataset.a));a.addEventListener('mouseleave',()=>focusA(null))});
+showInfo('tembakau');
+
+/* ---------- tickets ---------- */
+const tix=$('#tix'),sum=tix.querySelector('.sum');const Q={harian:0,terusan:0,vip:0};let hDay=0;
+const chk='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+TIERS.forEach(t=>{const el=document.createElement('article');el.className='tier rv';el.id='t-'+t.id;el.innerHTML=`${t.pop?'<span class="pop">Paling dipilih</span>':''}
+  <div><h3>${t.n}</h3></div>
+  <p class="pr">${rp(t.p)}<small>${t.sub}</small></p>
+  <ul>${t.f.map(x=>`<li>${chk}<span>${x}</span></li>`).join('')}</ul>
+  ${t.day?`<div class="days" role="group" aria-label="Pilih hari">${DAYS.map((d,i)=>`<button type="button" aria-pressed="${i===0}" data-day="${i}">${d}</button>`).join('')}</div>`:''}
+  <div class="stock">${t.stl}<div class="bar"><i style="--s:${t.st/100}"></i></div></div>
+  <div class="step"><button type="button" data-op="-1" aria-label="Kurangi ${t.n}">−</button><output aria-live="polite" aria-label="Jumlah ${t.n}">0</output><button type="button" data-op="1" aria-label="Tambah ${t.n}">+</button></div>`;
+  tix.insertBefore(el,sum);
+  el.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>change(t.id,+b.dataset.op)));
+  el.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{hDay=+b.dataset.day;el.querySelectorAll('[data-day]').forEach(x=>x.setAttribute('aria-pressed',x===b));update()}));
+});
+const tot=()=>Q.harian+Q.terusan+Q.vip;
+function change(id,d){
+  if(d>0&&tot()>=6){$('#limit').textContent='Maksimal enam tiket per pesanan.';return}
+  Q[id]=Math.max(0,Q[id]+d);$('#limit').textContent='';
+  const o=$('#t-'+id+' output');o.textContent=Q[id];if(!RM)o.animate([{transform:'translateY(-30%)',opacity:.3},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});
+  $('#ok').hidden=true;update();
+}
+let shown=0,anim=0;
+function update(){
+  const T=tot();let s=0,h='';
+  TIERS.forEach(t=>{const q=Q[t.id];$('#t-'+t.id).classList.toggle('act',q>0);
+    $$('#t-'+t.id+' [data-op]').forEach(b=>b.disabled=(+b.dataset.op<0?q===0:T>=6));
+    if(q){const v=q*t.p;s+=v;h+=`<div class="ln"><span>${q} × ${t.n}${t.day?' ('+DAYS[hDay]+')':''}</span><span>${rp(v)}</span></div>`}});
+  if(T){s+=T*5000;h+=`<div class="ln" style="color:var(--muted)"><span>Biaya layanan ${T} × Rp 5.000</span><span>${rp(T*5000)}</span></div>`}
+  $('#lines').innerHTML=h||'<p class="empty">Belum ada tiket dipilih.</p>';
+  $('#pay').disabled=!T;countTo(s);
+}
+function countTo(v){cancelAnimationFrame(anim);const from=shown,t0=performance.now(),D=RM?0:600;const el=$('#total');
+  (function f(n){const k=D?Math.min(1,(n-t0)/D):1,e=1-Math.pow(1-k,3);shown=from+(v-from)*e;el.textContent=rp(shown);if(k<1)anim=requestAnimationFrame(f)})(t0)}
+$('#pay').addEventListener('click',()=>{const code='RD-'+(Date.now()%1e6).toString(36).toUpperCase().padStart(4,'0');const ok=$('#ok');ok.innerHTML=`Pesanan <b>${code}</b> dibuat untuk ${tot()} tiket. Ini demo: tidak ada pembayaran sungguhan.`;ok.hidden=false});
+update();
+
+/* ---------- faq ---------- */
+$('#faqL').innerHTML=FAQ.map((q,i)=>`<div class="q"><button type="button" aria-expanded="false" aria-controls="fa${i}" id="fq${i}">${q[0]}<span class="pm" aria-hidden="true"></span></button><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${q[1]}</p></div></div></div>`).join('');
+$$('.q button').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';$$('.q').forEach(q=>{q.classList.remove('open');q.querySelector('button').setAttribute('aria-expanded','false')});if(open){b.parentElement.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+
+/* ---------- countdown ---------- */
+const TARGET=Date.parse('2027-04-02T16:00:00+07:00');const units=$$('#cd .n');const prev={};
+function pad(n,l){return String(n).padStart(l,'0')}
+function tick(){
+  let ms=Math.max(0,TARGET-Date.now());const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;const s=Math.floor(ms/1e3);
+  const v={d:pad(d,3),h:pad(h,2),m:pad(m,2),s:pad(s,2)};
+  units.forEach(u=>{const k=u.dataset.u,str=v[k],old=prev[k]||'';
+    if(u.children.length!==str.length){u.innerHTML=[...str].map(c=>`<i>${c}</i>`).join('')}
+    else [...str].forEach((c,i)=>{const el=u.children[i];if(el.textContent!==c){el.textContent=c;if(!RM)el.animate([{transform:'translateY(70%)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}});
+    prev[k]=str});
+}
+tick();setInterval(tick,1000);
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Riuh Deli//Demo//ID','BEGIN:VEVENT','UID:riuhdeli-2027@demo.example','DTSTAMP:20261201T000000Z','DTSTART:20270402T090000Z','DTEND:20270404T180000Z','SUMMARY:Riuh Deli 2027','LOCATION:Taman Kebun Deli\\, Medan','DESCRIPTION:Festival musik tiga hari (demo fiktif).','END:VEVENT','END:VCALENDAR'].join('\r\n');
+$('#ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+
+/* ---------- header + reveal ---------- */
+const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  if(e.target.classList.contains('tier'))e.target.querySelector('.bar i').style.transform=`scaleX(${e.target.querySelector('.bar i').style.getPropertyValue('--s')})`;
+  io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('tier')?TIERS.findIndex(t=>'t-'+t.id===el.id)*90:0)+'ms';io.observe(el)});
+
+/* ---------- title letters ---------- */
+const title=$('#title');const letters=[...'Riuh Deli'];
+title.innerHTML=letters.map(c=>c===' '?'<span aria-hidden="true">&nbsp;</span>':`<span aria-hidden="true">${c}</span>`).join('');
+const lspans=[...title.children];
+
+/* ---------- visualizer ---------- */
+const cv=$('#viz'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);if(RM)draw(performance.now()/1000)}
+const NB=48,spec=new Float32Array(NB),BPM=118,BEAT=60/BPM;
+let AC=null,an=null,fbuf=null,tbuf=null,soundOn=false;
+function simulate(t){
+  const ph=(t%BEAT)/BEAT,kick=Math.exp(-ph*5.5),hat=Math.exp(-((ph+.5)%1)*12),bar=Math.floor(t/BEAT)%4;
+  for(let i=0;i<NB;i++){const x=i/(NB-1);
+    let v=(.5*Math.pow(1-x,1.3)+.16)*(.62+.38*kick*Math.pow(1-x,1.5)*1.6)
+      +.07*(Math.sin(t*2.1+i*.9)+Math.sin(t*3.7+i*2.3))*.5+.06
+      +hat*.32*Math.pow(x,1.4)
+      +(bar===3&&x>.3&&x<.6?.12*Math.sin(t*9+i):0);
+    v=Math.max(0,Math.min(1,v));spec[i]+=(v-spec[i])*(v>spec[i]?.55:.12)}
+}
+function readAudio(){
+  an.getByteFrequencyData(fbuf);const n=fbuf.length;
+  for(let i=0;i<NB;i++){const a=Math.floor(Math.pow(i/NB,1.7)*n*.62)+1,b=Math.max(a+1,Math.floor(Math.pow((i+1)/NB,1.7)*n*.62)+1);let m=0;for(let j=a;j<b;j++)m=Math.max(m,fbuf[j]);
+    const v=Math.min(1,(m/255)*1.08);spec[i]+=(v-spec[i])*(v>spec[i]?.6:.16)}
+}
+function draw(t){
+  if(!W)return;
+  const mob=W<700,sx=mob?W*.5:W*.7,sy=mob?H*.36:H*.47,R=Math.min(W,H)*(mob?.24:.19);
+  cx.clearRect(0,0,W,H);
+  // sky glow
+  let low=0;for(let i=0;i<8;i++)low+=spec[i];low/=8;
+  const gl=cx.createRadialGradient(sx,sy,R*.4,sx,sy,R*4.2);gl.addColorStop(0,`rgba(255,90,31,${.16+low*.16})`);gl.addColorStop(.5,'rgba(255,90,31,.04)');gl.addColorStop(1,'rgba(13,12,11,0)');cx.fillStyle=gl;cx.fillRect(0,0,W,H);
+  // rays
+  const N=96;cx.lineCap='round';
+  for(let k=0;k<N;k++){const u=k/(N-1),a=Math.PI+u*Math.PI,d=Math.abs(u-.5)*2,bi=Math.min(NB-1,Math.floor(d*(NB-1)));const v=spec[bi];
+    const r0=R*1.14,len=R*(.08+v*1.05);
+    cx.strokeStyle=d<.5?`rgba(255,${Math.round(194-d*2*104)},${Math.round(61-d*2*30)},${.55+v*.45})`:`rgba(255,90,31,${.4+v*.5})`;
+    cx.lineWidth=Math.max(1.5,R*.022);cx.beginPath();cx.moveTo(sx+Math.cos(a)*r0,sy+Math.sin(a)*r0);cx.lineTo(sx+Math.cos(a)*(r0+len),sy+Math.sin(a)*(r0+len));cx.stroke()}
+  // disk with slits
+  cx.save();cx.beginPath();cx.rect(0,0,W,sy);cx.clip();
+  const dg=cx.createLinearGradient(0,sy-R,0,sy);dg.addColorStop(0,'#FFC23D');dg.addColorStop(1,'#FF5A1F');
+  cx.fillStyle=dg;cx.beginPath();cx.arc(sx,sy,R*(1+low*.04),0,Math.PI*2);cx.fill();
+  cx.restore();
+  cx.save();cx.beginPath();cx.arc(sx,sy,R*(1+low*.04)+1,0,Math.PI*2);cx.clip();
+  cx.fillStyle='#0D0C0B';for(let i=0;i<7;i++){const yy=sy-R*.06-i*R*.13,hh=R*(.07-i*.009);if(hh>0)cx.fillRect(sx-R*1.2,yy-hh,R*2.4,hh)}
+  cx.restore();
+  // horizon & field rows
+  cx.fillStyle='#0D0C0B';cx.fillRect(0,sy,W,H-sy);
+  const sp=(t*.35)%1;
+  for(let i=0;i<16;i++){const z=(i+sp)/16,y=sy+Math.pow(z,2.2)*(H-sy);cx.strokeStyle=`rgba(255,${120+Math.round(z*40)},60,${(.05+z*.16)*(1-z*.4)})`;cx.lineWidth=1+z*1.4;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+  // reflection
+  const rg=cx.createLinearGradient(0,sy,0,sy+R*.9);rg.addColorStop(0,`rgba(255,110,40,${.22+low*.2})`);rg.addColorStop(1,'rgba(255,90,31,0)');cx.fillStyle=rg;
+  for(let i=0;i<6;i++){const y=sy+6+i*R*.15,w=R*(1.5-i*.2)*(1+Math.sin(t*2+i)*.04);cx.fillRect(sx-w/2,y,w,R*.05)}
+  // waveform on horizon
+  cx.strokeStyle='rgba(243,238,230,.55)';cx.lineWidth=1.2;cx.beginPath();
+  if(soundOn&&an){an.getByteTimeDomainData(tbuf);const n=tbuf.length;for(let i=0;i<n;i++){const x=i/(n-1)*W,y=sy+(tbuf[i]-128)/128*R*.35;i?cx.lineTo(x,y):cx.moveTo(x,y)}}
+  else{const ph=(t%BEAT)/BEAT,amp=Math.exp(-ph*5)*R*.05+1.5;for(let x=0;x<=W;x+=6){const y=sy+Math.sin(x*.045+t*6)*amp*Math.sin(x/W*Math.PI);x?cx.lineTo(x,y):cx.moveTo(x,y)}}
+  cx.stroke();
+  // letters breathe
+  if(!RM)lspans.forEach((s,i)=>{const b=Math.floor(i/lspans.length*NB*.8);const w=Math.round(420+spec[b]*380);s.style.fontVariationSettings=`"wght" ${w},"opsz" 96`});
+}
+let raf=0,visible=true;
+function loop(){raf=requestAnimationFrame(loop);const t=(soundOn&&AC)?AC.currentTime:performance.now()/1000;soundOn&&an?readAudio():simulate(t);draw(t)}
+size();addEventListener('resize',size);
+if(RM){for(let i=0;i<NB;i++)spec[i]=.5*Math.pow(1-i/(NB-1),1.3)+.2;draw(0)}
+else{new IntersectionObserver(es=>{visible=es[0].isIntersecting;cancelAnimationFrame(raf);if(visible&&!document.hidden)loop()}).observe($('.hero'));
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&visible)loop()})}
+
+/* ---------- sound engine (only after click) ---------- */
+const btn=$('#snd');const ACtor=window.AudioContext||window.webkitAudioContext;
+if(!ACtor)btn.hidden=true;
+let master,delay,timer=0,nextT=0,step=0;
+const SIX=60/BPM/4;
+const CH=[[0,3,7,12],[-4,0,3,8],[3,7,10,15],[-2,2,5,10]],ROOT=[-12,-16,-9,-14];
+const fq=n=>220*Math.pow(2,n/12);
+function init(){
+  AC=new ACtor();master=AC.createGain();master.gain.value=0;
+  const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
+  an=AC.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.72;fbuf=new Uint8Array(an.frequencyBinCount);tbuf=new Uint8Array(an.fftSize);
+  delay=AC.createDelay(1);delay.delayTime.value=SIX*3;const fb=AC.createGain();fb.gain.value=.32;const wet=AC.createGain();wet.gain.value=.3;
+  delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(master);
+  master.connect(comp);comp.connect(an);an.connect(AC.destination);
+}
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+function kick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);env(g,t,.004,1,.36);o.connect(g);g.connect(master);o.start(t);o.stop(t+.42)}
+function hat(t,v){const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;const g=AC.createGain();env(g,t,.002,v,.05);hp.connect(g);g.connect(master);
+  [2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=AC.createOscillator();o.type='square';o.frequency.value=40*r*4;o.connect(hp);o.start(t);o.stop(t+.08)})}
+function bass(t,n){const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=fq(n);f.type='lowpass';f.Q.value=7;f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(180,t+.2);env(g,t,.006,.42,.24);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.3)}
+function lead(t,n){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=fq(n);env(g,t,.005,.11,.2);o.connect(g);g.connect(master);g.connect(delay);o.start(t);o.stop(t+.25)}
+function play(s,t){const b=s%16,bar=Math.floor(s/16)%4;
+  if(b%4===0)kick(t);
+  hat(t,b%4===2?.2:(b%2?.07:0.0002));
+  if(b%4===2||b===15||b===7)bass(t,ROOT[bar]);
+  if(b%2===0){const c=CH[bar];lead(t,c[(b/2)%4]+(b>=8?12:0))}
+}
+function sched(){while(nextT<AC.currentTime+.12){play(step,nextT);nextT+=SIX;step=(step+1)%64}}
+async function soundStart(){if(!AC)init();await AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.2,AC.currentTime,.4);nextT=AC.currentTime+.08;step=0;clearInterval(timer);timer=setInterval(sched,25);soundOn=true;
+  btn.setAttribute('aria-pressed','true');$('#sndL').textContent='Matikan suara'}
+function soundStop(){if(!AC)return;master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(0,AC.currentTime,.12);soundOn=false;btn.setAttribute('aria-pressed','false');$('#sndL').textContent='Nyalakan suara';
+  setTimeout(()=>{if(!soundOn){clearInterval(timer);AC.suspend()}},700)}
+btn.addEventListener('click',()=>{try{soundOn?soundStop():soundStart()}catch(e){btn.hidden=true}});
+})();
+</script>
+</body>
+</html>

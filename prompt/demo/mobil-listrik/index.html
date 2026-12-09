@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelana Arus — Demo Prompt Zul Labs</title>
+<meta name="description" content="Kelana Arus, SUV listrik fiktif: putar mobilnya, hitung hemat Anda, pesan uji kendara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --bg:#0A0B0D;--s1:#111317;--s2:#171A1F;--line:#23262C;--line2:#30343B;--tx:#EDEEF0;--dim:#8A9099;--faint:#5A6069;
+  --acc:#FF6A2B;--acc2:#FFB18A;--ice:#DDE3E8;
+  --sans:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1280px,calc(100% - 64px));margin:0 auto}
+.x{font-stretch:125%}
+.mono{font-family:var(--mono)}
+.lbl{font:500 12px/1 var(--mono);color:var(--dim);display:inline-flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:8px;height:8px;background:var(--acc);border-radius:2px}
+h2{font-weight:700;font-stretch:118%;font-size:clamp(2.2rem,5vw,4.4rem);line-height:.98;letter-spacing:-.025em}
+h2 .d{color:var(--faint)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,box-shadow .4s}
+.nav.solid{background:rgba(10,11,13,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--sans);font-stretch:125%;letter-spacing:.02em}
+.logo svg{width:28px;height:28px}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--dim)}
+.nav ul a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;border-radius:10px;font-weight:600;font-size:14px;border:0;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.btn.p{background:var(--acc);color:#140A05}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(255,106,43,.6)}
+.btn.g{background:transparent;border:1px solid var(--line2);color:var(--tx)}
+.btn.g:hover{border-color:var(--tx)}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:700px;overflow:hidden}
+.bgword{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:800 clamp(10rem,30vw,30rem)/.8 var(--sans);font-stretch:125%;letter-spacing:-.04em;color:#14161A;white-space:nowrap;user-select:none;pointer-events:none}
+.bgword span{display:inline-block;opacity:0;transform:translateY(40px);animation:rise 1.3s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#gl.drag{cursor:grabbing}
+.svgcar{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(640px,80%);display:none}
+.svgcar.on{display:block}
+.hero .ov{position:absolute;inset:0;pointer-events:none}
+.hero .ov>*{pointer-events:auto}
+.htxt{position:absolute;left:max(32px,calc((100% - 1280px)/2));bottom:48px;max-width:380px}
+.htxt .lbl{margin-bottom:14px}
+.htxt h1{font:700 clamp(1.9rem,3vw,2.6rem)/1.02 var(--sans);font-stretch:115%;letter-spacing:-.02em}
+.htxt h1 span{color:var(--dim)}
+.htxt .row{display:flex;gap:10px;margin-top:22px}
+.stats{position:absolute;right:max(32px,calc((100% - 1280px)/2));bottom:48px;display:grid;gap:18px;text-align:right}
+.stats>div>b{display:block;font:600 30px/1 var(--sans);font-stretch:110%}
+.stats>div>b small{font-size:15px;color:var(--dim);font-weight:500;margin-left:4px}
+.stats>div>span{font:400 12px var(--mono);color:var(--dim)}
+.paint{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.sw{display:flex;gap:10px;padding:8px;border:1px solid var(--line);border-radius:99px;background:rgba(17,19,23,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sw button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;position:relative;transition:transform .3s var(--ease)}
+.sw button::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--tx);opacity:0;transform:scale(.8);transition:all .3s var(--ease)}
+.sw button[aria-pressed="true"]::after{opacity:1;transform:none}
+.sw button:hover{transform:scale(1.1)}
+.paint .nm{font:500 13px var(--mono);color:var(--dim)}
+.paint .nm b{color:var(--tx);font-weight:500}
+.hint{position:absolute;left:50%;top:76%;transform:translateX(-50%);font:400 12px var(--mono);color:var(--faint);display:flex;align-items:center;gap:10px;transition:opacity .5s;pointer-events:none}
+.hint svg{width:34px;height:12px}
+
+section{position:relative}
+.pad{padding:clamp(100px,12vw,170px) 0}
+
+/* features */
+.fhead{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.fhead p{max-width:380px;color:var(--dim)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:28px;min-height:360px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.feat .vis{height:150px;margin:-4px -4px 26px;border-radius:12px;background:var(--s2);position:relative;overflow:hidden}
+.feat .vis svg{position:absolute;inset:0;width:100%;height:100%}
+.feat b.big{font:700 44px/1 var(--sans);font-stretch:118%}
+.feat b.big small{font-size:18px;color:var(--dim);margin-left:4px;font-weight:500}
+.feat h3{font-size:18px;font-weight:600;margin:10px 0 8px}
+.feat p{color:var(--dim);font-size:15px}
+.wave{stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.cell{animation:cell 2.4s var(--ease) infinite}
+@keyframes cell{0%,100%{opacity:.25}50%{opacity:1}}
+.bolt{animation:pulse 1.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{50%{transform:scale(1.15)}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1.05fr;gap:20px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:34px}
+.ctl+.ctl{margin-top:30px}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.ctl label{font-size:15px;color:var(--dim)}
+.ctl output{font:500 18px var(--mono)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(var(--acc),var(--acc)) 0/var(--p,50%) 100% no-repeat,var(--line2);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--tx);border:5px solid var(--acc);box-shadow:0 0 0 6px rgba(255,106,43,.12);transition:transform .2s}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--tx);border:5px solid var(--acc)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.ctl .rng{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--faint);margin-top:8px}
+.res .k{font:400 13px var(--mono);color:var(--dim)}
+.res .save{font:700 clamp(2.6rem,5vw,4rem)/1 var(--sans);font-stretch:115%;color:var(--acc);margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.res .sub{color:var(--dim);font-size:15px}
+.bars{margin:34px 0 28px;display:grid;gap:18px}
+.bars .b .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.bars .b .t b{font:500 15px var(--mono)}
+.bars .tr{height:14px;border-radius:4px;background:var(--s2);overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:4px;transform-origin:left;transition:transform .7s var(--ease)}
+.bars .ev i{background:var(--acc)}
+.bars .ice i{background:#4A4F57}
+.res .grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.res .grid div{background:var(--s1);padding:18px}
+.res .grid b{display:block;font:500 20px var(--mono);margin-top:4px}
+.res .grid span{font-size:13px;color:var(--dim)}
+.note{font-size:12.5px;color:var(--faint);margin-top:16px}
+
+/* specs */
+.tabs{display:inline-flex;padding:5px;border:1px solid var(--line);border-radius:12px;position:relative;margin-bottom:30px}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;color:var(--dim);transition:color .3s}
+.tabs button[aria-selected="true"]{color:#140A05}
+.tabs .ind{position:absolute;top:5px;bottom:5px;left:5px;border-radius:8px;background:var(--acc);transition:transform .45s var(--ease),width .45s var(--ease)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.spec dl{display:contents}
+.spec .r{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--dim);font-size:15px}
+.spec dd{font:500 17px var(--mono);text-align:right;transition:opacity .25s,transform .35s var(--ease)}
+.spec dd.sw8{opacity:0;transform:translateY(8px)}
+.spec dd.ch{color:var(--acc)}
+
+/* test drive */
+.td{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+.td .info p{color:var(--dim);margin-top:20px;max-width:400px}
+.td ul{list-style:none;margin-top:30px;display:grid;gap:12px;font-size:15px;color:var(--dim)}
+.td ul li{display:flex;gap:12px;align-items:center}
+.td ul svg{width:18px;height:18px;flex:none}
+form{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:13px;color:var(--dim)}
+.f input,.f select{height:50px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);padding:0 14px;font-size:15px;outline:none;transition:border-color .3s;color-scheme:dark}
+.f input:focus,.f select:focus{border-color:var(--acc)}
+.f input.bad{border-color:#E5484D}
+fieldset.f{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 16px;border:1px solid var(--line2);border-radius:10px;font-size:14px;color:var(--tx);transition:all .25s}
+.chips input:checked+span{border-color:var(--acc);background:rgba(255,106,43,.12);color:var(--acc2)}
+.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+form .btn{grid-column:1/-1;height:54px;font-size:15px}
+.err{font-size:12px;color:#F0787B;min-height:0}
+.done-box{display:none;grid-column:1/-1;text-align:left}
+.done-box .ok{width:52px;height:52px;border-radius:50%;background:rgba(255,106,43,.14);display:grid;place-items:center;margin-bottom:22px}
+.done-box h3{font-size:28px;font-weight:700;font-stretch:115%;line-height:1.05}
+.done-box p{color:var(--dim);margin-top:10px}
+.done-box dl{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:14px}
+.done-box dt{color:var(--dim)}
+.done-box dd{font-family:var(--mono)}
+form.done>*:not(.done-box){display:none}
+form.done .done-box{display:block;animation:rise .7s var(--ease) both}
+
+footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px}
+footer a:hover{color:var(--tx)}
+
+[data-rv]{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-rv].in{opacity:1;transform:none}
+
+.zl-pita{position:fixed;right:14px;bottom:14px;z-index:99;background:var(--tx);color:var(--bg);font:600 12px/1 var(--sans);padding:9px 13px;border-radius:99px;box-shadow:0 8px 24px -8px rgba(0,0,0,.6);transition:background .3s}
+.zl-pita:hover{background:var(--acc)}
+
+@media (max-width:1000px){
+  .feats{grid-template-columns:1fr}
+  .feat{min-height:0}
+  .calc,.td{grid-template-columns:1fr}
+  .spec{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 36px)}
+  .nav ul{display:none}
+  .nav .btn{height:40px;padding:0 14px;font-size:13px}
+  .hero{height:auto;min-height:0;padding-top:96px;display:flex;flex-direction:column}
+  .hero .ov{display:contents}
+  .htxt,.paint,.stats{margin-left:18px;margin-right:18px}
+  .stage{position:relative;height:46vh;min-height:320px;order:2}
+  .bgword{top:50%;font-size:46vw}
+  .htxt{position:static;order:1;max-width:none}
+  .htxt .row{display:none}
+  .paint{position:static;transform:none;order:3;margin-top:-10px}
+  .stats{position:static;order:4;grid-template-columns:repeat(3,1fr);text-align:left;margin:34px 18px 10px;gap:10px}
+  .stats>div>b{font-size:22px}
+  .stats>div>b small{font-size:12px}
+  .stats>div>span{font-size:11px}
+  .hint{top:auto;bottom:10px}
+  .fhead{flex-direction:column;align-items:start;gap:20px}
+  .panel,form{padding:22px}
+  form{grid-template-columns:1fr}
+  .res .grid b{font-size:16px}
+  .zl-pita{font-size:10.5px;padding:8px 11px}
+}
+@media (min-width:761px){.stage{position:absolute;inset:0}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-rv]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Kelana, beranda"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8" fill="none" stroke="#FF6A2B" stroke-width="1.6"/><path d="M8 19l6-10 6 10" fill="none" stroke="#EDEEF0" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.5 15h7" stroke="#FF6A2B" stroke-width="1.8"/></svg>Kelana</a>
+    <ul><li><a href="#desain">Desain</a></li><li><a href="#hemat">Hitung hemat</a></li><li><a href="#spek">Spesifikasi</a></li><li><a href="#uji">Uji kendara</a></li></ul>
+    <a class="btn p" href="#uji">Pesan uji kendara</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="desain" aria-label="Kelana Arus, tampilan 3D yang bisa diputar">
+  <div class="bgword x" aria-hidden="true"><span>Arus</span></div>
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="Model 3D Kelana Arus. Seret untuk memutar." role="img"></canvas>
+    <svg class="svgcar" id="svgcar" viewBox="0 0 520 200" aria-hidden="true"><ellipse cx="260" cy="178" rx="230" ry="10" fill="#000" opacity=".6"/><path id="svgbody" fill="#C9C2B4" d="M30 150 L60 150 A40 40 0 0 1 140 150 L380 150 A40 40 0 0 1 460 150 L490 148 Q502 140 500 118 L488 106 Q440 96 380 92 L300 48 Q240 40 160 46 L80 86 Q40 92 30 110 Z"/><path d="M300 52 L370 92 L170 92 L170 52 Q240 44 300 52Z M160 52 L160 92 L92 92 L150 56Z" fill="#0F1114"/><circle cx="100" cy="150" r="34" fill="#0B0C0E"/><circle cx="100" cy="150" r="22" fill="#3A3E45"/><circle cx="420" cy="150" r="34" fill="#0B0C0E"/><circle cx="420" cy="150" r="22" fill="#3A3E45"/><rect x="488" y="108" width="12" height="4" fill="#fff"/><rect x="22" y="104" width="10" height="4" fill="#FF3B1F"/></svg>
+    <div class="hint" id="hint"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h32M5 2L1 6l4 4M29 2l4 4-4 4" stroke="currentColor" fill="none" stroke-width="1.2"/></svg>Seret untuk memutar</div>
+  </div>
+  <div class="ov">
+    <div class="htxt">
+      <span class="lbl">SUV listrik · tujuh kursi</span>
+      <h1>Kelana Arus. <span>Listrik penuh, tanpa cemas jarak.</span></h1>
+      <div class="row"><a class="btn p" href="#uji">Pesan uji kendara</a><a class="btn g" href="#spek">Lihat spesifikasi</a></div>
+    </div>
+    <div class="paint">
+      <div class="sw" role="group" aria-label="Pilih warna" id="sw"></div>
+      <span class="nm">Warna: <b id="cname">Pasir Senja</b></span>
+    </div>
+    <div class="stats">
+      <div><b><span data-n="520">520</span><small>km</small></b><span>jarak sekali isi</span></div>
+      <div><b><span data-n="24">24</span><small>mnt</small></b><span>isi cepat 10–80%</span></div>
+      <div><b>Rp<span data-n="689">689</span><small>jt</small></b><span>harga mulai</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap">
+    <div class="fhead">
+      <h2 data-rv>Dirancang untuk <span class="d">jalan kita.</span></h2>
+      <p data-rv>Genangan musim hujan, polisi tidur di gang, mudik ratusan kilometer. Arus diuji di sana, bukan cuma di sirkuit.</p>
+    </div>
+    <div class="feats">
+      <article class="feat" data-rv>
+        <div class="vis"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M40 96h280" stroke="#30343B"/><path d="M70 96q8-30 40-34h140q32 4 40 34" fill="none" stroke="#EDEEF0" stroke-width="1.5"/><circle cx="110" cy="100" r="16" fill="none" stroke="#EDEEF0" stroke-width="1.5"/><circle cx="250" cy="100" r="16" fill="none" stroke="#EDEEF0" stroke-width="1.5"/><path class="wave" d="M20 122q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#FF6A2B" stroke-width="1.5"/><path d="M300 96v20M295 96h10M295 116h10" stroke="#FF6A2B"/><text x="310" y="110" fill="#8A9099" font-family="JetBrains Mono" font-size="10">190</text></svg></div>
+        <b class="big"><span class="cnt" data-n="190">0</span><small>mm</small></b>
+        <h3>Jarak ke tanah setinggi SUV</h3>
+        <p>Paket baterai tersegel IP68 dan lolos uji rendam 30 menit di genangan 40 cm.</p>
+      </article>
+      <article class="feat" data-rv>
+        <div class="vis"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="70" y="40" width="220" height="70" rx="8" fill="none" stroke="#EDEEF0" stroke-width="1.5"/><rect x="290" y="62" width="10" height="26" rx="2" fill="#EDEEF0"/><g fill="#FF6A2B"><rect class="cell" x="82" y="52" width="30" height="46" rx="3"/><rect class="cell" style="animation-delay:.2s" x="118" y="52" width="30" height="46" rx="3"/><rect class="cell" style="animation-delay:.4s" x="154" y="52" width="30" height="46" rx="3"/><rect class="cell" style="animation-delay:.6s" x="190" y="52" width="30" height="46" rx="3"/><rect class="cell" style="animation-delay:.8s" x="226" y="52" width="30" height="46" rx="3"/></g></svg></div>
+        <b class="big"><span class="cnt" data-n="78">0</span><small>kWh</small></b>
+        <h3>Baterai LFP yang awet</h3>
+        <p>Garansi 8 tahun atau 160.000 km. Tahan diisi penuh setiap hari tanpa cepat menurun.</p>
+      </article>
+      <article class="feat" data-rv>
+        <div class="vis"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="60" y="56" width="90" height="44" rx="10" fill="none" stroke="#EDEEF0" stroke-width="1.5"/><path class="wave" d="M150 78h70" stroke="#FF6A2B" stroke-width="1.5"/><path class="bolt" d="M180 64l-8 16h8l-6 14 16-20h-8l6-10z" fill="#FF6A2B"/><rect x="222" y="50" width="34" height="56" rx="4" fill="none" stroke="#EDEEF0" stroke-width="1.5"/><path d="M262 92h50M270 92v-26l14-10 14 10v26" fill="none" stroke="#EDEEF0" stroke-width="1.5"/></svg></div>
+        <b class="big"><span class="cnt" data-n="3.6" data-d="1">0</span><small>kW</small></b>
+        <h3>Listrik keluar (V2L)</h3>
+        <p>Nyalakan kompor induksi saat berkemah, atau lampu dan kulkas rumah saat listrik padam.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="hemat" style="padding-top:0">
+  <div class="wrap">
+    <div class="fhead">
+      <h2 data-rv>Hitung hemat <span class="d">Anda.</span></h2>
+      <p data-rv>Bandingkan biaya mengisi Arus di rumah dengan mobil bensin seukurannya. Geser sesuai kebiasaan Anda.</p>
+    </div>
+    <div class="calc">
+      <div class="panel" data-rv>
+        <div class="ctl"><div class="top"><label for="km">Jarak tempuh per hari</label><output id="o-km">50 km</output></div><input type="range" id="km" min="10" max="200" step="5" value="50"><div class="rng"><span>10 km</span><span>200 km</span></div></div>
+        <div class="ctl"><div class="top"><label for="tf">Tarif listrik rumah</label><output id="o-tf">Rp1.445/kWh</output></div><input type="range" id="tf" min="900" max="2500" step="5" value="1445"><div class="rng"><span>Rp900</span><span>Rp2.500</span></div></div>
+        <div class="ctl"><div class="top"><label for="bb">Harga bensin</label><output id="o-bb">Rp10.000/L</output></div><input type="range" id="bb" min="10000" max="16000" step="100" value="10000"><div class="rng"><span>Rp10.000</span><span>Rp16.000</span></div></div>
+        <div class="ctl"><div class="top"><label for="ef">Konsumsi mobil bensin Anda</label><output id="o-ef">12 km/L</output></div><input type="range" id="ef" min="6" max="18" step="1" value="12"><div class="rng"><span>6 km/L</span><span>18 km/L</span></div></div>
+      </div>
+      <div class="panel res" data-rv aria-live="polite">
+        <span class="k">Hemat per bulan</span>
+        <div class="save" id="save">Rp0</div>
+        <span class="sub">atau <b id="save5" style="color:var(--tx)">Rp0</b> dalam 5 tahun</span>
+        <div class="bars">
+          <div class="b ev"><div class="t"><span>Kelana Arus (listrik)</span><b id="c-ev">Rp0</b></div><div class="tr"><i id="bar-ev"></i></div></div>
+          <div class="b ice"><div class="t"><span>Mobil bensin</span><b id="c-ice">Rp0</b></div><div class="tr"><i id="bar-ice"></i></div></div>
+        </div>
+        <div class="grid">
+          <div><span>Jarak per bulan</span><b id="g-km">0 km</b></div>
+          <div><span>Listrik per bulan</span><b id="g-kwh">0 kWh</b></div>
+          <div><span>Biaya per km</span><b id="g-pkm">Rp0</b></div>
+          <div><span>Isi penuh tiap</span><b id="g-full">0 hari</b></div>
+        </div>
+        <p class="note">Perkiraan memakai konsumsi 15 kWh/100 km termasuk rugi pengisian. Hasil nyata bergantung pada gaya berkendara dan medan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="spek" style="padding-top:0">
+  <div class="wrap">
+    <div class="fhead">
+      <h2 data-rv>Spesifikasi <span class="d">lengkap.</span></h2>
+      <div class="tabs" role="tablist" aria-label="Pilih varian" id="tabs"><span class="ind" id="ind"></span><button role="tab" aria-selected="true" data-v="0">Arus Jelajah · RWD</button><button role="tab" aria-selected="false" data-v="1">Arus Ganda · AWD</button></div>
+    </div>
+    <div class="spec" id="spec" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="pad" id="uji" style="padding-top:0">
+  <div class="wrap td">
+    <div class="info" data-rv>
+      <span class="lbl">Uji kendara</span>
+      <h2 style="margin-top:20px">Rasakan sendiri <span class="d">tarikannya.</span></h2>
+      <p>Tiga puluh menit di jalan yang Anda pilih, ditemani spesialis produk. Gratis dan tanpa kewajiban membeli.</p>
+      <ul>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#FF6A2B"/><path d="M5.5 9.2l2.3 2.3L12.6 6.6" stroke="#FF6A2B" fill="none" stroke-width="1.5"/></svg>Bisa di diler atau dijemput ke rumah</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#FF6A2B"/><path d="M5.5 9.2l2.3 2.3L12.6 6.6" stroke="#FF6A2B" fill="none" stroke-width="1.5"/></svg>Coba isi cepat di stasiun terdekat</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#FF6A2B"/><path d="M5.5 9.2l2.3 2.3L12.6 6.6" stroke="#FF6A2B" fill="none" stroke-width="1.5"/></svg>Konfirmasi lewat pesan dalam 2 jam kerja</li>
+      </ul>
+    </div>
+    <form id="form" novalidate data-rv>
+      <div class="f"><label for="nm">Nama lengkap</label><input id="nm" autocomplete="name"><span class="err" id="e-nm"></span></div>
+      <div class="f"><label for="hp">Nomor ponsel</label><input id="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx"><span class="err" id="e-hp"></span></div>
+      <div class="f"><label for="kt">Kota</label><select id="kt"><option>Jakarta</option><option>Bandung</option><option>Surabaya</option><option>Medan</option><option>Makassar</option><option>Denpasar</option><option>Yogyakarta</option></select></div>
+      <div class="f"><label for="tg">Tanggal</label><input id="tg" type="date"><span class="err" id="e-tg"></span></div>
+      <fieldset class="f full"><legend>Varian</legend><div class="chips">
+        <label><input type="radio" name="vr" value="Arus Jelajah" checked><span>Arus Jelajah</span></label>
+        <label><input type="radio" name="vr" value="Arus Ganda"><span>Arus Ganda</span></label>
+      </div></fieldset>
+      <fieldset class="f full"><legend>Jam</legend><div class="chips">
+        <label><input type="radio" name="jm" value="09.00" checked><span>09.00</span></label>
+        <label><input type="radio" name="jm" value="11.00"><span>11.00</span></label>
+        <label><input type="radio" name="jm" value="13.30"><span>13.30</span></label>
+        <label><input type="radio" name="jm" value="15.30"><span>15.30</span></label>
+      </div></fieldset>
+      <button class="btn p" type="submit">Pesan jadwal uji kendara</button>
+      <div class="done-box" role="status">
+        <div class="ok"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FF6A2B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
+        <h3>Jadwal Anda tercatat.</h3>
+        <p>Spesialis kami akan mengirim konfirmasi ke nomor Anda dalam 2 jam kerja.</p>
+        <dl id="sum"></dl>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Kelana · Merek fiktif untuk demo</span><nav><a href="#desain">Desain</a><a href="#hemat">Hitung hemat</a><a href="#spek">Spesifikasi</a><a href="#uji">Uji kendara</a></nav></div>
+</footer>
+
+<a class="zl-pita" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const ease = t => 1 - Math.pow(1 - t, 3);
+const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+
+addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 30), {passive:true});
+
+/* reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('.cnt').forEach(count); }), {threshold:.2});
+$$('[data-rv]').forEach(el => io.observe(el));
+function count(el){ const n = +el.dataset.n, d = +(el.dataset.d || 0); const fmt = v => v.toLocaleString('id-ID', {minimumFractionDigits:d, maximumFractionDigits:d});
+  if (RM) { el.textContent = fmt(n); return; } const t0 = performance.now();
+  (function f(t){ const k = clamp((t - t0)/1300); el.textContent = fmt(ease(k)*n); if (k < 1) requestAnimationFrame(f); })(t0); }
+
+/* paint */
+const PAINTS = [['Pasir Senja','#C9C2B4'],['Hitam Basal','#1B1D21'],['Putih Kabut','#E7E8E6'],['Hijau Danau','#2F4A44'],['Jingga Sinyal','#E0581F']];
+const sw = $('#sw');
+sw.innerHTML = PAINTS.map(([n,c],i) => `<button style="background:${c}" aria-label="${n}" aria-pressed="${i===0}" data-i="${i}"></button>`).join('');
+let setPaint = () => {};
+sw.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i;
+  $$('#sw button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#cname').textContent = PAINTS[i][0]; setPaint(PAINTS[i][1]); });
+
+/* ---------- 3D ---------- */
+function webglOK(){ try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch(e){ return false; } }
+function fallback(){ $('#gl').style.display = 'none'; $('#svgcar').classList.add('on'); $('#hint').style.display = 'none'; setPaint = c => $('#svgbody').setAttribute('fill', c); }
+if (location.hash !== '#fallback' && webglOK())
+  Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js')]).then(([T, R]) => init3d(T, R.RoomEnvironment)).catch(fallback);
+else fallback();
+
+function init3d(THREE, RoomEnvironment){
+  const canvas = $('#gl'), stage = $('#stage');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+  const camera = new THREE.PerspectiveCamera(28, 1, .1, 100);
+
+  // lights
+  const key = new THREE.SpotLight('#ffffff', 60, 30, .55, .6, 1.4);
+  key.position.set(1.5, 9, 3); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0004; scene.add(key, key.target);
+  const rimA = new THREE.PointLight('#FF6A2B', 14, 14, 1.6); rimA.position.set(-4.5, 1.6, -3.5); scene.add(rimA);
+  const rimB = new THREE.PointLight('#DDE3E8', 10, 14, 1.6); rimB.position.set(4.5, 2, -3); scene.add(rimB);
+  scene.add(new THREE.AmbientLight('#ffffff', .15));
+
+  // turntable
+  const table = new THREE.Group(); scene.add(table);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(3.3, 3.36, .1, 96), new THREE.MeshStandardMaterial({color:'#0C0D10', roughness:.55, metalness:.3, envMapIntensity:.25}));
+  disc.position.y = -.05; disc.receiveShadow = true; table.add(disc);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.34, .012, 8, 160), new THREE.MeshBasicMaterial({color:'#FF6A2B'}));
+  ring.rotation.x = Math.PI/2; ring.position.y = .001; scene.add(ring);
+  // tick marks on table edge
+  const ticks = new THREE.Group();
+  for (let i=0;i<72;i++){ const t = new THREE.Mesh(new THREE.BoxGeometry(.012, .002, i%6 ? .08 : .2), new THREE.MeshBasicMaterial({color: i%6 ? '#3A3E45' : '#8A9099'})); const a = i/72*Math.PI*2; t.position.set(Math.cos(a)*3.1, .002, Math.sin(a)*3.1); t.rotation.y = -a + Math.PI/2; ticks.add(t); }
+  table.add(ticks);
+  // floor glow (generated canvas texture)
+  const gc = document.createElement('canvas'); gc.width = gc.height = 256; const gx = gc.getContext('2d');
+  const grd = gx.createRadialGradient(128,128,10,128,128,128); grd.addColorStop(0,'rgba(255,106,43,.28)'); grd.addColorStop(.45,'rgba(255,106,43,.07)'); grd.addColorStop(1,'rgba(255,106,43,0)');
+  gx.fillStyle = grd; gx.fillRect(0,0,256,256);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc), transparent:true, depthWrite:false}));
+  glow.rotation.x = -Math.PI/2; glow.position.y = -.11; scene.add(glow);
+
+  // car
+  const car = new THREE.Group(); table.add(car);
+  const paint = new THREE.MeshPhysicalMaterial({color:'#C9C2B4', metalness:.55, roughness:.3, clearcoat:1, clearcoatRoughness:.06});
+  const glass = new THREE.MeshPhysicalMaterial({color:'#050608', metalness:.6, roughness:.12, clearcoat:1, envMapIntensity:.45});
+  const black = new THREE.MeshStandardMaterial({color:'#0B0C0E', roughness:.7});
+  const body = new THREE.Shape();
+  body.moveTo(-2.35, .42); body.lineTo(-1.98, .42);
+  body.absarc(-1.45, .4, .5, Math.PI, 0, true);
+  body.lineTo(.95, .42);
+  body.absarc(1.45, .4, .5, Math.PI, 0, true);
+  body.lineTo(2.3, .42);
+  body.quadraticCurveTo(2.45, .48, 2.42, .72);
+  body.lineTo(2.34, .86);
+  body.quadraticCurveTo(1.9, .98, 1.05, 1.02);
+  body.lineTo(-1.9, 1.06);
+  body.quadraticCurveTo(-2.32, 1.04, -2.38, .82);
+  body.lineTo(-2.35, .42);
+  const bset = {depth:1.66, bevelEnabled:true, bevelThickness:.14, bevelSize:.1, bevelSegments:5, curveSegments:28};
+  const bodyGeo = new THREE.ExtrudeGeometry(body, bset); bodyGeo.translate(0, 0, -.83);
+  const bodyM = new THREE.Mesh(bodyGeo, paint); bodyM.castShadow = true; car.add(bodyM);
+  const cab = new THREE.Shape();
+  cab.moveTo(1.12, 1.0); cab.quadraticCurveTo(.5, 1.32, .1, 1.5); cab.quadraticCurveTo(-.7, 1.58, -1.5, 1.5); cab.quadraticCurveTo(-1.85, 1.36, -2.05, 1.04); cab.lineTo(1.12, 1.0);
+  const cabGeo = new THREE.ExtrudeGeometry(cab, {depth:1.4, bevelEnabled:true, bevelThickness:.12, bevelSize:.06, bevelSegments:4, curveSegments:24}); cabGeo.translate(0, 0, -.7);
+  const cabM = new THREE.Mesh(cabGeo, glass); cabM.castShadow = true; car.add(cabM);
+  // roof rails + pillar in paint
+  const bp = new THREE.Mesh(new THREE.BoxGeometry(.1, .44, 1.66), paint); bp.position.set(-.55, 1.28, 0); car.add(bp);
+  // light bars
+  const fl = new THREE.Mesh(new THREE.BoxGeometry(.04, .035, 1.7), new THREE.MeshBasicMaterial({color:'#F4F6F8'})); fl.position.set(2.43, .83, 0); fl.rotation.z = -.5; car.add(fl);
+  const rl = new THREE.Mesh(new THREE.BoxGeometry(.04, .05, 1.78), new THREE.MeshBasicMaterial({color:'#FF3B1F'})); rl.position.set(-2.46, .9, 0); car.add(rl);
+  // lower cladding
+  const clad = new THREE.Mesh(new THREE.BoxGeometry(4.3, .12, 1.96), black); clad.position.set(0, .4, 0); car.add(clad);
+  // wheels
+  const tireGeo = new THREE.CylinderGeometry(.4, .4, .28, 40); tireGeo.rotateX(Math.PI/2);
+  const rimGeo = new THREE.CylinderGeometry(.28, .28, .29, 40); rimGeo.rotateX(Math.PI/2);
+  const rimMat = new THREE.MeshStandardMaterial({color:'#5A5F66', metalness:.9, roughness:.25});
+  const spokeGeo = new THREE.BoxGeometry(.05, .46, .02);
+  const wheels = [];
+  [[-1.45,.86],[-1.45,-.86],[1.45,.86],[1.45,-.86]].forEach(([x,z]) => {
+    const w = new THREE.Group(); w.position.set(x, .4, z);
+    const t = new THREE.Mesh(tireGeo, black); t.castShadow = true; w.add(t);
+    w.add(new THREE.Mesh(rimGeo, rimMat));
+    const side = Math.sign(z);
+    for (let i=0;i<5;i++){ const s = new THREE.Mesh(spokeGeo, new THREE.MeshStandardMaterial({color:'#1A1C20', metalness:.6, roughness:.4})); s.position.z = side*.15; s.rotation.z = i/5*Math.PI; w.add(s); }
+    car.add(w); wheels.push(w);
+  });
+  car.position.y = 0;
+
+  // paint lerp
+  const from = new THREE.Color(), to = new THREE.Color('#C9C2B4'); let pt = 1;
+  setPaint = hex => { from.copy(paint.color); to.set(hex); pt = RM ? 1 : 0; if (RM) paint.color.copy(to); };
+
+  // drag rotate
+  let rot = -.62, vel = RM ? 0 : .0025, drag = false, lx = 0, moved = 0, idle = 0;
+  canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; moved = 0; canvas.classList.add('drag'); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; moved += Math.abs(dx); vel = dx * .006; rot += vel; if (moved > 6) $('#hint').style.opacity = 0; });
+  const end = () => { drag = false; canvas.classList.remove('drag'); idle = performance.now(); };
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  canvas.tabIndex = 0;
+  canvas.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { rot -= .2; e.preventDefault(); } if (e.key === 'ArrowRight') { rot += .2; e.preventDefault(); } });
+
+  function size(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h;
+    const fit = 6.4 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * camera.aspect);
+    camera.userData.d = Math.max(13.2, fit * 1.08); camera.updateProjectionMatrix(); }
+  size(); addEventListener('resize', size);
+  let vis = true; new IntersectionObserver(es => vis = es[0].isIntersecting).observe(stage);
+  const look = new THREE.Vector3(0, .55, 0);
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!vis) return;
+    if (!drag){ const auto = RM ? 0 : (now - idle > 2500 ? .0022 : 0); vel += (auto - vel) * .04; rot += vel; }
+    table.rotation.y = rot;
+    wheels.forEach(w => w.rotation.z -= 0);
+    if (pt < 1){ pt = Math.min(1, pt + .025); paint.color.copy(from).lerp(to, ease(pt)); }
+    const sp = clamp(scrollY / innerHeight);
+    const d = camera.userData.d * (1 + sp * .15);
+    camera.position.set(0, 3.4 + sp * 1.5, d);
+    look.y = camera.aspect < 1 ? 1.1 : -.3;
+    camera.lookAt(look);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- calculator ---------- */
+const KWH100 = 15;
+const ids = ['km','tf','bb','ef'];
+const fmtO = {km: v => v + ' km', tf: v => rp(v) + '/kWh', bb: v => rp(v) + '/L', ef: v => v + ' km/L'};
+const shown = {save:0, save5:0, ev:0, ice:0};
+let tw;
+function calc(){
+  const v = Object.fromEntries(ids.map(i => [i, +$('#'+i).value]));
+  ids.forEach(i => { const el = $('#'+i); el.style.setProperty('--p', ((el.value - el.min)/(el.max - el.min)*100) + '%'); $('#o-'+i).textContent = fmtO[i](v[i]); });
+  const km = v.km * 30, kwh = km * KWH100/100, ev = kwh * v.tf, ice = km / v.ef * v.bb, save = ice - ev;
+  const tgt = {save, save5: save*60, ev, ice};
+  $('#g-km').textContent = km.toLocaleString('id-ID') + ' km';
+  $('#g-kwh').textContent = Math.round(kwh).toLocaleString('id-ID') + ' kWh';
+  $('#g-pkm').textContent = rp(ev/km);
+  $('#g-full').textContent = Math.max(1, Math.floor(520 / v.km)) + ' hari';
+  const mx = Math.max(ev, ice);
+  $('#bar-ev').style.transform = `scaleX(${ev/mx})`; $('#bar-ice').style.transform = `scaleX(${ice/mx})`;
+  cancelAnimationFrame(tw); const s0 = {...shown}, t0 = performance.now();
+  (function f(t){ const k = RM ? 1 : ease(clamp((t - t0)/450));
+    for (const key in tgt) shown[key] = s0[key] + (tgt[key] - s0[key]) * k;
+    $('#save').textContent = rp(shown.save); $('#save5').textContent = rp(shown.save5); $('#c-ev').textContent = rp(shown.ev); $('#c-ice').textContent = rp(shown.ice);
+    if (k < 1) tw = requestAnimationFrame(f); })(t0);
+}
+ids.forEach(i => $('#'+i).addEventListener('input', calc)); calc();
+
+/* ---------- specs ---------- */
+const SPEC = [
+  ['Jarak sekali isi','520 km','470 km'],['Kapasitas baterai','78 kWh LFP','78 kWh LFP'],['Tenaga','230 kW','340 kW'],['Torsi','430 Nm','650 Nm'],
+  ['0–100 km/j','6,4 dtk','4,2 dtk'],['Kecepatan maksimum','180 km/j','200 km/j'],['Isi cepat DC 10–80%','24 mnt · 180 kW','24 mnt · 180 kW'],['Isi AC di rumah','11 kW · 7,5 jam','11 kW · 7,5 jam'],
+  ['Penggerak','Roda belakang','Empat roda'],['Bagasi','520 L + 60 L depan','520 L + 60 L depan'],['Bobot','1.980 kg','2.120 kg'],['Harga mulai','Rp689 juta','Rp789 juta']
+];
+const spec = $('#spec');
+spec.innerHTML = SPEC.map(([k,a]) => `<div class="r"><dt>${k}</dt><dd>${a}</dd></div>`).join('');
+const dds = $$('#spec dd'), tabs = $$('#tabs button'), ind = $('#ind');
+function moveInd(b){ ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft - 5}px)`; }
+function setVar(v){
+  tabs.forEach((b,i) => b.setAttribute('aria-selected', i === v)); moveInd(tabs[v]);
+  dds.forEach((dd,i) => { const val = SPEC[i][1+v]; if (dd.textContent === val) { dd.classList.remove('ch'); return; }
+    dd.classList.add('sw8'); setTimeout(() => { dd.textContent = val; dd.classList.remove('sw8'); dd.classList.toggle('ch', SPEC[i][1] !== SPEC[i][2]); }, RM ? 0 : 200 + i*25); });
+}
+tabs.forEach((b,i) => b.addEventListener('click', () => setVar(i)));
+requestAnimationFrame(() => moveInd(tabs[0])); addEventListener('resize', () => moveInd($('#tabs [aria-selected="true"]')));
+document.fonts && document.fonts.ready.then(() => moveInd($('#tabs [aria-selected="true"]')));
+
+/* ---------- test drive form ---------- */
+const tg = $('#tg'); const d0 = new Date(); d0.setDate(d0.getDate() + 1);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; tg.min = iso(d0); tg.value = iso(d0);
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nm = $('#nm'), hp = $('#hp'); let ok = true;
+  const chk = (el, cond, id, msg) => { el.classList.toggle('bad', !cond); $('#'+id).textContent = cond ? '' : msg; if (!cond) ok = false; };
+  chk(nm, nm.value.trim().length > 1, 'e-nm', 'Isi nama Anda');
+  chk(hp, /^0\d{9,12}$/.test(hp.value.replace(/[\s-]/g,'')), 'e-hp', 'Contoh: 0812 3456 7890');
+  chk(tg, tg.value && tg.value >= tg.min, 'e-tg', 'Pilih tanggal mulai besok');
+  if (!ok) return;
+  const dt = new Date(tg.value + 'T00:00').toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const code = 'KLN-' + String(Math.floor(1000 + Math.random()*9000));
+  const vr = $('input[name=vr]:checked').value, jm = $('input[name=jm]:checked').value;
+  $('#sum').innerHTML = `<dt>Kode</dt><dd>${code}</dd><dt>Nama</dt><dd>${nm.value.trim().replace(/</g,'&lt;')}</dd><dt>Varian</dt><dd>${vr}</dd><dt>Jadwal</dt><dd>${dt}, ${jm}</dd><dt>Kota</dt><dd>${$('#kt').value}</dd>`;
+  e.target.classList.add('done');
+});
+</script>
+</body>
+</html>

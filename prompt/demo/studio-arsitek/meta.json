@@ -1,0 +1,17 @@
+{
+  "slug": "studio-arsitek",
+  "judul": "Studio Rangka — Arsitek",
+  "tipe": "situs",
+  "industri": "Agensi & Studio",
+  "nada": "terang",
+  "harga": "premium",
+  "ringkas": "Situs studio arsitek: rumah 3D Three.js dirakit lantai demi lantai saat digulir, plus indeks karya.",
+  "efek": [
+    "rumah 3D dirakit saat gulir",
+    "kerangka garis cetak biru",
+    "pratinjau karya mengikuti kursor",
+    "garis proses terisi saat gulir",
+    "cadangan isometrik SVG"
+  ],
+  "baru": true
+}

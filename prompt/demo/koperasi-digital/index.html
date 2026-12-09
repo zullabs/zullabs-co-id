@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumbung Koperasi Digital — Demo Prompt Zul Labs</title>
+<meta name="description" content="Lumbung, koperasi simpan pinjam digital: simulasi pinjaman flat vs anuitas, pelacak target tabungan, dan aplikasi anggota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F2EA; --paper-2:#ECE7DA; --card:#FBF9F4; --ink:#14231C; --ink-2:#4D5A52; --ink-3:#7F8A83;
+  --forest:#136F4A; --forest-d:#0D4F35; --lime:#C8F169; --clay:#E07A4F; --line:rgba(20,35,28,.12); --line-2:rgba(20,35,28,.22);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.mono{font-family:"IBM Plex Mono",monospace;font-feature-settings:"zero"}
+h1,h2,h3{font-family:"Schibsted Grotesk",sans-serif;letter-spacing:-.03em;line-height:.98;font-weight:800}
+.kick{font:500 13px/1 "IBM Plex Mono",monospace;color:var(--forest);display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:22px;height:2px;background:currentColor}
+.h2{font-size:clamp(38px,5vw,68px);margin-top:16px;max-width:15ch}
+.h2 em{font-style:normal;color:var(--forest)}
+.lead{color:var(--ink-2);font-size:18px;max-width:520px}
+.sec{padding:128px 0;position:relative}
+.ruled{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .3s var(--ease),background .25s,box-shadow .3s}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-f{background:var(--forest);color:#fff}
+.btn-f:hover{background:var(--forest-d)}
+.btn-o{border:1.5px solid var(--line-2)}
+.btn-o:hover{border-color:var(--ink)}
+.tag{display:inline-block;font:600 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;padding:4px 6px;border-radius:4px;background:rgba(224,122,79,.14);color:#A8461F;vertical-align:middle}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(245,242,234,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 "Schibsted Grotesk";letter-spacing:-.03em}
+.logo svg{width:34px;height:34px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--ink-2);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{height:44px;font-size:15px;padding:0 18px}
+
+/* hero */
+.hero{padding:120px 0 80px;position:relative;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,6.2vw,92px);font-weight:900;letter-spacing:-.045em;line-height:.92}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .l>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*90ms)}
+.loaded .hero h1 .l>span{transform:none}
+.hero h1 .hl{position:relative;color:var(--forest)}
+.hero h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.26em;background:var(--lime);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .7s}
+.loaded .hero h1 .hl::after{transform:none}
+.hero .lead{margin-top:28px}
+.hero .row{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.loaded .fade{opacity:1;transform:none}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1.5px solid var(--ink)}
+.facts div{padding:16px 18px 0 0}
+.facts b{display:block;font:600 clamp(24px,2.6vw,34px)/1.1 "IBM Plex Mono";letter-spacing:-.03em}
+.facts span{font-size:13.5px;color:var(--ink-2)}
+
+/* phone */
+.phone{position:relative;width:min(100%,312px);margin:0 auto;aspect-ratio:9/18.6;border-radius:46px;background:var(--ink);padding:11px;box-shadow:0 40px 80px -30px rgba(20,35,28,.45),0 0 0 1.5px #2A3A31 inset}
+.phone::before{content:"";position:absolute;top:20px;left:50%;width:84px;height:24px;border-radius:20px;background:#000;transform:translateX(-50%);z-index:3}
+.scr{position:relative;height:100%;border-radius:36px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:16px 26px 0;font:600 12px/1 Inter;height:44px}
+.app-h{padding:8px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.app-h small{font-size:12px;color:var(--ink-3)}
+.app-h b{display:block;font:700 15px/1.2 "Schibsted Grotesk"}
+.av{width:36px;height:36px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font:700 13px/1 "Schibsted Grotesk"}
+.bal{margin:16px 14px 0;border-radius:22px;background:var(--forest);color:#fff;padding:18px 18px 16px;position:relative;overflow:hidden}
+.bal::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(200,241,105,.16)}
+.bal small{font-size:12px;opacity:.8}
+.bal .amt{font:600 27px/1.15 "IBM Plex Mono";letter-spacing:-.04em;margin-top:4px}
+.bal .sp{display:flex;gap:6px;margin-top:14px;position:relative;z-index:1}
+.bal .sp span{flex:1;background:rgba(255,255,255,.1);border-radius:10px;padding:7px 8px;font-size:10.5px;line-height:1.3}
+.bal .sp b{display:block;font:600 12px/1.2 "IBM Plex Mono"}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:16px 14px 4px}
+.acts span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--ink-2)}
+.acts i{width:44px;height:44px;border-radius:14px;background:var(--paper-2);display:grid;place-items:center}
+.acts svg{width:20px;height:20px}
+.txl{padding:10px 18px;flex:1}
+.txl h4{font:700 13px/1 "Schibsted Grotesk";margin:8px 0 6px;display:flex;justify-content:space-between}
+.txl h4 a{font:500 11.5px Inter;color:var(--forest);text-decoration:none}
+.tx{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.tx i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;font:700 12px/1 "IBM Plex Mono"}
+.tx div{flex:1;min-width:0}
+.tx small{display:block;color:var(--ink-3);font-size:11px}
+.tx b{font:600 12.5px "IBM Plex Mono";white-space:nowrap}
+.tx b.p{color:var(--forest)}
+.tx.new{animation:txIn .8s var(--ease)}
+@keyframes txIn{from{opacity:0;transform:translateY(-10px);background:rgba(200,241,105,.5)}}
+.tabbar{display:flex;justify-content:space-around;padding:10px 10px 18px;border-top:1px solid var(--line);background:#fff}
+.tabbar span{width:24px;height:24px;border-radius:7px;background:var(--paper-2)}
+.tabbar span.on{background:var(--forest)}
+.hero-ph{position:relative}
+.chip-f{position:absolute;z-index:4;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:12.5px;box-shadow:0 18px 40px -20px rgba(20,35,28,.4)}
+.chip-f b{display:block;font:600 15px "IBM Plex Mono"}
+.chip-f.c1{left:-22%;top:52%}
+.chip-f.c2{right:-10%;bottom:12%}
+.chip-f .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--forest);margin-right:6px}
+
+/* savings types */
+.simp-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.simp{border-top:1.5px solid var(--ink)}
+.srow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:22px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line-2)}
+.srow .n{font:500 14px "IBM Plex Mono";color:var(--ink-3);padding-top:6px}
+.srow h3{font-size:30px;font-weight:700}
+.srow p{color:var(--ink-2);margin-top:8px;max-width:440px}
+.srow .v{text-align:right}
+.srow .v b{display:block;font:600 22px "IBM Plex Mono";letter-spacing:-.03em}
+.srow .v small{color:var(--ink-3);font-size:13px}
+.stack{margin-top:36px;display:flex;height:54px;border-radius:12px;overflow:hidden;border:1.5px solid var(--ink)}
+.stack span{display:flex;align-items:center;padding:0 12px;font:600 12px "IBM Plex Mono";white-space:nowrap;overflow:hidden;width:0;transition:width 1.4s var(--ease)}
+.stack-l{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--ink-2)}
+
+/* simulator */
+.sim{background:var(--ink);color:#E9EEE9}
+.sim .kick{color:var(--lime)}
+.sim .h2 em{color:var(--lime)}
+.sim .lead{color:#A9B5AE}
+.sim-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:56px}
+.panel{background:#1B2D24;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px}
+.ctl{margin-bottom:30px}
+.ctl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ctl label{font-weight:600;font-size:15px}
+.ctl output{font:600 24px "IBM Plex Mono";letter-spacing:-.03em;color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:10px;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--lime) var(--p),rgba(255,255,255,.14) var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--lime) var(--p),rgba(255,255,255,.14) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--lime);margin-top:-10px;transition:transform .2s}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--lime)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.ticks{display:flex;justify-content:space-between;font:400 11.5px "IBM Plex Mono";color:#7F8F86;margin-top:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.25);border-radius:12px;padding:4px;position:relative;margin-top:10px}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--lime);transition:transform .45s var(--ease)}
+.seg[data-v="anuitas"]::before{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;height:44px;font-weight:600;font-size:15px;color:#C9D3CD;transition:color .3s}
+.seg button[aria-pressed="true"]{color:var(--ink)}
+.seg-note{font-size:13.5px;color:#A9B5AE;margin-top:12px;min-height:44px}
+.rate{display:flex;justify-content:space-between;padding-top:18px;border-top:1px dashed rgba(255,255,255,.15);font-size:14px;color:#A9B5AE}
+.rate b{font:600 14px "IBM Plex Mono";color:#fff}
+.res-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.1)}
+.res-top small{display:block;font-size:13px;color:#A9B5AE}
+.res-top b{font:600 18px/1.3 "IBM Plex Mono";letter-spacing:-.02em;color:#fff}
+.res-top .big b{font-size:clamp(28px,3vw,38px);color:var(--lime);letter-spacing:-.04em}
+.res-top .big small{color:#C9D3CD}
+.save{margin-top:16px;font-size:14px;color:#C9D3CD;display:flex;gap:10px;align-items:center;min-height:22px}
+.save i{width:8px;height:8px;border-radius:50%;background:var(--clay);flex:none}
+.chart{position:relative;margin-top:18px}
+.chart svg{width:100%;height:200px;display:block;overflow:visible}
+.chart rect{transition:height .5s var(--ease),y .5s var(--ease),opacity .2s}
+.chart rect.dim{opacity:.35}
+.leg{display:flex;gap:18px;font-size:12.5px;color:#A9B5AE;margin-top:10px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;top:-8px;pointer-events:none;background:#fff;color:var(--ink);border-radius:10px;padding:8px 10px;font:500 12px/1.45 "IBM Plex Mono";white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.tbl-w{margin-top:22px;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden}
+.tbl-s{max-height:none;overflow:auto}
+table{width:100%;border-collapse:collapse;font:400 13.5px "IBM Plex Mono"}
+th{font:600 12px Inter;color:#A9B5AE;text-align:right;padding:10px 14px;background:rgba(0,0,0,.2);position:sticky;top:0}
+td{text-align:right;padding:9px 14px;border-top:1px solid rgba(255,255,255,.06);color:#DCE3DE}
+th:first-child,td:first-child{text-align:left}
+tr.hot td{background:rgba(200,241,105,.1)}
+.more{width:100%;padding:12px;font-weight:600;font-size:14px;color:var(--lime);border-top:1px solid rgba(255,255,255,.1)}
+.disc{font-size:12.5px;color:#7F8F86;margin-top:18px}
+
+/* goal tracker */
+.goal-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line-2);border-radius:22px;padding:30px}
+.goals{display:flex;gap:8px;flex-wrap:wrap}
+.goals button{height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-2);font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px;transition:background .25s,border-color .25s,color .25s}
+.goals button svg{width:17px;height:17px}
+.goals button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fl{margin-top:24px}
+.fl label{font-weight:600;font-size:14.5px;display:block}
+.money{display:flex;align-items:center;border:1.5px solid var(--line-2);border-radius:12px;height:54px;margin-top:8px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.money:focus-within{border-color:var(--forest);box-shadow:0 0 0 4px rgba(19,111,74,.14)}
+.money span{padding:0 4px 0 16px;font:500 16px "IBM Plex Mono";color:var(--ink-3)}
+.money input{flex:1;min-width:0;border:0;background:none;height:100%;font:600 18px "IBM Plex Mono";padding-right:14px;outline:none}
+.card input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--forest) var(--p),var(--paper-2) var(--p))}
+.card input[type=range]::-moz-range-track{background:linear-gradient(90deg,var(--forest) var(--p),var(--paper-2) var(--p))}
+.card input[type=range]::-webkit-slider-thumb{border-color:var(--forest)}
+.card input[type=range]::-moz-range-thumb{border-color:var(--forest)}
+.card .ctl output{color:var(--ink);font-size:20px}
+.card .ticks{color:var(--ink-3)}
+.gres{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16}
+.ring .bg{stroke:var(--paper-2)}
+.ring .proj{stroke:var(--lime);stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease)}
+.ring .now{stroke:var(--forest);stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .c b{font:600 38px/1 "IBM Plex Mono";letter-spacing:-.05em}
+.ring .c small{font-size:12.5px;color:var(--ink-2);margin-top:4px;max-width:110px;line-height:1.3}
+.gsum small{display:block;font-size:13.5px;color:var(--ink-2)}
+.gsum .when{font:800 clamp(30px,3.2vw,42px)/1 "Schibsted Grotesk";letter-spacing:-.03em;margin:6px 0 12px}
+.gsum p{color:var(--ink-2);font-size:15px}
+.gsum p b{color:var(--ink);font-family:"IBM Plex Mono";font-weight:600}
+.miles{margin-top:28px;position:relative;padding-top:6px}
+.mtrack{height:8px;border-radius:8px;background:var(--paper-2);position:relative;overflow:hidden}
+.mtrack i{position:absolute;inset:0 auto 0 0;background:var(--forest);border-radius:8px;transition:width 1s var(--ease)}
+.mlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;gap:8px}
+.mlist div{font-size:12.5px;color:var(--ink-2);border-left:1.5px solid var(--line-2);padding-left:10px}
+.mlist div.done{border-color:var(--forest)}
+.mlist b{display:block;font:600 13.5px "IBM Plex Mono";color:var(--ink)}
+.warn{margin-top:18px;font-size:14px;color:#A8461F;display:none}
+.gleg{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:var(--ink-2)}
+.gleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cmp{margin-top:28px;padding-top:22px;border-top:1px dashed rgba(255,255,255,.15)}
+.cmp-h{font-size:13px;color:#A9B5AE;margin-bottom:12px}
+.cr{display:grid;grid-template-columns:70px minmax(0,1fr) 112px;gap:12px;align-items:center;font-size:14px;padding:6px 0;color:#A9B5AE;transition:color .3s}
+.cr.on{color:#fff}
+.cb{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.cb i{display:block;height:100%;width:0;border-radius:6px;background:#5E7268;transition:width .6s var(--ease),background .3s}
+.cr.on .cb i{background:var(--clay)}
+.cr b{font:600 14px "IBM Plex Mono";text-align:right;color:inherit}
+.warn.on{display:block}
+
+/* app showcase */
+.app-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:64px;align-items:center;margin-top:40px}
+.feat{list-style:none;border-top:1.5px solid var(--ink)}
+.feat button{width:100%;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--line-2);position:relative}
+.feat button::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--forest)}
+.feat button[aria-selected="true"]::after{width:100%;transition:width 6s linear}
+.feat.paused button[aria-selected="true"]::after{width:100%;transition:none}
+.feat .n{font:500 13px "IBM Plex Mono";color:var(--ink-3);padding-top:6px}
+.feat h3{font-size:24px;font-weight:700;transition:color .3s}
+.feat p{color:var(--ink-2);font-size:15px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.feat button[aria-selected="true"] p{max-height:120px;opacity:1;margin-top:6px}
+.feat button[aria-selected="false"] h3{color:var(--ink-3)}
+.scrs{position:relative;flex:1}
+.sv{position:absolute;inset:0;padding:8px 16px;opacity:0;transform:translateX(24px);transition:opacity .45s var(--ease),transform .55s var(--ease);visibility:hidden}
+.sv.on{opacity:1;transform:none;visibility:visible}
+.sv h5{font:800 21px/1.1 "Schibsted Grotesk";letter-spacing:-.02em;margin:4px 0 14px}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;margin-bottom:10px}
+.box small{font-size:11.5px;color:var(--ink-3);display:block}
+.box b{font:600 18px "IBM Plex Mono";letter-spacing:-.03em}
+.pbar{height:8px;border-radius:8px;background:var(--paper-2);margin-top:10px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--forest);border-radius:8px}
+.mini{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2);margin-top:6px}
+.donut{display:flex;gap:14px;align-items:center}
+.donut svg{width:86px;height:86px;flex:none;transform:rotate(-90deg)}
+.donut ul{list-style:none;font-size:11.5px;display:grid;gap:5px}
+.donut li i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.vote button{width:100%;display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line-2);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px;font-weight:600;position:relative;overflow:hidden;text-align:left}
+.vote button i{position:absolute;inset:0 auto 0 0;background:rgba(200,241,105,.55);width:0;transition:width .8s var(--ease);z-index:0}
+.vote button span,.vote button b{position:relative;z-index:1}
+.vote button b{font:600 12.5px "IBM Plex Mono"}
+.vote button[aria-pressed="true"]{border-color:var(--forest)}
+.vote .vs{font-size:11.5px;color:var(--ink-3);margin-top:10px}
+
+/* trust */
+.trust-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.ledger{border-top:1.5px solid var(--ink)}
+.lrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
+.lrow dt{font-weight:600}
+.lrow dd{font:500 14.5px/1.5 "IBM Plex Mono";color:var(--ink-2)}
+.lrow dd .tag{margin-left:6px}
+.honest{margin-top:34px;background:var(--lime);border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.honest svg{width:44px;height:44px}
+.honest b{font:800 20px/1.2 "Schibsted Grotesk";letter-spacing:-.02em;display:block}
+.honest p{font-size:15px;margin-top:6px;color:#26352C}
+
+/* faq */
+.faq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.faq{border-top:1.5px solid var(--ink)}
+.qa{border-bottom:1px solid var(--line-2)}
+.qa button{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;text-align:left;padding:22px 0;font:700 19px/1.3 "Schibsted Grotesk";letter-spacing:-.01em}
+.qa .ic{width:30px;height:30px;flex:none;border-radius:8px;border:1.5px solid var(--line-2);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.qa .ic svg{width:14px;height:14px}
+.qa button[aria-expanded="true"] .ic{background:var(--forest);border-color:var(--forest);color:#fff;transform:rotate(45deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 50px 22px 0;color:var(--ink-2)}
+.qa.open .ans{grid-template-rows:1fr}
+
+/* cta + footer */
+.cta{background:var(--forest);color:#fff;border-radius:32px;padding:80px 64px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:100% 32px}
+.cta h2{font-size:clamp(40px,5.4vw,76px);position:relative}
+.cta h2 em{font-style:normal;color:var(--lime)}
+.cta p{color:#CFE3D7;position:relative}
+.cta .btn{background:var(--lime);color:var(--ink);margin-top:22px;position:relative}
+.cta .btn:hover{background:#D8F78E}
+.foot{padding:72px 0 40px;font-size:14.5px;color:var(--ink-2)}
+.f-g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+.f-g h4{font:600 13px "IBM Plex Mono";color:var(--ink);margin-bottom:12px}
+.f-g ul{list-style:none;display:grid;gap:8px}
+.f-g a{text-decoration:none}
+.f-g a:hover{color:var(--ink)}
+.f-legal{margin-top:56px;padding-top:22px;border-top:1px solid var(--line-2);font-size:12.5px;line-height:1.65;color:var(--ink-3);display:grid;gap:10px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.zl-ribbon{position:fixed;right:14px;bottom:14px;z-index:60;font:600 12px/1 Inter,sans-serif;background:var(--ink);color:#F5F2EA;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(20,35,28,.25)}
+.zl-ribbon:hover{background:var(--forest)}
+
+@media (max-width:1060px){
+  .nav ul{display:none}
+  .sim-g,.goal-g{grid-template-columns:minmax(0,1fr)}
+  .chip-f.c1{left:-2%}.chip-f.c2{right:-2%}
+}
+@media (max-width:900px){
+  .hero-g,.simp-g,.app-g,.trust-g,.faq-g,.cta{grid-template-columns:minmax(0,1fr)}
+  .hero-g{gap:64px}
+  .simp-g,.trust-g,.faq-g{gap:36px}
+  .app-g{gap:40px}
+  .app-g .phone{order:-1}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:0 20px}
+  .sec{padding:88px 0}
+  .hero{padding:110px 0 64px}
+  .nav .wrap{height:64px}
+  .facts{margin-top:40px}
+  .facts div{padding-right:8px}
+  .facts span{font-size:12px}
+  .facts b{font-size:21px;white-space:nowrap}
+  th:nth-child(2),td:nth-child(2){display:none}
+  .stack-l{flex-direction:column;gap:2px}
+  .chip-f{display:none}
+  .srow{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 0}
+  .srow .n{padding:0}
+  .srow h3{font-size:25px}
+  .srow .v{text-align:left;display:flex;gap:10px;align-items:baseline}
+  .panel,.card{padding:22px;border-radius:18px}
+  .res-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .res-top .big{grid-column:1/-1}
+  .chart svg{height:160px}
+  th,td{padding:8px 8px;font-size:12px}
+  .gres{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .ring{width:180px;height:180px}
+  .mlist{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+  .lrow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .honest{grid-template-columns:minmax(0,1fr);padding:22px}
+  .qa button{font-size:17px}
+  .qa .ans p{padding-right:0}
+  .cta{padding:48px 24px;border-radius:24px}
+  .f-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .f-g>div:first-child{grid-column:1/-1}
+  .zl-ribbon{font-size:11px;padding:8px 11px;right:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-arr" viewBox="0 0 20 20"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Lumbung, beranda">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#136F4A"/><path d="M7 15 17 8l10 7" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 15v10h14V15" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 25v-5h6v5" fill="#C8F169"/></svg>
+      Lumbung
+    </a>
+    <ul>
+      <li><a href="#simpanan">Simpanan</a></li>
+      <li><a href="#simulasi">Simulasi pinjaman</a></li>
+      <li><a href="#target">Target tabungan</a></li>
+      <li><a href="#aplikasi">Aplikasi</a></li>
+      <li><a href="#legal">Legalitas</a></li>
+    </ul>
+    <a class="btn btn-f" href="#gabung">Jadi anggota</a>
+  </div>
+</header>
+
+<main>
+<section class="hero ruled" id="top">
+  <div class="wrap hero-g">
+    <div>
+      <p class="kick fade" style="--d:.1s">Koperasi simpan pinjam digital</p>
+      <h1 style="margin-top:22px" aria-label="Uang anggota, untuk anggota."><span class="l" aria-hidden="true"><span style="--i:0">Uang anggota,</span></span><span class="l" aria-hidden="true"><span style="--i:1">untuk <span class="hl">anggota.</span></span></span></h1>
+      <p class="lead fade" style="--d:.45s">Lumbung adalah koperasi milik anggotanya. Simpan rutin, pinjam dengan jasa yang dihitung terbuka, dan ikut menentukan pembagian SHU — semuanya dari ponsel.</p>
+      <div class="row fade" style="--d:.6s"><a class="btn btn-f" href="#simulasi">Hitung pinjaman<svg><use href="#i-arr"/></svg></a><a class="btn btn-o" href="#simpanan">Pelajari simpanan</a></div>
+      <div class="facts fade" style="--d:.75s">
+        <div><b class="mono" data-count="12480" data-fmt="int">0</b><span>anggota aktif <span class="tag">contoh</span></span></div>
+        <div><b class="mono" data-count="38.6" data-fmt="dec" data-pre="Rp" data-suf=" M">0</b><span>aset kelolaan <span class="tag">contoh</span></span></div>
+        <div><b class="mono" data-count="97.2" data-fmt="dec" data-suf="%">0</b><span>pinjaman lancar <span class="tag">contoh</span></span></div>
+      </div>
+    </div>
+    <div class="hero-ph fade" style="--d:.3s">
+      <div class="phone" aria-label="Pratinjau aplikasi Lumbung" role="img">
+        <div class="scr">
+          <div class="sbar"><span>09.41</span><span>5G ▮▮▮</span></div>
+          <div class="app-h"><div><small>Selamat pagi,</small><b>Ibu Wulan</b></div><div class="av">WS</div></div>
+          <div class="bal"><small>Total simpanan</small><div class="amt" id="heroBal">Rp 0</div>
+            <div class="sp"><span>Pokok<b>100rb</b></span><span>Wajib<b>1,8jt</b></span><span>Sukarela<b>6,2jt</b></span></div></div>
+          <div class="acts">
+            <span><i><svg viewBox="0 0 20 20" fill="none" stroke="#136F4A" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></i>Setor</span>
+            <span><i><svg viewBox="0 0 20 20" fill="none" stroke="#136F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h14v9H3zM3 10h14"/></svg></i>Pinjam</span>
+            <span><i><svg viewBox="0 0 20 20" fill="none" stroke="#136F4A" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 10V3M10 10l6 3"/></svg></i>SHU</span>
+            <span><i><svg viewBox="0 0 20 20" fill="none" stroke="#136F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V8l6-4 6 4v8zM8 16v-4h4v4"/></svg></i>Rapat</span>
+          </div>
+          <div class="txl"><h4>Aktivitas <a href="#aplikasi">Semua</a></h4><div id="txList"></div></div>
+          <div class="tabbar"><span class="on"></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="simpanan">
+  <div class="wrap simp-g">
+    <div class="rv">
+      <p class="kick">01 — Tiga jenis simpanan</p>
+      <h2 class="h2">Modal bersama, <em>dari kita sendiri.</em></h2>
+      <p class="lead" style="margin-top:20px">Setiap rupiah simpanan menjadi modal koperasi dan dikembalikan sebagai Sisa Hasil Usaha (SHU) di akhir tahun buku.</p>
+      <div class="stack" id="stack" aria-hidden="true"><span style="background:var(--ink);color:#fff" data-w="4" title="Pokok"></span><span style="background:var(--forest);color:#fff" data-w="22">Wajib</span><span style="background:var(--lime)" data-w="74">Sukarela</span></div>
+      <div class="stack-l"><span>Komposisi simpanan Ibu Wulan · pokok (hitam) 1%</span><span class="mono">Rp 8.100.000</span></div>
+    </div>
+    <div class="simp rv" style="--d:.1s">
+      <div class="srow"><span class="n">01</span><div><h3>Simpanan pokok</h3><p>Dibayar sekali saat bergabung sebagai tanda kepemilikan. Dikembalikan utuh jika Anda keluar dari keanggotaan.</p></div><div class="v"><b>Rp100.000</b><small>sekali <span class="tag">contoh</span></small></div></div>
+      <div class="srow"><span class="n">02</span><div><h3>Simpanan wajib</h3><p>Disetor setiap bulan, bisa terpotong otomatis dari rekening. Inilah dasar perhitungan SHU jasa modal Anda.</p></div><div class="v"><b>Rp50.000</b><small>per bulan <span class="tag">contoh</span></small></div></div>
+      <div class="srow"><span class="n">03</span><div><h3>Simpanan sukarela</h3><p>Setor dan tarik kapan saja tanpa minimum. Mendapat bagi hasil bulanan dan cocok untuk target tabungan.</p></div><div class="v"><b>4% p.a.</b><small>bagi hasil <span class="tag">contoh</span></small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sim" id="simulasi">
+  <div class="wrap">
+    <div class="rv"><p class="kick">02 — Simulasi pinjaman</p><h2 class="h2">Hitung dulu, <em>baru tanda tangan.</em></h2>
+      <p class="lead" style="margin-top:20px">Bandingkan cara hitung flat dan anuitas pada jasa nominal yang sama. Tabel angsuran lengkap, tanpa biaya tersembunyi.</p></div>
+    <div class="sim-g">
+      <div class="panel rv">
+        <div class="ctl"><div class="ctl-h"><label for="amt">Jumlah pinjaman</label><output id="amtO" class="mono" for="amt">Rp10.000.000</output></div>
+          <input type="range" id="amt" min="1000000" max="50000000" step="500000" value="10000000" aria-describedby="amtT"><div class="ticks" id="amtT"><span>1 jt</span><span>50 jt</span></div></div>
+        <div class="ctl"><div class="ctl-h"><label for="ten">Tenor</label><output id="tenO" class="mono" for="ten">12 bulan</output></div>
+          <input type="range" id="ten" min="3" max="36" step="1" value="12"><div class="ticks"><span>3 bln</span><span>36 bln</span></div></div>
+        <div class="ctl" style="margin-bottom:18px"><span style="font-weight:600;font-size:15px" id="segL">Cara hitung jasa</span>
+          <div class="seg" id="seg" data-v="anuitas" role="group" aria-labelledby="segL"><button type="button" aria-pressed="false" data-v="flat">Flat</button><button type="button" aria-pressed="true" data-v="anuitas">Anuitas</button></div>
+          <p class="seg-note" id="segNote"></p></div>
+        <div class="rate"><span>Jasa pinjaman <span class="tag" style="background:rgba(224,122,79,.2);color:#F3A27F">contoh</span></span><b>1,00% per bulan</b></div>
+        <div class="cmp"><p class="cmp-h" id="cmpH">Total jasa, dua cara hitung</p><div class="cr" data-k="flat"><span>Flat</span><div class="cb"><i id="cbF"></i></div><b id="cvF">Rp0</b></div><div class="cr" data-k="anuitas"><span>Anuitas</span><div class="cb"><i id="cbA"></i></div><b id="cvA">Rp0</b></div></div>
+      </div>
+      <div class="panel rv" style="--d:.1s" aria-live="polite">
+        <div class="res-top">
+          <div class="big"><small>Angsuran per bulan</small><b id="rPay">Rp0</b></div>
+          <div><small>Total jasa</small><b id="rInt">Rp0</b></div>
+          <div><small>Total dibayar</small><b id="rTot">Rp0</b></div>
+        </div>
+        <p class="save" id="rSave"><i></i><span></span></p>
+        <div class="chart" id="chart"><svg id="bars" preserveAspectRatio="none" role="img" aria-label="Grafik pokok dan jasa per bulan"></svg><div class="tip" id="tip"></div></div>
+        <div class="leg"><span><i style="background:#C8F169"></i>Pokok</span><span><i style="background:#E07A4F"></i>Jasa</span></div>
+        <div class="tbl-w"><div class="tbl-s"><table><caption class="sr">Jadwal angsuran</caption><thead><tr><th scope="col">Bulan</th><th scope="col">Angsuran</th><th scope="col">Pokok</th><th scope="col">Jasa</th><th scope="col">Sisa pokok</th></tr></thead><tbody id="tbody"></tbody></table></div><button class="more" id="more" type="button" aria-expanded="false"></button></div>
+        <p class="disc">Simulasi bersifat ilustrasi, bukan penawaran. Persetujuan dan jasa final bergantung pada analisis kelayakan anggota.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ruled" id="target">
+  <div class="wrap">
+    <div class="rv"><p class="kick">03 — Target tabungan</p><h2 class="h2">Mimpi besar, <em>dicicil kecil.</em></h2>
+      <p class="lead" style="margin-top:20px">Tentukan tujuan, atur setoran bulanan dari simpanan sukarela, dan lihat kapan target tercapai beserta bagi hasilnya.</p></div>
+    <div class="goal-g">
+      <div class="card rv">
+        <span style="font-weight:600;font-size:14.5px;display:block;margin-bottom:10px" id="gL">Tujuan</span>
+        <div class="goals" id="goals" role="group" aria-labelledby="gL"></div>
+        <div class="fl"><label for="gT">Target dana</label><div class="money"><span>Rp</span><input id="gT" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="fl"><label for="gS">Sudah terkumpul</label><div class="money"><span>Rp</span><input id="gS" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="ctl" style="margin:24px 0 0"><div class="ctl-h"><label for="gM">Setoran per bulan</label><output id="gMO" class="mono" for="gM"></output></div>
+          <input type="range" id="gM" min="100000" max="5000000" step="50000"><div class="ticks"><span>100 rb</span><span>5 jt</span></div></div>
+      </div>
+      <div class="card rv" style="--d:.1s" aria-live="polite">
+        <div class="gres">
+          <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="84"/><circle class="proj" id="ringP" cx="100" cy="100" r="84"/><circle class="now" id="ringN" cx="100" cy="100" r="84"/></svg>
+            <div class="c"><b id="gPct">0%</b><small>sudah terkumpul</small></div></div>
+          <div class="gsum"><small>Perkiraan tercapai</small><div class="when" id="gWhen">—</div>
+            <p id="gTxt"></p></div>
+        </div>
+        <div class="miles"><div class="mtrack"><i id="mFill"></i></div><div class="mlist" id="mlist"></div></div>
+        <div class="gleg"><span><i style="background:var(--forest)"></i>Terkumpul sekarang</span><span><i style="background:var(--lime)"></i>Proyeksi 12 bulan ke depan</span></div>
+        <p class="warn" id="gWarn">Setoran terlalu kecil untuk mencapai target dalam 30 tahun. Coba naikkan setoran bulanan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="aplikasi">
+  <div class="wrap">
+    <div class="rv"><p class="kick">04 — Aplikasi anggota</p><h2 class="h2">Koperasi di saku, <em>rapat di genggaman.</em></h2></div>
+    <div class="app-g">
+      <ul class="feat rv" id="feat" role="tablist" aria-label="Fitur aplikasi"></ul>
+      <div class="phone rv" style="--d:.1s">
+        <div class="scr">
+          <div class="sbar"><span>09.41</span><span>5G ▮▮▮</span></div>
+          <div class="scrs" id="scrs">
+            <div class="sv" role="tabpanel" id="sv0" aria-labelledby="ft0"><h5>Beranda</h5>
+              <div class="box"><small>Total simpanan</small><b>Rp8.100.000</b><div class="mini"><span>Pokok 100rb</span><span>Wajib 1,8jt</span><span>Sukarela 6,2jt</span></div></div>
+              <div class="box"><small>Setoran wajib berikutnya</small><b>Rp50.000</b><div class="mini"><span>Autodebet aktif</span><span>tgl 25</span></div></div>
+              <div class="box"><small>Target: Dana darurat</small><b>62%</b><div class="pbar"><i style="width:62%"></i></div></div></div>
+            <div class="sv" role="tabpanel" id="sv1" aria-labelledby="ft1"><h5>Pinjaman</h5>
+              <div class="box"><small>Sisa pokok</small><b>Rp5.833.400</b><div class="pbar"><i style="width:42%"></i></div><div class="mini"><span>5 dari 12 angsuran</span><span>42%</span></div></div>
+              <div class="box"><small>Jatuh tempo berikutnya</small><b>Rp933.400</b><div class="mini"><span>25 Januari</span><span>Bayar dari simpanan</span></div></div>
+              <div class="box"><small>Plafon tersedia</small><b>Rp24.000.000</b><div class="mini"><span>3× simpanan + riwayat lancar</span></div></div></div>
+            <div class="sv" role="tabpanel" id="sv2" aria-labelledby="ft2"><h5>SHU tahun buku 2025</h5>
+              <div class="box"><small>Bagian Anda</small><b>Rp1.284.500</b><div class="mini"><span>Cair Maret</span><span class="tag">contoh</span></div></div>
+              <div class="box donut"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#ECE7DA" stroke-width="7"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#136F4A" stroke-width="7" stroke-dasharray="40 60"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#C8F169" stroke-width="7" stroke-dasharray="25 75" stroke-dashoffset="-40"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#E07A4F" stroke-width="7" stroke-dasharray="20 80" stroke-dashoffset="-65"/></svg>
+                <ul><li><i style="background:#136F4A"></i>Jasa modal 40%</li><li><i style="background:#C8F169"></i>Jasa usaha 25%</li><li><i style="background:#E07A4F"></i>Cadangan 20%</li><li><i style="background:#ECE7DA"></i>Dana sosial 15%</li></ul></div></div>
+            <div class="sv" role="tabpanel" id="sv3" aria-labelledby="ft3"><h5>Rapat Anggota 2026</h5>
+              <div class="box vote" id="vote"><small>Usulan 3 dari 5</small><b style="font:700 14px/1.35 'Schibsted Grotesk';letter-spacing:-.01em;display:block;margin-top:4px">Naikkan porsi dana sosial SHU dari 15% menjadi 20%?</b>
+                <button type="button" aria-pressed="false" data-k="0"><i></i><span>Setuju</span><b>0%</b></button>
+                <button type="button" aria-pressed="false" data-k="1"><i></i><span>Tidak setuju</span><b>0%</b></button>
+                <p class="vs" id="voteS">812 anggota sudah memilih · ditutup 3 hari lagi</p></div></div>
+          </div>
+          <div class="tabbar"><span class="on"></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ruled" id="legal">
+  <div class="wrap trust-g">
+    <div class="rv"><p class="kick">05 — Legalitas &amp; keterbukaan</p><h2 class="h2">Percaya karena <em>bisa dicek.</em></h2>
+      <p class="lead" style="margin-top:20px">Semua nomor di halaman demo ini adalah <b>contoh</b>. Untuk koperasi sungguhan, ganti dengan data resmi yang bisa diverifikasi anggota.</p></div>
+    <div class="rv" style="--d:.1s">
+      <dl class="ledger">
+        <div class="lrow"><dt>Badan hukum</dt><dd>AHU-0000000.AH.01.26.Tahun 2026<span class="tag">contoh</span></dd></div>
+        <div class="lrow"><dt>Nomor Induk Koperasi</dt><dd>0000000000000000<span class="tag">contoh</span></dd></div>
+        <div class="lrow"><dt>Izin usaha simpan pinjam</dt><dd>No. 000/KSP/0000<span class="tag">contoh</span></dd></div>
+        <div class="lrow"><dt>Laporan keuangan</dt><dd>Diaudit KAP independen, dibuka di RAT<span class="tag">contoh</span></dd></div>
+        <div class="lrow"><dt>Rapat Anggota Tahunan</dt><dd>RAT 2025: 1.284 anggota hadir<span class="tag">contoh</span></dd></div>
+      </dl>
+      <div class="honest">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#14231C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4 7 10v11c0 9 6.5 16 15 19 8.5-3 15-10 15-19V10z"/><path d="M22 15v9M22 30v.5"/></svg>
+        <div><b>Simpanan koperasi tidak dijamin LPS.</b><p>Kami menyebutnya di awal, bukan di huruf kecil. Perlindungan anggota datang dari dana cadangan, audit terbuka, dan pengawasan pengawas yang dipilih di RAT.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tanya" style="padding-top:40px">
+  <div class="wrap faq-g">
+    <div class="rv"><p class="kick">06 — Tanya jawab</p><h2 class="h2">Sebelum Anda <em>bergabung.</em></h2></div>
+    <div class="faq rv" style="--d:.1s" id="faq"></div>
+  </div>
+</section>
+
+<section id="gabung" style="padding:0 0 40px">
+  <div class="wrap">
+    <div class="cta rv">
+      <h2>Gabung dengan simpanan pokok <em>Rp100.000.</em></h2>
+      <div><p>Daftar 7 menit dengan KTP. Hak suara di RAT berlaku sejak hari pertama — satu anggota, satu suara.</p><a class="btn" href="#top">Daftar jadi anggota<svg><use href="#i-arr"/></svg></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="f-g">
+      <div><a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#136F4A"/><path d="M7 15 17 8l10 7" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 15v10h14V15" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 25v-5h6v5" fill="#C8F169"/></svg>Lumbung</a><p style="margin-top:14px;max-width:300px">Koperasi simpan pinjam digital fiktif untuk demo. Dari anggota, oleh anggota, untuk anggota.</p></div>
+      <div><h4>Produk</h4><ul><li><a href="#simpanan">Simpanan</a></li><li><a href="#simulasi">Pinjaman</a></li><li><a href="#target">Target tabungan</a></li></ul></div>
+      <div><h4>Koperasi</h4><ul><li><a href="#legal">Legalitas</a></li><li><a href="#aplikasi">RAT digital</a></li><li><a href="#tanya">Tanya jawab</a></li></ul></div>
+      <div><h4>Kontak</h4><ul><li>0800-000-0000 <span class="tag">contoh</span></li><li>halo@lumbung.contoh</li><li>Jl. Gotong Royong 1 (fiktif)</li></ul></div>
+    </div>
+    <div class="f-legal">
+      <p>Lumbung adalah merek fiktif untuk keperluan demo. Semua angka, nomor legalitas, jasa pinjaman, dan bagi hasil adalah contoh dan tidak merupakan penawaran produk keuangan.</p>
+      <p>© 2026 Lumbung. Simpanan anggota koperasi tidak termasuk dalam program penjaminan Lembaga Penjamin Simpanan.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="zl-ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(function(){
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const fmt = n => Math.round(n).toLocaleString('id-ID');
+  const rp = n => 'Rp' + fmt(n);
+  const BLN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+  function tween(from, to, dur, step){
+    if (reduce){ step(to); return; }
+    const t0 = performance.now();
+    (function f(t){ const p = Math.max(0, Math.min(1, (t - t0) / dur)); step(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+
+  const nav = $('#nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 30), {passive:true});
+
+  /* hero */
+  const heroBal = $('#heroBal');
+  let balNow = 8100000;
+  setTimeout(() => tween(0, balNow, 1600, v => heroBal.textContent = rp(v)), 500);
+  $$('[data-count]').forEach(el => {
+    const to = +el.dataset.count, dec = el.dataset.fmt === 'dec', pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+    setTimeout(() => tween(0, to, 1500, v => el.textContent = pre + (dec ? v.toLocaleString('id-ID', {minimumFractionDigits:1, maximumFractionDigits:1}) : fmt(v)) + suf), 900);
+  });
+  const TX = [
+    ['W','Simpanan wajib','Autodebet · hari ini',50000,'#136F4A','#E3F1E9'],
+    ['S','Setor sukarela','Transfer bank · kemarin',500000,'#14231C','#EEF7D4'],
+    ['A','Angsuran pinjaman','Ke-5 dari 12 · 25 Des',-933400,'#A8461F','#F9E2D8'],
+    ['B','Bagi hasil sukarela','Bulanan · 1 Des',20667,'#136F4A','#E3F1E9']
+  ];
+  const txList = $('#txList');
+  const txHTML = (t, cls) => `<div class="tx ${cls || ''}"><i style="background:${t[5]};color:${t[4]}">${t[0]}</i><div>${t[1]}<small>${t[2]}</small></div><b class="${t[3] > 0 ? 'p' : ''}">${t[3] > 0 ? '+' : '−'}${fmt(Math.abs(t[3]))}</b></div>`;
+  txList.innerHTML = TX.slice(1).map(t => txHTML(t)).join('');
+  setTimeout(() => { txList.insertAdjacentHTML('afterbegin', txHTML(TX[0], 'new')); txList.lastElementChild.remove(); }, reduce ? 0 : 3200);
+
+  /* stack */
+  const stack = $('#stack');
+
+  /* ---------- loan simulator ---------- */
+  const R = 0.01;
+  const amt = $('#amt'), ten = $('#ten'), seg = $('#seg'), tbody = $('#tbody'), more = $('#more'), bars = $('#bars'), tip = $('#tip');
+  let mode = 'anuitas', showAll = false, last = {pay:0, int:0, tot:0};
+  const NOTE = {
+    flat: 'Jasa dihitung dari pokok awal sepanjang tenor. Angsuran sama tiap bulan, mudah dipahami, tetapi total jasanya lebih besar.',
+    anuitas: 'Jasa dihitung dari sisa pokok tiap bulan. Angsuran tetap sama, porsi pokok membesar seiring waktu, total jasa lebih kecil.'
+  };
+  function schedule(P, n, m){
+    const rows = []; let bal = P;
+    if (m === 'flat'){
+      const pp = P / n, ii = P * R;
+      for (let k = 1; k <= n; k++){ bal -= pp; rows.push([k, pp + ii, pp, ii, Math.max(0, bal)]); }
+    } else {
+      const pay = P * R / (1 - Math.pow(1 + R, -n));
+      for (let k = 1; k <= n; k++){ const ii = bal * R, pp = pay - ii; bal -= pp; rows.push([k, pay, pp, ii, Math.max(0, bal)]); }
+    }
+    return rows;
+  }
+  const setP = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  function renderBars(rows){
+    const n = rows.length, W = 600, H = 200, gap = n > 24 ? 2 : 4, bw = (W - gap * (n - 1)) / n;
+    const max = Math.max(...rows.map(r => r[1]));
+    bars.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    let s = '';
+    rows.forEach((r, i) => {
+      const x = i * (bw + gap), hp = r[2] / max * (H - 6), hi = r[3] / max * (H - 6);
+      s += `<g data-i="${i}"><rect x="${x.toFixed(2)}" y="${(H - hp).toFixed(2)}" width="${bw.toFixed(2)}" height="${hp.toFixed(2)}" rx="2" fill="#C8F169"/><rect x="${x.toFixed(2)}" y="${(H - hp - hi).toFixed(2)}" width="${bw.toFixed(2)}" height="${Math.max(0, hi - 1.5).toFixed(2)}" rx="2" fill="#E07A4F"/><rect x="${x.toFixed(2)}" y="0" width="${(bw + gap).toFixed(2)}" height="${H}" fill="transparent"/></g>`;
+    });
+    bars.innerHTML = s;
+  }
+  function renderTable(rows){
+    const lim = showAll ? rows.length : Math.min(6, rows.length);
+    let h = rows.slice(0, lim).map(r => `<tr data-i="${r[0] - 1}"><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td>${fmt(r[3])}</td><td>${fmt(r[4])}</td></tr>`).join('');
+    tbody.innerHTML = h;
+    more.hidden = rows.length <= 6;
+    more.textContent = showAll ? 'Ringkas tabel' : `Tampilkan semua ${rows.length} bulan`;
+    more.setAttribute('aria-expanded', showAll);
+  }
+  let rowsNow = [];
+  function calc(){
+    const P = +amt.value, n = +ten.value;
+    setP(amt); setP(ten);
+    $('#amtO').textContent = rp(P); $('#tenO').textContent = n + ' bulan';
+    rowsNow = schedule(P, n, mode);
+    const other = schedule(P, n, mode === 'flat' ? 'anuitas' : 'flat');
+    const sum = rs => rs.reduce((a, r) => a + r[3], 0);
+    const I = sum(rowsNow), I2 = sum(other), pay = rowsNow[0][1];
+    const next = {pay, int:I, tot:P + I};
+    ['pay','int','tot'].forEach(k => { const el = $('#r' + {pay:'Pay', int:'Int', tot:'Tot'}[k]); const f = last[k]; tween(f, next[k], 500, v => el.textContent = rp(v)); });
+    last = next;
+    $('#rSave span').textContent = mode === 'anuitas' ? `Hemat ${rp(I2 - I)} dibanding flat untuk pinjaman yang sama.` : `Dengan anuitas, total jasa bisa ${rp(I - I2)} lebih kecil.`;
+    $('#segNote').textContent = NOTE[mode];
+    const IF = mode === 'flat' ? I : I2, IA = mode === 'flat' ? I2 : I;
+    $('#cbF').style.width = '100%'; $('#cbA').style.width = (IA / IF * 100) + '%';
+    $('#cvF').textContent = rp(IF); $('#cvA').textContent = rp(IA);
+    $$('.cr').forEach(c => c.classList.toggle('on', c.dataset.k === mode));
+    renderBars(rowsNow); renderTable(rowsNow);
+  }
+  amt.addEventListener('input', calc); ten.addEventListener('input', calc);
+  $$('button', seg).forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.v; seg.dataset.v = mode;
+    $$('button', seg).forEach(x => x.setAttribute('aria-pressed', x === b)); calc();
+  }));
+  more.addEventListener('click', () => { showAll = !showAll; renderTable(rowsNow); });
+  function hover(i){
+    const gs = $$('g', bars);
+    gs.forEach((g, j) => $$('rect', g).slice(0, 2).forEach(r => r.classList.toggle('dim', i >= 0 && j !== i)));
+    $$('tr', tbody).forEach(tr => tr.classList.toggle('hot', +tr.dataset.i === i));
+    if (i < 0){ tip.classList.remove('on'); return; }
+    const r = rowsNow[i], box = bars.getBoundingClientRect(), n = rowsNow.length;
+    const x = (i + .5) / n * box.width;
+    tip.style.left = Math.max(80, Math.min(box.width - 80, x)) + 'px';
+    tip.innerHTML = `Bulan ${r[0]}<br>Pokok ${rp(r[2])}<br>Jasa ${rp(r[3])}`;
+    tip.classList.add('on');
+  }
+  bars.addEventListener('pointermove', e => { const g = e.target.closest('g'); hover(g ? +g.dataset.i : -1); });
+  bars.addEventListener('pointerleave', () => hover(-1));
+  tbody.addEventListener('pointerover', e => { const tr = e.target.closest('tr'); if (tr) hover(+tr.dataset.i); });
+  tbody.addEventListener('pointerleave', () => hover(-1));
+  calc();
+
+  /* ---------- goal tracker ---------- */
+  const GOALS = [
+    ['darurat','Dana darurat',18000000,2500000,1000000,'<path d="M10 2 3 5v5c0 4 3 7 7 8 4-1 7-4 7-8V5z"/>'],
+    ['laptop','Laptop kerja',12000000,1000000,750000,'<path d="M4 5h12v8H4zM2 15h16"/>'],
+    ['pendidikan','Biaya sekolah',30000000,6000000,1500000,'<path d="M2 7l8-4 8 4-8 4zM5 9v4c3 2 7 2 10 0V9"/>'],
+    ['umrah','Ibadah umrah',35000000,4000000,1500000,'<path d="M4 17V8l6-5 6 5v9zM8 17v-5h4v5"/>']
+  ];
+  const goalsEl = $('#goals'), gT = $('#gT'), gS = $('#gS'), gM = $('#gM');
+  goalsEl.innerHTML = GOALS.map((g, i) => `<button type="button" aria-pressed="${i === 0}" data-i="${i}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g[5]}</svg>${g[1]}</button>`).join('');
+  const parse = el => +el.value.replace(/\D/g, '') || 0;
+  const setMoney = (el, v) => el.value = fmt(v);
+  function pickGoal(i){
+    const g = GOALS[i];
+    $$('button', goalsEl).forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    setMoney(gT, g[2]); setMoney(gS, g[3]); gM.value = g[4]; goal();
+  }
+  goalsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickGoal(+b.dataset.i); });
+  [gT, gS].forEach(el => el.addEventListener('input', () => {
+    const pos = el.value.length - el.selectionStart; const v = parse(el);
+    el.value = v ? fmt(v) : ''; const np = Math.max(0, el.value.length - pos); el.setSelectionRange(np, np); goal();
+  }));
+  gM.addEventListener('input', goal);
+  const C = 2 * Math.PI * 84;
+  $('#ringP').style.strokeDasharray = C; $('#ringN').style.strokeDasharray = C;
+  function addMonths(k){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + k); return d; }
+  const mLabel = d => BLN[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear();
+  let pctLast = 0;
+  function goal(){
+    setP(gM);
+    const T = Math.max(1, parse(gT)), S = Math.min(parse(gS), T), M = +gM.value, i = 0.04 / 12;
+    $('#gMO').textContent = rp(M);
+    let bal = S, m = 0, dep = 0; const hit = [];
+    const marks = [.25, .5, .75, 1];
+    while (bal < T && m < 360){ m++; bal = bal * (1 + i) + M; dep += M; marks.forEach((q, k) => { if (!hit[k] && bal >= T * q) hit[k] = m; }); }
+    marks.forEach((q, k) => { if (!hit[k] && S >= T * q) hit[k] = 0; });
+    const ok = bal >= T, pct = S / T * 100;
+    $('#gWarn').classList.toggle('on', !ok);
+    tween(pctLast, pct, 700, v => $('#gPct').textContent = Math.round(v) + '%'); pctLast = pct;
+    $('#ringN').style.strokeDashoffset = C * (1 - S / T);
+    const proj = ok ? Math.min(1, (S + M * Math.min(m, 12)) / T) : 0;
+    $('#ringP').style.strokeDashoffset = C * (1 - Math.max(S / T, proj));
+    if (ok){
+      const d = addMonths(m), bh = bal - S - dep;
+      $('#gWhen').textContent = m === 0 ? 'Sudah tercapai' : BLN[d.getMonth()] + ' ' + d.getFullYear();
+      $('#gTxt').innerHTML = m === 0 ? 'Dana Anda sudah memenuhi target.' : `Dalam <b>${m} bulan</b> dengan setoran ${rp(M)}. Bagi hasil sukarela 4% p.a. menyumbang sekitar <b>${rp(Math.max(0, bh))}</b> <span class="tag">contoh</span>`;
+    } else { $('#gWhen').textContent = 'Lebih dari 30 tahun'; $('#gTxt').textContent = ''; }
+    $('#mFill').style.width = pct + '%';
+    $('#mlist').innerHTML = marks.map((q, k) => `<div class="${S >= T * q ? 'done' : ''}"><b>${q * 100}%</b>${S >= T * q ? 'tercapai' : hit[k] != null ? mLabel(addMonths(hit[k])) : '—'}</div>`).join('');
+  }
+  pickGoal(0);
+
+  /* ---------- app showcase ---------- */
+  const FEAT = [
+    ['Beranda yang jujur','Semua simpanan, setoran berikutnya, dan progres target di satu layar. Tanpa iklan, tanpa promo pinjaman yang mendesak.'],
+    ['Pinjaman tanpa kejutan','Sisa pokok, jadwal jatuh tempo, dan plafon yang dihitung dari simpanan serta riwayat bayar Anda.'],
+    ['SHU yang bisa ditelusuri','Lihat bagian SHU Anda dan ke mana sisanya dialokasikan, sesuai keputusan Rapat Anggota.'],
+    ['Rapat anggota digital','Ikuti RAT dan beri suara atas setiap usulan dari ponsel. Satu anggota, satu suara.']
+  ];
+  const feat = $('#feat');
+  feat.innerHTML = FEAT.map((f, i) => `<li><button role="tab" id="ft${i}" aria-controls="sv${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span class="n">0${i + 1}</span><span><h3>${f[0]}</h3><p>${f[1]}</p></span></button></li>`).join('');
+  const fbs = $$('button', feat), svs = $$('.sv');
+  let fi = 0, ftimer = null, fVisible = false, fPaused = false;
+  function showF(i, user){
+    fi = i;
+    fbs.forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
+    svs.forEach((s, j) => s.classList.toggle('on', i === j));
+    if (user){ fPaused = true; feat.classList.add('paused'); }
+    clearTimeout(ftimer);
+    if (!fPaused && !reduce && fVisible) ftimer = setTimeout(() => showF((fi + 1) % FEAT.length), 6000);
+  }
+  fbs.forEach((b, i) => {
+    b.addEventListener('click', () => showF(i, true));
+    b.addEventListener('keydown', e => { const d = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[e.key]; if (d){ e.preventDefault(); const n = (i + d + 4) % 4; fbs[n].focus(); showF(n, true); } });
+  });
+  new IntersectionObserver(es => { fVisible = es[0].isIntersecting; if (fVisible) showF(fi); else clearTimeout(ftimer); }, {threshold:.4}).observe(feat);
+  showF(0);
+  if (reduce){ fPaused = true; feat.classList.add('paused'); }
+
+  /* vote */
+  const V = [517, 295];
+  function drawVote(){ const t = V[0] + V[1]; $$('#vote button').forEach((b, k) => { const p = Math.round(V[k] / t * 100); $('i', b).style.width = p + '%'; $('b', b).textContent = p + '%'; }); $('#voteS').textContent = `${fmt(t)} anggota sudah memilih · ditutup 3 hari lagi`; }
+  let voted = -1;
+  $('#vote').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k;
+    if (voted === k) return;
+    if (voted >= 0) V[voted]--; V[k]++; voted = k;
+    $$('#vote button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    drawVote(); $('#voteS').textContent = 'Suara Anda tercatat. ' + $('#voteS').textContent;
+  });
+  drawVote();
+
+  /* FAQ */
+  const FAQ = [
+    ['Apa bedanya koperasi dengan bank atau pinjol?','Koperasi dimiliki anggotanya. Keuntungan dibagikan kembali sebagai SHU, dan keputusan penting diambil di Rapat Anggota dengan prinsip satu anggota satu suara.'],
+    ['Siapa yang boleh menjadi anggota?','WNI berusia 18 tahun ke atas dengan KTP, sesuai ketentuan anggaran dasar (contoh). Anggota wajib membayar simpanan pokok dan simpanan wajib.'],
+    ['Bagaimana jasa pinjaman dihitung?','Demo ini memakai jasa 1% per bulan (contoh). Anda bisa memilih cara hitung flat atau anuitas di simulasi — tabelnya menunjukkan setiap rupiah pokok dan jasa.'],
+    ['Apakah simpanan saya dijamin?','Simpanan koperasi tidak dijamin LPS. Perlindungan berasal dari dana cadangan, audit independen, dan pengawas yang dipilih anggota.'],
+    ['Bisakah saya keluar dan mengambil simpanan?','Bisa. Simpanan pokok dan wajib dikembalikan setelah kewajiban pinjaman lunas, sesuai jadwal yang diatur anggaran rumah tangga (contoh).'],
+    ['Kapan SHU dibagikan?','Setelah RAT mengesahkan laporan tahun buku, biasanya pada kuartal pertama. Besarnya bergantung pada simpanan dan transaksi Anda.']
+  ];
+  $('#faq').innerHTML = FAQ.map((f, i) => `<div class="qa"><button type="button" id="q${i}" aria-expanded="false" aria-controls="a${i}"><span>${f[0]}</span><span class="ic" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></button><div class="ans" id="a${i}" role="region" aria-labelledby="q${i}"><div><p>${f[1]}</p></div></div></div>`).join('');
+  $('#faq').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const qa = b.parentNode, open = !qa.classList.contains('open');
+    $$('.qa').forEach(x => { x.classList.remove('open'); $('button', x).setAttribute('aria-expanded', 'false'); });
+    if (open){ qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  });
+  $('.qa').classList.add('open'); $('.qa button').setAttribute('aria-expanded', 'true');
+
+  /* reveals */
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); io.unobserve(en.target);
+    if (en.target.contains(stack)) setTimeout(() => $$('span', stack).forEach(s => s.style.width = s.dataset.w + '%'), 300);
+  }), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  $$('.rv').forEach(el => io.observe(el));
+  requestAnimationFrame(() => document.body.classList.add('loaded'));
+})();
+</script>
+</body>
+</html>

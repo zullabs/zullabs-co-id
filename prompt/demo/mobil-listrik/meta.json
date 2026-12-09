@@ -1,0 +1,11 @@
+{
+  "slug": "mobil-listrik",
+  "judul": "Kelana Arus — Mobil Listrik",
+  "tipe": "landing",
+  "industri": "Otomotif",
+  "nada": "gelap",
+  "harga": "premium",
+  "ringkas": "Landing SUV listrik: mobil 3D di meja putar yang bisa diseret, ganti warna, dan kalkulator hemat dalam Rupiah.",
+  "efek": ["mobil 3D meja putar, seret untuk memutar", "ganti warna cat dengan transisi", "kalkulator hemat listrik vs bensin", "tabel spesifikasi per varian", "formulir uji kendara dengan ringkasan"],
+  "baru": true
+}

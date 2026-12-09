@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tombol Magnet — Demo Prompt Zul Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0F0C; --surface:#171913; --line:#2A2D24; --text:#EDEBE3; --dim:#8E8C82;
+    --acc:#D4F25A; --acc2:#FF6B3D;
+    --display:"Space Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(14,15,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;font-size:19px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:14px 0 0 var(--acc2)}
+  .logo span{margin-left:14px}
+  nav{display:flex;gap:6px}
+  nav a{font-family:var(--mono);font-size:12px;color:var(--dim);text-decoration:none;padding:8px 12px;border-radius:99px;border:1px solid transparent;transition:.25s}
+  nav a:hover{color:var(--text);border-color:var(--line)}
+
+  .hero{padding-top:96px;padding-bottom:40px;position:relative}
+  .eyebrow{font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;gap:10px;align-items:center;margin-bottom:28px}
+  .eyebrow b{color:var(--acc);font-weight:500}
+  h1{font-size:clamp(44px,9.4vw,112px);line-height:.92;letter-spacing:-.045em;font-weight:700}
+  h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+  h1 .ln span{display:inline-block;transform:translateY(105%);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+  h1 .ln:nth-child(2) span{animation-delay:.08s}
+  h1 em{font-style:normal;color:var(--acc)}
+  @keyframes up{to{transform:none}}
+  .hero-row{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:44px}
+  .lede{max-width:470px;color:var(--dim);font-size:19px;line-height:1.55;opacity:0;animation:fade .8s .3s forwards}
+  .lede strong{color:var(--text);font-weight:500}
+  @keyframes fade{to{opacity:1}}
+  .hero .stage{width:420px;height:260px}
+
+  /* stage */
+  .stage{position:relative;display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap;
+    background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;
+    background-image:radial-gradient(circle at 1px 1px,#2c2f25 1px,transparent 1.4px);background-size:22px 22px}
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,var(--surface) 100%)}
+
+  /* magnet */
+  .mag-wrap{position:relative;display:inline-flex;z-index:2}
+  .ring{position:absolute;left:50%;top:50%;border:1px dashed var(--dim);border-radius:50%;pointer-events:none;
+    transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .mag-wrap.near .ring{opacity:.45;transform:translate(-50%,-50%) scale(1)}
+  .mag{position:relative;font:inherit;cursor:pointer;border:0;overflow:hidden;isolation:isolate;will-change:transform;
+    -webkit-tap-highlight-color:transparent;transition:scale .18s ease}
+  .mag:active{scale:.96}
+  .mag .lbl{position:relative;z-index:2;display:inline-flex;align-items:center;gap:12px;will-change:transform;pointer-events:none}
+  .rip{position:absolute;border-radius:50%;background:var(--acc2);pointer-events:none;z-index:1;transform:translate(-50%,-50%) scale(0);
+    opacity:.45;animation:rip .65s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+  .btn-primary{background:var(--acc);color:#11130C;font-weight:600;border-radius:999px;height:64px;padding:0 34px;font-size:18px;letter-spacing:-.01em}
+  .btn-primary.lg{height:84px;padding:0 46px;font-size:22px}
+  .btn-primary.sm{height:48px;padding:0 24px;font-size:15px}
+  .btn-primary .arrow{width:28px;height:28px;border-radius:50%;background:#11130C;color:var(--acc);display:grid;place-items:center}
+  .btn-primary.sm .arrow{width:22px;height:22px}
+
+  .btn-outline{background:transparent;color:var(--text);border-radius:999px;height:64px;padding:0 34px;font-size:18px;font-weight:500;
+    box-shadow:inset 0 0 0 1.5px var(--text)}
+  .btn-outline::before{content:"";position:absolute;inset:0;background:var(--acc);z-index:0;clip-path:inset(100% 0 0 0 round 0);
+    transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}
+  .btn-outline:hover::before,.btn-outline:focus-visible::before{clip-path:inset(0 0 0 0)}
+  .btn-outline .lbl{transition:color .35s}
+  .btn-outline:hover .lbl,.btn-outline:focus-visible .lbl{color:#11130C}
+  .btn-outline.alt{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--dim)}
+  .btn-outline.alt::before{background:var(--text)}
+
+  .btn-icon{width:72px;height:72px;border-radius:50%;background:#20231B;color:var(--text);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:background .3s,color .3s,scale .18s}
+  .btn-icon:hover{background:var(--text);color:#11130C}
+  .btn-icon .lbl svg{width:26px;height:26px}
+  .btn-icon.acc{background:var(--acc);color:#11130C;box-shadow:none}
+
+  /* sections */
+  .variant{padding-top:72px;padding-bottom:8px}
+  .vhead{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:baseline;margin-bottom:28px;border-top:1px solid var(--line);padding-top:28px}
+  .num{font-family:var(--mono);font-size:13px;color:var(--acc)}
+  .vhead h2{font-size:clamp(30px,4.4vw,52px);letter-spacing:-.035em;line-height:1;font-weight:600}
+  .vhead p{color:var(--dim);font-size:16px;line-height:1.5;max-width:340px}
+  .variant .stage{height:340px}
+  .params{display:flex;gap:0;margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-family:var(--mono);font-size:12px}
+  .params div{flex:1;padding:14px 18px;border-right:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--dim)}
+  .params div:last-child{border-right:0}
+  .params b{color:var(--text);font-weight:500}
+  .readout{position:absolute;left:20px;bottom:16px;z-index:3;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .readout b{color:var(--acc);font-weight:500}
+
+  footer{padding:96px 0 110px;color:var(--dim);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:28px;flex-wrap:wrap}
+
+  .zl-ribbon{position:fixed;right:14px;bottom:14px;z-index:50;font:500 12px/1 var(--mono);color:var(--text);background:rgba(23,25,19,.92);
+    border:1px solid var(--line);padding:9px 12px;border-radius:999px;text-decoration:none;backdrop-filter:blur(8px)}
+  .zl-ribbon:hover{border-color:var(--acc)}
+
+  @media (max-width:900px){
+    .hero-row{grid-template-columns:1fr}
+    .hero .stage{width:100%}
+    .vhead{grid-template-columns:1fr;gap:10px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    nav{display:none}
+    .hero{padding-top:56px;padding-bottom:20px}
+    h1{font-size:44px}
+    .lede{font-size:17px}
+    .hero .stage,.variant .stage{height:220px;gap:22px;border-radius:22px}
+    .variant{padding-top:52px;padding-bottom:0}
+    .btn-primary.lg{height:64px;padding:0 30px;font-size:18px}
+    .btn-primary,.btn-outline{height:56px;padding:0 24px;font-size:16px}
+    .btn-icon{width:60px;height:60px}
+    .params{flex-direction:column}
+    .params div{border-right:0;border-bottom:1px solid var(--line)}
+    .params div:last-child{border-bottom:0}
+    .readout{display:none}
+    .zl-ribbon{font-size:10.5px;right:10px;bottom:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    h1 .ln span{transform:none;animation:none}
+    .lede{opacity:1;animation:none}
+    .rip{animation:none;display:none}
+    .mag.flash{filter:brightness(1.25)}
+    .btn-outline::before{transition:none}
+    .ring{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Daya Tarik, beranda"><i></i><span>daya tarik</span></a>
+    <nav aria-label="Varian">
+      <a href="#v1">01 Utama</a><a href="#v2">02 Garis</a><a href="#v3">03 Ikon</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="eyebrow"><b>●</b> Komponen / Tombol magnetik</div>
+    <h1><span class="ln"><span>Tombol yang</span></span><span class="ln"><span>ingin <em>disentuh.</em></span></span></h1>
+    <div class="hero-row">
+      <p class="lede">Gerak pegas yang <strong>terasa fisik</strong>, bukan sekadar efek hover. Dekatkan kursor — tombol menoleh, labelnya menyusul sedikit lebih jauh, lalu memantul pulang saat kamu pergi.</p>
+      <div class="stage" data-readout>
+        <div class="mag-wrap"><span class="ring"></span>
+          <button class="mag btn-primary lg"><span class="lbl">Mulai Proyek <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+        </div>
+        <span class="readout">tarik <b>0.0</b> px</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="variant wrap" id="v1">
+    <div class="vhead"><span class="num">01</span><h2>Utama</h2><p>Isian penuh untuk satu ajakan terpenting di layar. Badan bergeser 35%, label 60%.</p></div>
+    <div class="stage" data-readout>
+      <div class="mag-wrap"><span class="ring"></span>
+        <button class="mag btn-primary"><span class="lbl">Mulai Proyek <span class="arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      </div>
+      <div class="mag-wrap"><span class="ring"></span>
+        <button class="mag btn-primary sm"><span class="lbl">Daftar <span class="arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      </div>
+      <span class="readout">tarik <b>0.0</b> px</span>
+    </div>
+    <div class="params"><div>radius tarik <b>1.6× lebar</b></div><div>kekakuan <b>0.15</b></div><div>redaman <b>0.78</b></div></div>
+  </section>
+
+  <section class="variant wrap" id="v2">
+    <div class="vhead"><span class="num">02</span><h2>Garis</h2><p>Untuk ajakan kedua. Isian naik dari bawah saat disentuh, teks berganti warna.</p></div>
+    <div class="stage" data-readout>
+      <div class="mag-wrap"><span class="ring"></span>
+        <button class="mag btn-outline"><span class="lbl">Lihat Karya</span></button>
+      </div>
+      <div class="mag-wrap"><span class="ring"></span>
+        <button class="mag btn-outline alt"><span class="lbl">Unduh Panduan</span></button>
+      </div>
+      <span class="readout">tarik <b>0.0</b> px</span>
+    </div>
+    <div class="params"><div>radius tarik <b>1.6× lebar</b></div><div>kekakuan <b>0.15</b></div><div>redaman <b>0.78</b></div></div>
+  </section>
+
+  <section class="variant wrap" id="v3">
+    <div class="vhead"><span class="num">03</span><h2>Ikon Bundar</h2><p>Lingkaran 72px untuk aksi tunggal. Area kecil, tarikan terasa paling jelas.</p></div>
+    <div class="stage" data-readout>
+      <div class="mag-wrap"><span class="ring"></span>
+        <button class="mag btn-icon" aria-label="Kembali"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+      </div>
+      <div class="mag-wrap"><span class="ring"></span>
+        <button class="mag btn-icon acc" aria-label="Kirim pesan"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg></span></button>
+      </div>
+      <div class="mag-wrap"><span class="ring"></span>
+        <button class="mag btn-icon" aria-label="Putar ulang"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span></button>
+      </div>
+      <span class="readout">tarik <b>0.0</b> px</span>
+    </div>
+    <div class="params"><div>radius tarik <b>1.6× lebar</b></div><div>kekakuan <b>0.15</b></div><div>redaman <b>0.78</b></div></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>daya tarik — komponen yang bergerak dengan alasan.</span><span>Vanilla JS · tanpa pustaka</span></div></footer>
+
+<a class="zl-ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const K = 0.15, D = 0.78, PULL = 0.35, LBL = 0.6;
+  const items = [...document.querySelectorAll('.mag-wrap')].map(w => {
+    const btn = w.querySelector('.mag');
+    return {w, btn, lbl: btn.querySelector('.lbl'), ring: w.querySelector('.ring'),
+      x:0,y:0,vx:0,vy:0,lx:0,ly:0,lvx:0,lvy:0,tx:0,ty:0,
+      readout: w.closest('.stage')?.querySelector('.readout b')};
+  });
+  const sizeRings = () => items.forEach(it => {
+    const r = it.btn.offsetWidth * 1.6;
+    it.radius = r; it.ring.style.width = it.ring.style.height = (r*2)+'px';
+  });
+  sizeRings(); addEventListener('resize', sizeRings);
+
+  // ripple (all devices)
+  items.forEach(({btn}) => btn.addEventListener('pointerdown', e => {
+    if (reduce) { btn.classList.add('flash'); setTimeout(()=>btn.classList.remove('flash'),180); return; }
+    const r = btn.getBoundingClientRect();
+    const s = document.createElement('span'); s.className = 'rip';
+    const size = Math.hypot(r.width, r.height) * 2;
+    s.style.width = s.style.height = size+'px';
+    s.style.left = (e.clientX - r.left)+'px'; s.style.top = (e.clientY - r.top)+'px';
+    btn.appendChild(s); s.addEventListener('animationend', () => s.remove());
+  }));
+
+  if (reduce || !canHover) return;
+
+  let raf = 0;
+  const tick = () => {
+    let moving = false; const ro = new Map();
+    for (const it of items) {
+      it.vx = (it.vx + (it.tx - it.x) * K) * D; it.vy = (it.vy + (it.ty - it.y) * K) * D;
+      it.x += it.vx; it.y += it.vy;
+      const ltx = it.tx * (LBL/PULL - 1), lty = it.ty * (LBL/PULL - 1);
+      it.lvx = (it.lvx + (ltx - it.lx) * K) * D; it.lvy = (it.lvy + (lty - it.ly) * K) * D;
+      it.lx += it.lvx; it.ly += it.lvy;
+      it.btn.style.transform = `translate3d(${it.x.toFixed(2)}px,${it.y.toFixed(2)}px,0)`;
+      it.lbl.style.transform = `translate3d(${it.lx.toFixed(2)}px,${it.ly.toFixed(2)}px,0)`;
+      if (Math.abs(it.tx-it.x)+Math.abs(it.ty-it.y)+Math.abs(it.vx)+Math.abs(it.vy)+Math.abs(it.lvx)+Math.abs(it.lvy) > .02) moving = true;
+      if (it.readout) ro.set(it.readout, Math.max(ro.get(it.readout)||0, Math.hypot(it.x, it.y)));
+    }
+    ro.forEach((v, el) => el.textContent = v.toFixed(1));
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    for (const it of items) {
+      const r = it.w.getBoundingClientRect();
+      const cx = r.left + r.width/2, cy = r.top + r.height/2;
+      const dx = e.clientX - cx, dy = e.clientY - cy;
+      const inside = Math.hypot(dx, dy) < it.radius;
+      it.tx = inside ? dx * PULL : 0; it.ty = inside ? dy * PULL : 0;
+      it.w.classList.toggle('near', inside);
+    }
+    kick();
+  }, {passive:true});
+  document.addEventListener('pointerleave', () => { items.forEach(it => {it.tx = it.ty = 0; it.w.classList.remove('near');}); kick(); });
+})();
+</script>
+</body>
+</html>

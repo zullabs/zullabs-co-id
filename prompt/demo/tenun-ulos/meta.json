@@ -1,0 +1,11 @@
+{
+  "slug": "tenun-ulos",
+  "judul": "Rumah Partonun",
+  "tipe": "hero",
+  "industri": "Fashion & Kriya",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Hero rumah tenun: kain bermotif geometris ditenun baris demi baris di canvas, judul terungkap saat kain selesai.",
+  "efek": ["animasi tenun canvas", "teks terungkap bertahap", "kemiringan 3D ikuti kursor", "rumbai berayun"],
+  "baru": true
+}

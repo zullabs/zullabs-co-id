@@ -1,0 +1,11 @@
+{
+  "slug": "festival-musik",
+  "judul": "Riuh Deli",
+  "tipe": "situs",
+  "industri": "Acara",
+  "nada": "gelap",
+  "harga": "premium",
+  "ringkas": "Festival musik Medan: matahari visualizer berdenyut, suara sintesis, lineup per hari, hitung mundur, tiket.",
+  "efek": ["visualizer canvas", "suara Web Audio sintesis", "huruf judul berdenyut", "filter lineup per hari", "poster SVG generatif", "hitung mundur bergulir", "peta panggung interaktif", "tiket dengan jumlah dan total"],
+  "baru": true
+}

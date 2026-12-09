@@ -1,0 +1,11 @@
+{
+  "slug": "klinik-gigi",
+  "judul": "Senyum Teduh",
+  "tipe": "landing",
+  "industri": "Kesehatan",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Landing klinik gigi mint yang tenang: slider senyum sebelum/sesudah, jadwal dokter, booking chip tanggal.",
+  "efek": ["slider sebelum/sesudah SVG", "chip tanggal dinamis", "reveal saat scroll", "sorot hari ini"],
+  "baru": true
+}

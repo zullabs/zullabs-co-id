@@ -1,0 +1,11 @@
+{
+  "slug": "koperasi-digital",
+  "judul": "Lumbung Koperasi Digital",
+  "tipe": "landing",
+  "industri": "Fintech",
+  "nada": "terang",
+  "harga": "premium",
+  "ringkas": "Landing koperasi simpan pinjam: simulasi flat vs anuitas dengan jadwal angsuran, target tabungan, aplikasi.",
+  "efek": ["simulasi pinjaman flat vs anuitas", "grafik batang pokok-jasa interaktif", "tabel jadwal angsuran lengkap", "cincin target tabungan + tonggak", "mockup aplikasi bertab otomatis", "voting RAT langsung"],
+  "baru": true
+}

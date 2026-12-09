@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataran Tinggi Roastery — Demo Prompt Zul Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0A07;--surface:#1A120C;--text:#F3E9DC;--muted:#B8A48E;--accent:#D9A35B;--cherry:#8C3B1F;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#beans{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:5;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 90% at 30% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+.glow{position:fixed;z-index:0;pointer-events:none;width:70vw;height:70vw;right:-20vw;top:-25vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,163,91,.16),rgba(140,59,31,.06) 45%,transparent 70%)}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,4vw,56px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:.88rem;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.cart{font-size:.82rem;border:1px solid rgba(243,233,220,.22);padding:9px 16px;border-radius:999px}
+.cart:hover{border-color:var(--accent);color:var(--accent)}
+.hero{position:relative;z-index:3;min-height:100svh;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;
+  align-content:center;padding:120px clamp(20px,4vw,56px) 90px}
+.hero-inner{grid-column:1/10;will-change:transform,opacity}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.8rem;letter-spacing:.08em;color:var(--accent);margin-bottom:28px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+h1{font-family:Fraunces,serif;font-weight:400;font-variation-settings:"opsz" 144;font-size:clamp(3rem,8.2vw,7.5rem);
+  line-height:.95;letter-spacing:-.025em}
+h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .line span{display:inline-block}
+h1 em{font-style:italic;font-weight:300;color:var(--accent)}
+.lede{max-width:34rem;margin-top:30px;font-size:clamp(1rem,1.25vw,1.13rem);line-height:1.65;color:var(--muted)}
+.ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;
+  font-size:.95rem;font-weight:500;transition:color .3s var(--ease),border-color .3s}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-primary{background:var(--accent);color:#1A0F07}
+.btn-primary::before{content:"";position:absolute;inset:0;background:var(--text);transform:translateX(-101%);transition:transform .3s var(--ease)}
+.btn-primary:hover::before{transform:none}
+.btn span,.btn svg{position:relative}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-ghost{border:1px solid rgba(243,233,220,.3);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text)}
+.stats{display:flex;margin-top:52px;max-width:44rem}
+.stat{flex:1;padding:0 28px;border-left:1px solid rgba(243,233,220,.16)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:clamp(1.6rem,2.8vw,2.6rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.45em;color:var(--muted);margin-left:4px;font-family:Inter,sans-serif;letter-spacing:0}
+.stat > span{display:block;margin-top:6px;font-size:.78rem;color:var(--muted);line-height:1.4}
+.notes{margin-top:24px;font-size:.85rem;color:var(--muted)}
+.notes i{font-family:Fraunces,serif;color:var(--text)}
+.scroll-cue{position:absolute;z-index:3;right:clamp(20px,4vw,56px);bottom:40px;display:flex;align-items:center;gap:14px;
+  font-size:.75rem;color:var(--muted);letter-spacing:.06em;writing-mode:vertical-rl}
+.scroll-cue i{display:block;width:1px;height:64px;background:linear-gradient(var(--accent),transparent);animation:pulse 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes pulse{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* reveal */
+.rv{opacity:0;animation:rise .9s var(--ease) forwards}
+h1 .line span.rv{animation-name:riseLine}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes riseLine{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
+/* section 2 */
+.story{position:relative;z-index:3;min-height:120vh;padding:18vh clamp(20px,4vw,56px) 14vh;
+  background:linear-gradient(180deg,transparent,rgba(26,18,12,.92) 22%,var(--surface));display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-content:center}
+.story blockquote{grid-column:2/9;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.7rem,3.6vw,3.3rem);line-height:1.15;letter-spacing:-.015em}
+.story blockquote em{color:var(--accent)}
+.story cite{display:block;margin-top:26px;font-style:normal;font-family:Inter,sans-serif;font-size:.85rem;color:var(--muted)}
+.contour{grid-column:2/12;margin-top:9vh;width:100%;height:auto}
+.contour text{font:500 11px Inter,sans-serif;fill:var(--muted)}
+.badge{position:fixed;right:12px;bottom:12px;z-index:50;font-size:11px;padding:7px 11px;border-radius:999px;
+  background:rgba(14,10,7,.78);border:1px solid rgba(243,233,220,.16);color:var(--muted);backdrop-filter:blur(6px)}
+.badge:hover{color:var(--text)}
+@media (max-width:900px){nav ul{display:none}.hero,.story{display:block}}
+@media (max-width:640px){
+  header{padding:16px 18px}
+  .hero{padding:96px 18px 80px}
+  h1{font-size:clamp(2.55rem,12vw,2.95rem)}
+  .lede{margin-top:20px;font-size:.98rem}
+  .ctas{flex-direction:column}.btn{justify-content:center}
+  .stats{margin-top:40px}
+  .stat{padding:0 12px}.stat > span{font-size:.7rem}
+  .scroll-cue{display:none}
+  .story blockquote{font-size:1.6rem}
+  .cart{padding:8px 12px;font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv,h1 .line span.rv{opacity:1!important;transform:none!important;animation:none!important}
+  .scroll-cue i{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<canvas id="beans" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<header>
+  <a class="logo" href="#" aria-label="Dataran Tinggi Roastery, beranda">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="13" transform="rotate(28 16 16)" fill="#D9A35B"/><path d="M11 6c6 5-1 15 10 20" stroke="#0E0A07" stroke-width="2" stroke-linecap="round"/></svg>
+    Dataran Tinggi
+  </a>
+  <nav aria-label="Utama"><ul><li><a href="#">Biji</a></li><li><a href="#">Kebun</a></li><li><a href="#">Seduh</a></li><li><a href="#">Kunjungi</a></li></ul></nav>
+  <a class="cart" href="#">Keranjang (0)</a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-inner" id="heroInner">
+    <p class="eyebrow rv" style="animation-delay:.05s">Arabika Gayo · Panen Raya 2026</p>
+    <h1>
+      <span class="line"><span class="rv" style="animation-delay:.18s">Tumbuh di atas <em>awan,</em></span></span>
+      <span class="line"><span class="rv" style="animation-delay:.3s">disangrai perlahan.</span></span>
+    </h1>
+    <p class="lede rv" style="animation-delay:.5s">Biji arabika dari kebun keluarga di lereng Bur Ni Telong, dijemur di para-para bambu dan disangrai dalam takaran kecil setiap Kamis.</p>
+    <div class="ctas rv" style="animation-delay:.62s">
+      <a class="btn btn-primary" href="#"><span>Pesan Biji Panen Ini</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="#kebun"><span>Kenali Kebun Kami</span></a>
+    </div>
+    <div class="stats rv" style="animation-delay:.74s">
+      <div class="stat"><b><span data-count="1450" data-fmt="thousand">1.450</span><small>mdpl</small></b><span>Ketinggian kebun di Bies, Aceh Tengah</span></div>
+      <div class="stat"><b><span data-count="86.5" data-fmt="dec">86,5</span></b><span>Skor cupping panel Q-grader</span></div>
+      <div class="stat"><b><span data-count="22">22</span><small>hari</small></b><span>Penjemuran lambat di para-para</span></div>
+    </div>
+    <p class="notes rv" style="animation-delay:.86s">Catatan rasa — <i>gula aren, jeruk nipis, rempah kayu manis.</i></p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i>Gulir untuk menyelam</div>
+</section>
+
+<section class="story" id="kebun">
+  <blockquote>“Kopi di sini tumbuh pelan karena udaranya dingin. Kami ikut pelan — memetik hanya ceri yang <em>merah penuh</em>, satu per satu.”
+    <cite>— Pak Aman Rahmi, petani mitra sejak 2014</cite></blockquote>
+  <svg class="contour" viewBox="0 0 1000 260" fill="none" aria-label="Peta kontur ketinggian kebun dari Danau Lut Tawar ke lereng gunung">
+    <g stroke="#D9A35B" stroke-width="1">
+      <path opacity=".18" d="M0 240C140 230 220 200 330 196S520 210 640 170 860 120 1000 128"/>
+      <path opacity=".28" d="M0 220C150 210 240 176 350 170S530 180 650 140 860 92 1000 98"/>
+      <path opacity=".38" d="M40 200C170 186 260 150 370 142S540 150 660 110 860 62 1000 66"/>
+      <path opacity=".5" d="M120 180C230 162 300 126 390 116S550 120 670 82 850 36 960 38"/>
+      <path opacity=".7" d="M240 160C310 140 350 104 410 92S560 92 680 58 820 22 900 18"/>
+    </g>
+    <path d="M0 252C200 248 260 236 330 232" stroke="#8C3B1F" stroke-width="2" opacity=".8"/>
+    <circle cx="680" cy="58" r="5" fill="#D9A35B"/><circle cx="680" cy="58" r="12" stroke="#D9A35B" opacity=".4"/>
+    <text x="696" y="54">Kebun Bies · 1.450 mdpl</text>
+    <text x="10" y="236">Danau Lut Tawar · 1.200 mdpl</text>
+  </svg>
+</section>
+</main>
+
+<a class="badge" href="https://zullabs.co.id/prompt/" target="_blank" rel="noopener">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(()=>{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('beans'), ctx = cv.getContext('2d');
+let W=0,H=0,DPR=1, beans=[], sprites=[];
+const mouse={x:0,y:0,tx:0,ty:0}; let scrollY=0, sy=0;
+
+// Pre-render bean sprites (front + back views) for performance
+function makeSprite(size, blur){
+  const c=document.createElement('canvas'); const pad=size*0.6;
+  c.width=c.height=Math.ceil((size+pad)*2);
+  const g=c.getContext('2d'); const cx=c.width/2, cy=c.height/2;
+  const rx=size*0.68, ry=size;
+  g.filter = blur>0 ? `blur(${blur}px)` : 'none';
+  // shadow
+  g.save(); g.shadowColor='rgba(0,0,0,.55)'; g.shadowBlur=size*0.5; g.shadowOffsetY=size*0.18;
+  const grd=g.createRadialGradient(cx-rx*0.35,cy-ry*0.4,size*0.1,cx,cy,ry*1.1);
+  grd.addColorStop(0,'#A8724A'); grd.addColorStop(0.35,'#5A3420'); grd.addColorStop(1,'#1F1008');
+  g.fillStyle=grd; g.beginPath(); g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); g.fill(); g.restore();
+  // rim light
+  g.strokeStyle='rgba(217,163,91,.18)'; g.lineWidth=Math.max(1,size*0.04);
+  g.beginPath(); g.ellipse(cx,cy,rx*0.97,ry*0.97,0,Math.PI*1.1,Math.PI*1.6); g.stroke();
+  // S crease
+  g.lineCap='round';
+  g.strokeStyle='#170A04'; g.lineWidth=Math.max(1.2,size*0.12);
+  g.beginPath(); g.moveTo(cx,cy-ry*0.82);
+  g.bezierCurveTo(cx-rx*0.42,cy-ry*0.3,cx+rx*0.42,cy+ry*0.3,cx,cy+ry*0.82); g.stroke();
+  g.strokeStyle='rgba(168,114,74,.35)'; g.lineWidth=Math.max(.6,size*0.035);
+  g.beginPath(); g.moveTo(cx+size*0.08,cy-ry*0.78);
+  g.bezierCurveTo(cx-rx*0.3,cy-ry*0.28,cx+rx*0.5,cy+ry*0.3,cx+size*0.08,cy+ry*0.78); g.stroke();
+  // specular
+  const sp=g.createRadialGradient(cx-rx*0.4,cy-ry*0.45,0,cx-rx*0.4,cy-ry*0.45,size*0.5);
+  sp.addColorStop(0,'rgba(255,225,190,.35)'); sp.addColorStop(1,'rgba(255,225,190,0)');
+  g.fillStyle=sp; g.beginPath(); g.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); g.fill();
+  return c;
+}
+function resize(){
+  DPR=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight;
+  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+function seed(){
+  const n = W<=640 ? 22 : 42; beans=[]; sprites=[];
+  // three layers: far, mid, near
+  const layers=[{z:[.3,.55],blur:3},{z:[.6,.95],blur:0},{z:[1.05,1.4],blur:1.2}];
+  layers.forEach((L,i)=>{ const base = (W<=640?14:20)*(i===0?.7:i===1?1.3:2.6); sprites[i]=makeSprite(base,L.blur); });
+  for(let i=0;i<n;i++){
+    const r=Math.random(); const li = r<.45?0:r<.85?1:2; const L=layers[li];
+    const z=L.z[0]+Math.random()*(L.z[1]-L.z[0]);
+    beans.push({li,z,x:Math.random()*W,y:Math.random()*(H*2.2)-H*0.2,
+      rot:Math.random()*Math.PI*2, vr:(Math.random()-.5)*0.8, roll:Math.random()*Math.PI*2, vroll:.6+Math.random()*1.4,
+      vy:8+z*24, s:.75+Math.random()*.5});
+  }
+  // keep near beans away from the very center so headline remains readable
+  beans.sort((a,b)=>a.z-b.z);
+}
+function draw(t, dt){
+  ctx.clearRect(0,0,W,H);
+  mouse.x += (mouse.tx-mouse.x)*0.06; mouse.y += (mouse.ty-mouse.y)*0.06;
+  sy += (scrollY-sy)*0.08;
+  const span=H*2.2;
+  for(const b of beans){
+    if(!reduce){ b.y += b.vy*dt; b.rot += b.vr*dt; b.roll += b.vroll*dt; }
+    let y = b.y - sy*(0.2+b.z*0.9);
+    y = ((y + H*0.3) % span + span) % span - H*0.3;
+    const x = b.x + mouse.x*24*b.z;
+    const yy = y + mouse.y*16*b.z;
+    const sp=sprites[b.li]; const sc=b.s*(b.li===0?1:1)*(0.85+b.z*0.25);
+    const sx=Math.cos(b.roll); // 3D roll
+    ctx.save(); ctx.translate(x,yy); ctx.rotate(b.rot);
+    ctx.scale(sc*(0.25+0.75*Math.abs(sx)), sc);
+    ctx.globalAlpha = b.li===0 ? .55 : b.li===1 ? .95 : .9;
+    // near beans fade when crossing headline area center-left
+    if(b.li===2){ const cx=W*0.35, cy=H*0.45; const d=Math.hypot((x-cx)/(W*.4),(yy-cy)/(H*.3)); if(d<1) ctx.globalAlpha*=0.35+0.65*d; }
+    ctx.drawImage(sp,-sp.width/2,-sp.height/2);
+    ctx.restore();
+  }
+}
+let last=performance.now(), running=true;
+function loop(t){ if(!running) return; const dt=Math.min(.05,(t-last)/1000); last=t;
+  draw(t,dt); hero(); requestAnimationFrame(loop); }
+const inner=document.getElementById('heroInner');
+let hy=0;
+function hero(){
+  hy += (scrollY-hy)*0.08;
+  const p=Math.min(1,hy/(H*0.7));
+  inner.style.transform=`translate3d(0,${hy*0.35}px,0)`; inner.style.opacity=(1-p).toFixed(3);
+}
+addEventListener('resize',()=>{resize();seed(); if(reduce) draw(0,0);});
+addEventListener('scroll',()=>{scrollY=window.scrollY;},{passive:true});
+addEventListener('pointermove',e=>{mouse.tx=(e.clientX/W-.5)*2; mouse.ty=(e.clientY/H-.5)*2;});
+document.addEventListener('visibilitychange',()=>{ if(reduce) return; running=!document.hidden; if(running){last=performance.now();requestAnimationFrame(loop);} });
+resize(); seed();
+if(reduce){ draw(0,0); } else requestAnimationFrame(loop);
+
+// count up
+const fmt=(v,el)=>{ const f=el.dataset.fmt; if(f==='dec') return v.toFixed(1).replace('.',','); if(f==='thousand') return Math.round(v).toLocaleString('id-ID'); return Math.round(v).toString(); };
+if(!reduce){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const to=parseFloat(el.dataset.count); el.textContent=fmt(0,el);
+    const start=performance.now()+850;
+    const step=now=>{ const k=Math.max(0,Math.min(1,(now-start)/1400)); const e=1-Math.pow(1-k,3);
+      el.textContent=fmt(to*e,el); if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+})();
+</script>
+</body>
+</html>

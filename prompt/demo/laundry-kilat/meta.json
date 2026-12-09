@@ -1,0 +1,11 @@
+{
+  "slug": "laundry-kilat",
+  "judul": "Busa Kilat",
+  "tipe": "landing",
+  "industri": "Jasa & UMKM",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Landing laundry antar-jemput: gelembung sabun canvas bisa dipecah, kalkulator harga, pelacak pesanan.",
+  "efek": ["gelembung canvas interaktif", "kalkulator harga beranimasi", "jalur SVG + mobil berjalan", "linimasa pelacak"],
+  "baru": true
+}

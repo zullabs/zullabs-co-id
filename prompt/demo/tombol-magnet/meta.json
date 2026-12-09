@@ -1,0 +1,11 @@
+{
+  "slug": "tombol-magnet",
+  "judul": "Tombol Magnet",
+  "tipe": "komponen",
+  "industri": "Umum",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Tiga varian tombol yang tertarik ke kursor dengan gerak pegas, label parallax, dan riak saat diklik.",
+  "efek": ["tarikan magnet", "fisika pegas", "label parallax", "ripple klik"],
+  "baru": true
+}

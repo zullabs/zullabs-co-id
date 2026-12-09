@@ -1,0 +1,11 @@
+{
+  "slug": "toko-batik",
+  "judul": "Wastra Laras",
+  "tipe": "situs",
+  "industri": "E-commerce",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Toko batik dengan motif SVG orisinal, filter kategori, lihat cepat, keranjang Rupiah, dan pesan via WhatsApp.",
+  "efek": ["motif batik SVG bergerak", "filter dan urutkan produk", "modal lihat cepat", "keranjang localStorage", "checkout WhatsApp"],
+  "baru": true
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teks Acak — Demo Prompt Zul Labs</title>
+<meta name="description" content="Tiga efek teks judul: acak/dekode, huruf bertahap, dan mesin ketik dengan kursor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --latar:#F7F6F1; --tinta:#0E0E0C; --redup:#6A6860; --garis:#DEDBD1; --aksen:#2B45F5;
+    --ease:cubic-bezier(.2,.9,.1,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--latar);color:var(--tinta);font:400 16px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wadah{width:min(1280px,100% - 48px);margin-inline:auto}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .kepala{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--garis)}
+  .logo{font:800 20px/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:-.03em;text-decoration:none;color:var(--tinta);display:flex;align-items:center;gap:10px}
+  .logo i{width:10px;height:22px;background:var(--aksen);display:inline-block}
+  .kepala .mono{font-size:12px;color:var(--redup)}
+
+  .tombol{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--tinta);border-radius:999px;background:transparent;color:var(--tinta);font:500 13px/1 "JetBrains Mono",monospace;cursor:pointer;transition:background .25s,color .25s}
+  .tombol:hover{background:var(--tinta);color:var(--latar)}
+  .tombol:focus-visible{outline:3px solid var(--aksen);outline-offset:3px}
+  .tombol svg{width:15px;height:15px}
+
+  .label{font:500 12px/1 "JetBrains Mono",monospace;color:var(--aksen);display:flex;gap:12px;align-items:center}
+  .label::before{content:"";width:28px;height:1.5px;background:currentColor}
+
+  /* Kata & huruf */
+  .kata{display:inline-block;white-space:nowrap}
+  .h{display:inline-block}
+  .h.x{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--aksen);font-stretch:100%}
+
+  /* Hero — Varian A */
+  .hero{padding:72px 0 64px;border-bottom:1px solid var(--garis)}
+  .hero .label{margin-bottom:28px}
+  .hero h1{font-weight:850;font-stretch:112%;font-size:clamp(3rem,9vw,8.4rem);line-height:.92;letter-spacing:-.045em;max-width:13ch;min-height:2.8em}
+  .hero-bawah{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:40px;flex-wrap:wrap}
+  .hero-bawah p{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--redup);max-width:42ch}
+
+  /* Daftar — Varian A */
+  .daftar{padding:24px 0 72px}
+  .daftar-kepala{display:flex;justify-content:space-between;align-items:center;padding:28px 0 18px}
+  .daftar-kepala .mono{font-size:12px;color:var(--redup)}
+  .baris{display:grid;grid-template-columns:90px 1fr 1fr 40px;gap:24px;align-items:center;padding:28px 0;border-top:1px solid var(--garis);text-decoration:none;color:inherit;position:relative;outline:none}
+  .baris:last-child{border-bottom:1px solid var(--garis)}
+  .baris::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--aksen);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+  .baris:hover::after,.baris:focus-visible::after{transform:scaleX(1)}
+  .baris .no{font:500 13px/1 "JetBrains Mono",monospace;color:var(--redup)}
+  .baris h3{font-weight:800;font-stretch:115%;font-size:clamp(1.7rem,3.6vw,3rem);line-height:1;letter-spacing:-.035em}
+  .baris p{color:var(--redup);font-size:15px;max-width:40ch}
+  .baris svg{width:28px;height:28px;transition:transform .5s var(--ease)}
+  .baris:hover svg,.baris:focus-visible svg{transform:translateX(6px) rotate(-45deg);color:var(--aksen)}
+
+  /* Varian B */
+  .bagian{padding:96px 0;border-top:1px solid var(--garis)}
+  .bagian-kepala{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+  .tahap{font-weight:800;font-stretch:108%;font-size:clamp(2.6rem,7.4vw,6.6rem);line-height:1;letter-spacing:-.04em;max-width:15ch}
+  .tahap .kata{overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+  .tahap .h{transform:translateY(105%) rotate(8deg);transform-origin:0 100%;opacity:0}
+  .tahap.jalan .h{transform:none;opacity:1;transition:transform .9s var(--ease),opacity .5s ease}
+  .tahap em{font-style:normal;color:var(--aksen)}
+  .catatan{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+  .catatan div{border-top:1.5px solid var(--tinta);padding-top:14px}
+  .catatan b{font:500 12px/1.4 "JetBrains Mono",monospace;display:block;margin-bottom:6px}
+  .catatan span{color:var(--redup);font-size:14px}
+
+  /* Varian C */
+  .ketik-panel{background:var(--tinta);color:var(--latar);border-radius:24px;padding:clamp(28px,6vw,72px);position:relative;overflow:hidden}
+  .ketik-panel .bar{display:flex;gap:8px;margin-bottom:clamp(28px,5vw,56px);align-items:center}
+  .ketik-panel .bar i{width:10px;height:10px;border-radius:50%;background:#3A3A36}
+  .ketik-panel .bar span{margin-left:auto;font:400 12px/1 "JetBrains Mono",monospace;color:#8D8B82}
+  .ketik{font-weight:800;font-stretch:110%;font-size:clamp(2.2rem,6vw,5.4rem);line-height:1.02;letter-spacing:-.035em;min-height:2.1em}
+  .ketik .tetap{color:#8D8B82;display:block}
+  .ketik .frasa{color:var(--latar)}
+  .kursor{display:inline-block;width:.08em;height:.86em;background:var(--aksen);vertical-align:-.06em;margin-left:.04em;animation:kedip 1s steps(1) infinite}
+  .kursor.sibuk{animation:none}
+  @keyframes kedip{50%{opacity:0}}
+  .ketik-panel .kaki{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(28px,5vw,48px)}
+  .ketik-panel .kaki span{font:400 12px/1 "JetBrains Mono",monospace;padding:8px 12px;border:1px solid #2E2E2A;border-radius:999px;color:#A9A69C;transition:color .3s,border-color .3s}
+  .ketik-panel .kaki span.aktif{color:var(--latar);border-color:var(--aksen)}
+
+  footer{padding:36px 0 90px;border-top:1px solid var(--garis);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--redup);font-size:14px}
+
+  .zl-pita{position:fixed;right:12px;bottom:12px;z-index:60;font:500 11.5px/1 Archivo,sans-serif;padding:9px 13px;border-radius:999px;background:rgba(14,14,12,.9);color:#F7F6F1;text-decoration:none}
+  .zl-pita:hover{background:var(--aksen)}
+
+  @media (max-width:860px){
+    .baris{grid-template-columns:56px 1fr 32px}
+    .baris p{grid-column:2/3;margin-top:-12px}
+    .baris svg{grid-row:1;grid-column:3}
+    .catatan{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wadah{width:calc(100% - 32px)}
+    .hero{padding:48px 0 44px}
+    .daftar-kepala .mono{display:none}
+    .hero h1{font-size:clamp(2.7rem,13vw,4rem);min-height:3.7em}
+    .hero-bawah .tombol,.bagian-kepala .tombol{width:100%}
+    .baris{grid-template-columns:1fr 28px;gap:10px;padding:22px 0}
+    .baris .no{grid-column:1/-1}
+    .baris h3{grid-column:1}
+    .baris svg{grid-column:2;grid-row:2}
+    .baris p{grid-column:1/-1;margin-top:0}
+    .bagian{padding:64px 0}
+    .ketik{min-height:3.2em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tahap .h{transform:none;opacity:1}
+    .kursor{animation:none}
+    .baris::after,.baris svg{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <header class="kepala">
+    <a class="logo" href="#"><i aria-hidden="true"></i>Lorong Kata</a>
+    <span class="mono">Demo efek teks · 3 varian</span>
+  </header>
+
+  <!-- Varian A: hero -->
+  <section class="hero">
+    <span class="label">Varian A — acak lalu terpecahkan</span>
+    <h1 data-acak id="heroJudul">Kata-kata yang menemukan bentuknya.</h1>
+    <div class="hero-bawah">
+      <p>Kami menulis ulang cerita kota yang hampir terlupa — dari pasar pagi sampai terminal tengah malam.</p>
+      <button class="tombol" type="button" id="acakLagi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Acak lagi</button>
+    </div>
+  </section>
+
+  <!-- Varian A: daftar -->
+  <section class="daftar" aria-labelledby="judulDaftar">
+    <div class="daftar-kepala">
+      <h2 class="label" id="judulDaftar">Proyek berjalan</h2>
+      <span class="mono">Arahkan kursor untuk mengacak</span>
+    </div>
+    <a class="baris" href="#">
+      <span class="no">01 / 03</span>
+      <h3 data-acak>Arsip Pasar Lama</h3>
+      <p>Wawancara 40 pedagang yang sudah berjualan sejak pasar masih beratap rumbia.</p>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="baris" href="#">
+      <span class="no">02 / 03</span>
+      <h3 data-acak>Surat dari Terminal</h3>
+      <p>Kumpulan pesan sopir bus malam untuk keluarga yang menunggu di kampung.</p>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="baris" href="#">
+      <span class="no">03 / 03</span>
+      <h3 data-acak>Peta Bunyi Kampung</h3>
+      <p>Rekaman azan subuh, tukang roti, dan hujan di atap seng — dipetakan per gang.</p>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <!-- Varian B -->
+  <section class="bagian">
+    <div class="bagian-kepala">
+      <span class="label">Varian B — huruf bertahap</span>
+      <button class="tombol" type="button" id="ulangB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Putar ulang</button>
+    </div>
+    <h2 class="tahap" id="tahap">Setiap huruf punya <em>waktunya</em> sendiri.</h2>
+    <div class="catatan">
+      <div><b>24 ms / huruf</b><span>Jeda antarhuruf cukup kecil agar kalimat terbaca sebagai satu gelombang.</span></div>
+      <div><b>900 ms · cubic-bezier(.2,.9,.1,1)</b><span>Huruf melesat lalu melambat halus, seperti tinta yang meresap.</span></div>
+      <div><b>overflow: hidden per kata</b><span>Huruf muncul dari balik garis dasar, kata tidak pernah terpotong di tengah.</span></div>
+    </div>
+  </section>
+
+  <!-- Varian C -->
+  <section class="bagian">
+    <div class="bagian-kepala">
+      <span class="label">Varian C — mesin ketik</span>
+    </div>
+    <div class="ketik-panel">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>catatan-redaksi.txt</span></div>
+      <p class="ketik"><span class="tetap">Hari ini kami sedang</span><span class="frasa" id="frasa" aria-hidden="true"></span><span class="kursor" id="kursor" aria-hidden="true"></span><span class="sr" id="frasaSr" aria-live="polite"></span></p>
+      <div class="kaki" id="kakiFrasa" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Lorong Kata — merek fiktif untuk demo komponen.</span>
+    <span class="mono">Archivo + JetBrains Mono</span>
+  </footer>
+</div>
+
+<a class="zl-pita" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  const kurangGerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SET = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789#%&*+=/<>';
+  const acakKar = () => SET[(Math.random() * SET.length) | 0];
+  const hurufBiasa = ch => /[A-Za-zÀ-ÿ0-9]/.test(ch);
+
+  /* Pecah teks menjadi kata & huruf (span aria-hidden), teks final di aria-label */
+  function pecah(el){
+    const teks = el.textContent.trim();
+    const html = el.innerHTML.trim();
+    el.setAttribute('aria-label', teks);
+    // pertahankan <em> sebagai penanda kelas aksen
+    const tmp = document.createElement('div'); tmp.innerHTML = html;
+    const potongan = [];
+    tmp.childNodes.forEach(n => potongan.push({teks: n.textContent, em: n.nodeName === 'EM'}));
+    el.innerHTML = '';
+    const wadah = document.createElement('span'); wadah.setAttribute('aria-hidden', 'true');
+    const hurufs = [];
+    potongan.forEach(p => {
+      p.teks.split(/(\s+)/).forEach(bagian => {
+        if (!bagian) return;
+        if (/^\s+$/.test(bagian)){ wadah.appendChild(document.createTextNode(' ')); return; }
+        const kata = document.createElement(p.em ? 'em' : 'span'); kata.className = 'kata';
+        for (const ch of bagian){
+          const s = document.createElement('span'); s.className = 'h'; s.textContent = ch; s.dataset.asli = ch;
+          kata.appendChild(s); hurufs.push(s);
+        }
+        wadah.appendChild(kata);
+      });
+    });
+    el.appendChild(wadah);
+    return hurufs;
+  }
+
+  /* ---------- Varian A: acak / dekode ---------- */
+  const daftarAcak = [...document.querySelectorAll('[data-acak]')].map(el => ({el, hurufs: pecah(el), raf: 0}));
+  function acak(item){
+    cancelAnimationFrame(item.raf);
+    const {hurufs} = item;
+    if (kurangGerak){ hurufs.forEach(h => { h.textContent = h.dataset.asli; h.classList.remove('x'); }); return; }
+    const mulai = performance.now();
+    const kunci = hurufs.map((h, i) => i * 28 + Math.random() * 260 + 120);
+    const ganti = hurufs.map(() => 0);
+    const langkah = now => {
+      const t = now - mulai; let sisa = 0;
+      hurufs.forEach((h, i) => {
+        if (!hurufBiasa(h.dataset.asli)) return;
+        if (t >= kunci[i]){
+          if (h.classList.contains('x')){ h.textContent = h.dataset.asli; h.classList.remove('x'); }
+        } else {
+          sisa++;
+          if (now - ganti[i] > 50){ h.textContent = acakKar(); h.classList.add('x'); ganti[i] = now; }
+        }
+      });
+      if (sisa) item.raf = requestAnimationFrame(langkah);
+    };
+    item.raf = requestAnimationFrame(langkah);
+  }
+  const ioA = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ acak(daftarAcak.find(d => d.el === e.target)); ioA.unobserve(e.target); }
+  }), {threshold: .4});
+  daftarAcak.forEach(d => {
+    ioA.observe(d.el);
+    const pemicu = d.el.closest('.baris');
+    if (pemicu){
+      pemicu.addEventListener('mouseenter', () => acak(d));
+      pemicu.addEventListener('focus', () => acak(d));
+    }
+  });
+  document.getElementById('acakLagi').addEventListener('click', () => acak(daftarAcak[0]));
+
+  /* ---------- Varian B: huruf bertahap ---------- */
+  const tahap = document.getElementById('tahap');
+  const hurufB = pecah(tahap);
+  hurufB.forEach((h, i) => h.style.transitionDelay = (i * 24) + 'ms');
+  function jalankanB(){
+    tahap.classList.remove('jalan'); void tahap.offsetWidth;
+    requestAnimationFrame(() => tahap.classList.add('jalan'));
+  }
+  if (kurangGerak) tahap.classList.add('jalan');
+  else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ jalankanB(); o.disconnect(); } }), {threshold: .4}).observe(tahap);
+  document.getElementById('ulangB').addEventListener('click', jalankanB);
+
+  /* ---------- Varian C: mesin ketik ---------- */
+  const FRASA = ['menulis berita warga.', 'memeriksa fakta.', 'merekam suara pasar.', 'menyusun arsip kota.'];
+  const elFrasa = document.getElementById('frasa'), kursor = document.getElementById('kursor');
+  const elSr = document.getElementById('frasaSr'), kaki = document.getElementById('kakiFrasa');
+  kaki.innerHTML = FRASA.map(f => `<span>${f.replace('.', '')}</span>`).join('');
+  const chips = [...kaki.children];
+  const tandai = i => chips.forEach((c, k) => c.classList.toggle('aktif', k === i));
+  const tidur = ms => new Promise(r => setTimeout(r, ms));
+  elFrasa.before(document.createTextNode(' '));
+  async function mesinKetik(){
+    if (kurangGerak){ elFrasa.textContent = FRASA[0]; elSr.textContent = 'Hari ini kami sedang ' + FRASA[0]; tandai(0); return; }
+    let i = 0;
+    await tidur(500);
+    while (true){
+      const f = FRASA[i]; tandai(i);
+      kursor.classList.add('sibuk');
+      for (let k = 1; k <= f.length; k++){ elFrasa.textContent = f.slice(0, k); await tidur(55 + (Math.random() * 50 - 25)); }
+      kursor.classList.remove('sibuk');
+      elSr.textContent = 'Hari ini kami sedang ' + f;
+      await tidur(1600);
+      kursor.classList.add('sibuk');
+      for (let k = f.length; k >= 0; k--){ elFrasa.textContent = f.slice(0, k); await tidur(28); }
+      kursor.classList.remove('sibuk');
+      await tidur(300);
+      i = (i + 1) % FRASA.length;
+    }
+  }
+  mesinKetik();
+})();
+</script>
+</body>
+</html>

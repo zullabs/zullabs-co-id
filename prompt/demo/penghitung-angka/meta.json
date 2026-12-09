@@ -1,0 +1,11 @@
+{
+  "slug": "penghitung-angka",
+  "judul": "Penghitung Angka Lumbung Data",
+  "tipe": "komponen",
+  "industri": "Umum",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Statistik format Indonesia (Rp, jt, titik ribuan) yang berhitung saat terlihat: hitung naik, odometer, cincin.",
+  "efek": ["hitung naik IntersectionObserver", "odometer per digit", "cincin progres SVG"],
+  "baru": true
+}

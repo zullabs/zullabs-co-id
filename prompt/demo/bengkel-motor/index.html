@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torsi Garage — Demo Prompt Zul Labs</title>
+<meta name="description" content="Torsi Garage, bengkel motor di Medan Sunggal. Servis, tune-up injeksi, dan booking lewat WhatsApp. Demo dari prompt Zul Labs.">
+<meta name="theme-color" content="#0B0D0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asphalt:#0B0D0F; --panel:#14181C; --panel2:#1E242A; --line:#2A3138;
+  --orange:#FF6A1A; --amber:#FFB020; --red:#E5372B; --text:#ECE8E1; --muted:#8A9096;
+  --cond:'Barlow Condensed',Impact,sans-serif; --sans:'Barlow',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--text);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:
+    radial-gradient(900px 600px at 78% 18%,rgba(255,106,26,.08),transparent 60%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 4px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px),
+    var(--asphalt);
+  background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,48px);
+  background:rgba(11,13,15,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(42,49,56,.7)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--cond);font-weight:700;font-size:1.5rem;letter-spacing:.02em}
+.logo svg{width:34px;height:34px}
+.logo span em{font-style:normal;color:var(--orange)}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{color:var(--muted);font-weight:500;transition:color .2s}
+.nav ul a:hover{color:var(--text)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;border:1px solid var(--orange);
+  background:var(--orange);color:#140A04;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px -10px rgba(255,106,26,.7)}
+.btn:hover::after{left:130%}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--muted);box-shadow:none}
+.btn.sm{min-height:44px;padding:0 18px;font-size:.95rem}
+.btn svg{width:18px;height:18px}
+
+/* ---------- Mini tach strip (mobile) ---------- */
+.strip{position:fixed;top:72px;left:0;right:0;z-index:39;height:34px;display:none;align-items:center;gap:12px;padding:0 18px;background:rgba(20,24,28,.94);border-bottom:1px solid var(--line);
+  transform:translateY(-100%);opacity:0;transition:transform .35s ease,opacity .35s ease;font-family:var(--cond);font-weight:600;font-size:.95rem;letter-spacing:.04em}
+.strip.show{transform:none;opacity:1}
+.strip .bar{flex:1;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#2A3138 0 6px,#20262c 6px 8px);overflow:hidden;position:relative}
+.strip .bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(.1);background:linear-gradient(90deg,var(--amber),var(--orange) 75%,var(--red))}
+.strip b{color:var(--orange);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.strip .g{min-width:44px;color:var(--muted)}
+.strip .g strong{color:var(--text)}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);grid-template-areas:"hero gauge" "rest gauge";column-gap:clamp(24px,4vw,64px);max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.hero{grid-area:hero;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px}
+.rest{grid-area:rest}
+aside.g-col{grid-column:2;grid-row:1 / span 3;position:relative}
+.g-sticky{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center}
+
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.kicker::before{content:"";width:22px;height:2px;background:var(--orange)}
+h1{font-family:var(--cond);font-weight:700;font-size:clamp(3.1rem,6.6vw,5.6rem);line-height:.95;letter-spacing:-.005em;margin:18px 0 22px}
+h1 em{font-style:normal;color:var(--orange)}
+.hero p.lead{color:#B9BDC0;font-size:1.12rem;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;gap:0;margin-top:48px;border-top:1px solid var(--line);max-width:560px}
+.facts div{flex:1;padding:18px 18px 0 0}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts strong{display:block;font-family:var(--cond);font-weight:700;font-size:2.1rem;line-height:1}
+.facts span{font-size:.9rem;color:var(--muted)}
+
+/* ---------- Gauge ---------- */
+.gauge{position:relative;width:min(100%,520px);aspect-ratio:1}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gauge canvas{position:absolute;inset:-12%;width:124%;height:124%;pointer-events:none}
+.tick{stroke:#5B636B}
+.tick.maj{stroke:#C9CCCF}
+.tick.red{stroke:var(--red)}
+.num{font-family:var(--cond);font-weight:700;font-size:26px;fill:#C9CCCF;text-anchor:middle;dominant-baseline:central}
+.num.red{fill:var(--red)}
+.rpm{font-family:var(--cond);font-weight:700;font-size:44px;fill:var(--text);text-anchor:middle;font-variant-numeric:tabular-nums}
+.unit{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.2em;fill:var(--muted);text-anchor:middle}
+.gear{font-family:var(--cond);font-weight:700;font-size:40px;fill:var(--amber);text-anchor:middle;dominant-baseline:central}
+.led{transition:fill .12s}
+.g-caption{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:.82rem;color:var(--muted);letter-spacing:.06em}
+
+/* ---------- Sections ---------- */
+section.blk{padding:90px 0}
+h2{font-family:var(--cond);font-weight:700;font-size:clamp(2.3rem,4.4vw,3.4rem);line-height:1;margin:14px 0 14px}
+.sub{color:var(--muted);max-width:520px}
+.svc{margin-top:34px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 20px;padding:20px 14px;border-bottom:1px solid var(--line);position:relative;transition:background .25s}
+.row::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:2px;background:var(--orange);transform:scaleY(0);transition:transform .25s}
+.row:hover{background:linear-gradient(90deg,rgba(255,106,26,.08),transparent 70%)}
+.row:hover::before{transform:scaleY(1)}
+.row h3{font-family:var(--cond);font-weight:600;font-size:1.55rem;line-height:1.1;letter-spacing:.01em}
+.row p{color:var(--muted);font-size:.95rem;margin-top:3px}
+.row .dur{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.82rem;color:#B9BDC0}
+.row .dur svg{width:14px;height:14px;color:var(--amber)}
+.chip{justify-self:end;font-family:var(--cond);font-weight:700;font-size:1.3rem;padding:6px 14px;border-radius:8px;background:rgba(255,106,26,.12);color:var(--orange);border:1px solid rgba(255,106,26,.35);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip small{font-family:var(--sans);font-weight:500;font-size:.72rem;color:#D9A47F;margin-right:4px}
+.fine{margin-top:14px;font-size:.85rem;color:var(--muted)}
+
+.why{display:grid;gap:14px;margin-top:34px}
+.why article{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.why .ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:#0F1215;border:1px solid var(--line);color:var(--amber)}
+.why .ic svg{width:26px;height:26px}
+.why h3{font-family:var(--cond);font-weight:600;font-size:1.4rem;line-height:1.15}
+.why p{color:var(--muted);font-size:.95rem;margin-top:4px}
+
+.book{padding:34px;border-radius:18px;border:1px solid var(--line);margin-top:34px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(135deg,rgba(255,106,26,.14),transparent 45%),
+    repeating-linear-gradient(-45deg,rgba(255,176,32,.05) 0 14px,transparent 14px 28px),
+    var(--panel)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.field input,.field select{min-height:50px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#0E1114;transition:border-color .2s,box-shadow .2s;color-scheme:dark}
+.field input:focus,.field select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,26,.22)}
+.field.err input,.field.err select{border-color:var(--red)}
+.field .msg{font-size:.82rem;color:#FF8A7F;min-height:1.1em}
+.book-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.info{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;color:#B9BDC0}
+.info span{display:inline-flex;align-items:center;gap:8px}
+.info svg{width:16px;height:16px;color:var(--amber)}
+footer{grid-column:1;padding:40px 0 110px;border-top:1px solid var(--line);margin-top:40px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.ribbon{position:fixed;right:14px;bottom:14px;z-index:50;font-size:12px;font-family:var(--sans);font-weight:500;background:#ECE8E1;color:#111;padding:8px 14px;border-radius:999px;box-shadow:0 8px 24px -8px rgba(0,0,0,.6)}
+.ribbon:hover{background:var(--amber)}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .strip{display:flex}
+  .layout{display:block;overflow-x:clip}
+  .g-sticky{overflow:hidden}
+  .hero{min-height:0;padding:118px 0 10px}
+  .g-sticky{position:relative;top:0;height:auto;padding:24px 0 10px}
+  .gauge{width:min(100%,340px)}
+  .g-caption{bottom:-30px}
+  .g-sticky{padding-bottom:40px}
+  section.blk{padding:70px 0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .facts strong{font-size:1.7rem}
+  .facts div{padding-right:10px}
+  .facts div+div{padding-left:12px}
+  .row{grid-template-columns:1fr;padding:18px 6px}
+  .chip{justify-self:start}
+  .fgrid{grid-template-columns:1fr}
+  .book{padding:22px}
+  .nav .btn.sm span{display:none}
+  .nav .btn.sm{padding:0 14px}
+  .ribbon{right:10px;bottom:10px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#atas" aria-label="Torsi Garage, ke atas">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#FF6A1A" stroke-width="2.4"><path id="cog" d=""/></g><path d="M13 14h14M20 14v14" stroke="#ECE8E1" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>
+    <span>TORSI<em>.</em>GARAGE</span>
+  </a>
+  <nav aria-label="Utama"><ul>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#kenapa">Kenapa kami</a></li>
+    <li><a href="#booking">Booking</a></li>
+  </ul></nav>
+  <a class="btn sm" href="#booking" aria-label="Booking servis"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg><span>Booking servis</span></a>
+</header>
+
+<div class="strip" id="strip" aria-hidden="true">
+  <span class="g">G <strong id="sGear">N</strong></span>
+  <span class="bar"><i id="sBar"></i></span>
+  <b id="sRpm">1.2k</b>
+</div>
+
+<main class="layout" id="atas">
+  <section class="hero" aria-labelledby="judul">
+    <p class="kicker rv">Bengkel motor · Medan Sunggal</p>
+    <h1 id="judul" class="rv">Mesin sehat,<br>tarikan kembali <em>enteng.</em></h1>
+    <p class="lead rv">Servis rutin sampai tune-up injeksi dikerjakan mekanik yang menjelaskan dulu sebelum membongkar. Harga ditulis di depan, suku cadang lama dikembalikan ke Anda.</p>
+    <div class="cta rv">
+      <a class="btn" href="#booking">Booking servis
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+      <a class="btn ghost" href="#layanan">Lihat daftar harga</a>
+    </div>
+    <div class="facts rv">
+      <div><strong>12 thn</strong><span>melayani Medan</span></div>
+      <div><strong>6 lift</strong><span>antre lebih singkat</span></div>
+      <div><strong>7 hari</strong><span>garansi servis</span></div>
+    </div>
+  </section>
+
+  <aside class="g-col">
+    <div class="g-sticky">
+      <div class="gauge" id="gauge">
+        <svg viewBox="0 0 400 400" id="tach" role="img" aria-label="Takometer: putaran mesin 1.200 rpm, netral">
+          <defs>
+            <radialGradient id="face" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1B2026"/><stop offset=".75" stop-color="#101316"/><stop offset="1" stop-color="#0A0C0E"/></radialGradient>
+            <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A525A"/><stop offset=".5" stop-color="#1C2126"/><stop offset="1" stop-color="#3A4148"/></linearGradient>
+            <linearGradient id="prog" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB020"/><stop offset=".7" stop-color="#FF6A1A"/><stop offset="1" stop-color="#E5372B"/></linearGradient>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".7"/></filter>
+          </defs>
+          <circle cx="200" cy="200" r="196" fill="url(#bezel)"/>
+          <circle cx="200" cy="200" r="186" fill="url(#face)" stroke="#000" stroke-width="2"/>
+          <path id="trackArc" fill="none" stroke="#20262C" stroke-width="10"/>
+          <path id="redArc" fill="none" stroke="#E5372B" stroke-width="10" opacity=".85"/>
+          <path id="progArc" fill="none" stroke="url(#prog)" stroke-width="10" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" filter="url(#glow)"/>
+          <g id="ticks"></g>
+          <g id="nums"></g>
+          <g id="leds"></g>
+          <text class="unit" x="200" y="148">×1000 R/MIN</text>
+          <text class="rpm" x="200" y="338" id="rpmText">1.200</text>
+          <text class="unit" x="200" y="358">RPM</text>
+          <rect x="177" y="240" width="46" height="42" rx="8" fill="#0A0C0E" stroke="#2A3138"/>
+          <text class="gear" x="200" y="262" id="gearText">N</text>
+          <g id="needle" filter="url(#shadow)">
+            <path d="M200 52 L205 200 L200 226 L195 200 Z" fill="#FF6A1A"/>
+            <path d="M200 52 L200 226" stroke="#FFD0B0" stroke-width="1" opacity=".6"/>
+          </g>
+          <circle cx="200" cy="200" r="20" fill="#1E242A" stroke="#3A4148" stroke-width="2"/>
+          <circle cx="200" cy="200" r="7" fill="#0B0D0F"/>
+        </svg>
+        <canvas id="sparks" aria-hidden="true"></canvas>
+        <p class="g-caption">Gulir untuk menaikkan putaran</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="rest">
+    <section class="blk" id="layanan" aria-labelledby="h-layanan">
+      <p class="kicker rv">Layanan &amp; harga</p>
+      <h2 id="h-layanan" class="rv">Harga jasa, ditulis di depan.</h2>
+      <p class="sub rv">Belum termasuk suku cadang. Kami kabari dulu kalau ada temuan lain, tidak ada pekerjaan tambahan tanpa persetujuan Anda.</p>
+      <div class="svc" id="svc"></div>
+      <p class="fine rv">Harga contoh untuk motor bebek dan matik ≤150 cc. Motor sport dan moge mengikuti pemeriksaan.</p>
+    </section>
+
+    <section class="blk" id="kenapa" aria-labelledby="h-kenapa">
+      <p class="kicker rv">Kenapa kami</p>
+      <h2 id="h-kenapa" class="rv">Dikerjakan rapi, dijelaskan jujur.</h2>
+      <div class="why">
+        <article class="rv"><div class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="13" cy="10" r="6"/><path d="M9 15l-2 8 6-3 6 3-2-8"/></svg></div>
+          <div><h3>Mekanik bersertifikat</h3><p>Setiap mekanik kepala sudah lulus pelatihan injeksi dan kelistrikan, bukan sekadar hafal bongkar pasang.</p></div></article>
+        <article class="rv"><div class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M10 9h6M10 13h6"/></svg></div>
+          <div><h3>Suku cadang asli, ada nota</h3><p>Setiap komponen tercatat di nota beserta kode partnya. Barang lama dimasukkan ke kantong dan diserahkan ke Anda.</p></div></article>
+        <article class="rv"><div class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 3l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V6z"/><path d="M9 13l3 3 5-6"/></svg></div>
+          <div><h3>Garansi servis 7 hari</h3><p>Ada keluhan yang sama dalam seminggu? Bawa kembali, kami periksa ulang tanpa biaya jasa.</p></div></article>
+      </div>
+    </section>
+
+    <section class="blk" id="booking" aria-labelledby="h-booking">
+      <p class="kicker rv">Booking</p>
+      <h2 id="h-booking" class="rv">Pesan jam servis, datang tanpa antre.</h2>
+      <p class="sub rv">Isi singkat di bawah. Formulir membuka WhatsApp dengan pesan yang sudah tersusun, tinggal kirim.</p>
+      <form class="book rv" id="form" novalidate>
+        <div class="fgrid">
+          <div class="field" id="f-nama"><label for="nama">Nama</label><input id="nama" autocomplete="name" maxlength="50"><span class="msg" aria-live="polite"></span></div>
+          <div class="field" id="f-motor"><label for="motor">Tipe motor</label><input id="motor" placeholder="mis. Vario 125 2021" maxlength="50"><span class="msg" aria-live="polite"></span></div>
+          <div class="field" id="f-lay"><label for="lay">Layanan</label><select id="lay"></select><span class="msg" aria-live="polite"></span></div>
+          <div class="field" id="f-tgl"><label for="tgl">Tanggal datang</label><input id="tgl" type="date"><span class="msg" aria-live="polite"></span></div>
+        </div>
+        <div class="book-foot">
+          <div class="info">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 15s-5-4.3-5-8.5a5 5 0 0 1 10 0C13 10.7 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Jl. Piston Raya No. 8, Medan Sunggal</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>Senin–Sabtu 08.00–18.00</span>
+          </div>
+          <button class="btn" type="submit"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 0 0-6.9 12l-1 3.8 3.9-1A8 8 0 1 0 10 2zm4.4 11.2c-.2.5-1.1 1-1.6 1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.4-.5-2.4-1-4-3.5-4.1-3.6-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.1.1.3 0 .4l-.3.5-.4.4c-.1.1-.3.3-.1.5.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3.1.1.1.6-.1 1.2z"/></svg>Kirim via WhatsApp</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <span>© 2027 Torsi Garage · merek fiktif untuk keperluan demo</span>
+    <span>WhatsApp 0811-0000-8080</span>
+  </footer>
+</main>
+
+<a class="ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+
+/* ---- logo cog ---- */
+(()=>{let d='';const n=8;for(let i=0;i<n*2;i++){const a=i*Math.PI/n,r=i%2?15:18.5;const a1=a-.17,a2=a+.17;
+  d+=(i?'L':'M')+(20+r*Math.sin(a1)).toFixed(2)+' '+(20-r*Math.cos(a1)).toFixed(2)+'L'+(20+r*Math.sin(a2)).toFixed(2)+' '+(20-r*Math.cos(a2)).toFixed(2)}
+  $('#cog').setAttribute('d',d+'Z')})();
+
+/* ---- data layanan ---- */
+const SVC=[
+  ['Servis ringan','Setel karburator/throttle body, rantai, rem, cek busi dan filter udara.','45 menit','','85rb'],
+  ['Servis besar','Bongkar CVT atau kopling, bersihkan ruang bakar, ganti komponen aus sesuai temuan.','3–4 jam','','250rb'],
+  ['Ganti oli','Oli mesin sesuai spesifikasi pabrikan, termasuk cek kebocoran.','15 menit','mulai','55rb'],
+  ['Tune-up injeksi','Bersihkan injektor, reset ECU, cek sensor dan tekanan bahan bakar.','1,5 jam','','150rb'],
+  ['Ganti kampas rem','Depan atau belakang, termasuk bersihkan kaliper dan cek minyak rem.','30 menit','','60rb'],
+  ['Cek kelistrikan','Aki, pengisian, lampu, starter, dan kabel bodi dengan multimeter.','40 menit','','40rb']
+];
+const svc=$('#svc'),sel=$('#lay');
+const clock='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.3"/></svg>';
+SVC.forEach(s=>{
+  const r=document.createElement('div');r.className='row rv';
+  r.innerHTML='<div><h3></h3><p></p><span class="dur">'+clock+'<span></span></span></div><span class="chip">'+(s[3]?'<small>'+s[3]+'</small>':'')+'Rp'+s[4]+'</span>';
+  r.querySelector('h3').textContent=s[0];r.querySelector('p').textContent=s[1];r.querySelector('.dur span').textContent=s[2];
+  svc.append(r);
+  sel.append(new Option(s[0]+' — Rp'+s[4],s[0]));
+});
+
+/* ---- takometer ---- */
+const CX=200,CY=200,MAX=12;
+const ang=r=>-135+r/MAX*270;
+const pt=(a,r)=>{const t=a*Math.PI/180;return[CX+r*Math.sin(t),CY-r*Math.cos(t)]};
+const arc=(r0,r1,R)=>{const a=pt(ang(r0),R),b=pt(ang(r1),R);const large=(ang(r1)-ang(r0))>180?1:0;return`M${a[0].toFixed(2)} ${a[1].toFixed(2)}A${R} ${R} 0 ${large} 1 ${b[0].toFixed(2)} ${b[1].toFixed(2)}`};
+$('#trackArc').setAttribute('d',arc(0,12,172));
+$('#redArc').setAttribute('d',arc(10,12,172));
+$('#progArc').setAttribute('d',arc(0,12,172));
+const ticks=$('#ticks'),nums=$('#nums');
+for(let i=0;i<=MAX*2;i++){
+  const v=i/2,maj=i%2===0,a=ang(v),p1=pt(a,maj?158:162),p2=pt(a,maj?140:150);
+  ticks.append(el('line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],class:'tick'+(maj?' maj':'')+(v>=10?' red':''),'stroke-width':maj?3.5:2,'stroke-linecap':'round'}));
+  if(maj){const p=pt(a,118);const t=el('text',{x:p[0],y:p[1],class:'num'+(v>=10?' red':'')});t.textContent=v;nums.append(t)}
+}
+const leds=$('#leds'),ledEls=[];
+for(let i=0;i<5;i++){const c=el('circle',{cx:200+(i-2)*20,cy:114,r:5.5,fill:'#22282E',class:'led'});leds.append(c);ledEls.push(c)}
+const LEDC=['#3FCB6B','#3FCB6B','#FFB020','#FFB020','#E5372B'];
+
+const needle=$('#needle'),prog=$('#progArc'),rpmText=$('#rpmText'),gearText=$('#gearText'),tach=$('#tach');
+const sGear=$('#sGear'),sBar=$('#sBar'),sRpm=$('#sRpm'),strip=$('#strip');
+const IDLE=1.2,TOP=11.6;
+let cur=reduce?IDLE:0,target=IDLE,sweepT0=null,lastLabel=0,lastAria='';
+const fmt=v=>Math.round(v*1000/50)*50;
+function progress(){const h=document.documentElement.scrollHeight-innerHeight;return h>0?Math.min(1,Math.max(0,scrollY/h)):0}
+function gearFor(p){return p<0.04?'N':String(Math.min(6,1+Math.floor((p-0.04)/0.96*6)))}
+
+/* ---- percikan ---- */
+const cv=$('#sparks'),ctx=cv.getContext('2d');let parts=[],CW=0,CH=0,dpr=1;
+function size(){const b=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);CW=b.width;CH=b.height;cv.width=CW*dpr;cv.height=CH*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+function emit(n,a){
+  // tip position in canvas coords (canvas spans 124% of gauge, offset 12%)
+  const G=CW/1.24,s=G/400; // ukuran gauge (px) dan px per unit SVG
+  const tip=pt(a,148),gx=G*.12,gy=G*.12;
+  const x=gx+tip[0]*s,y=gy+tip[1]*s;
+  const t=a*Math.PI/180;
+  for(let i=0;i<n&&parts.length<160;i++){
+    // throw sparks roughly tangential (direction of needle travel) plus outward
+    const dir=t+Math.PI/2+(Math.random()-.5)*1.1;
+    const sp=2+Math.random()*4.5;
+    parts.push({x,y,vx:Math.sin(dir)*sp*.7+Math.sin(t)*1.2,vy:-Math.cos(dir)*sp*.7-Math.cos(t)*1.2-1,life:1,dec:.018+Math.random()*.03,h:28+Math.random()*20})
+  }
+}
+function drawSparks(){
+  ctx.clearRect(0,0,CW,CH);
+  ctx.globalCompositeOperation='lighter';
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];p.vy+=.16;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.life-=p.dec;
+    if(p.life<=0||p.y>CH){parts.splice(i,1);continue}
+    ctx.strokeStyle=`hsla(${p.h},100%,${55+p.life*25}%,${p.life})`;
+    ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*2.2,p.y-p.vy*2.2);ctx.stroke();
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+
+/* ---- loop ---- */
+let raf=0,stripOn=false;
+const gaugeEl=$('#gauge');
+const mq=matchMedia('(max-width:900px)');
+function frame(now){
+  const p=progress();
+  target=IDLE+p*(TOP-IDLE);
+  if(!reduce&&sweepT0===null)sweepT0=now;
+  let shown;
+  if(!reduce&&now-sweepT0<1400){
+    const t=(now-sweepT0)/1400;
+    shown=t<.5?MAX*(1-Math.pow(1-t*2,3)):MAX-(MAX-target)*(1-Math.pow(1-(t-.5)*2,2));
+    cur=shown;
+  }else{
+    if(reduce)cur=target;else cur+=(target-cur)*.1;
+    shown=cur+(!reduce&&cur<2.2?Math.sin(now/37)*.03+Math.sin(now/91)*.015:0);
+  }
+  const a=ang(shown);
+  needle.setAttribute('transform',`rotate(${a.toFixed(2)} 200 200)`);
+  prog.setAttribute('stroke-dashoffset',(1-shown/MAX).toFixed(4));
+  const gear=(!reduce&&now-sweepT0<1400)?'N':gearFor(p);
+  if(now-lastLabel>70){
+    lastLabel=now;
+    const v=fmt(Math.max(0,shown));
+    rpmText.textContent=v.toLocaleString('id-ID');
+    gearText.textContent=gear;
+    sGear.textContent=gear;sRpm.textContent=(v/1000).toFixed(1).replace('.',',')+'k';
+  }
+  sBar.style.transform=`scaleX(${(shown/MAX).toFixed(3)})`;
+  ledEls.forEach((l,i)=>{const th=8+i*.5;let on=shown>=th;if(shown>=10&&Math.floor(now/90)%2)on=false;l.setAttribute('fill',on?LEDC[i]:'#22282E')});
+  if(!reduce&&shown>6&&now-sweepT0>1400){const rate=(shown-6)/(MAX-6)*4.2;const n=Math.floor(rate)+(Math.random()<rate%1?1:0);if(n)emit(n,a)}
+  if(!reduce)drawSparks();
+  raf=requestAnimationFrame(frame);
+}
+raf=requestAnimationFrame(frame);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(frame)});
+
+/* aria label diperbarui tiap 1 dtk bila berubah */
+setInterval(()=>{const v=fmt(cur),g=gearFor(progress());const s=`Takometer: putaran mesin ${v.toLocaleString('id-ID')} rpm, ${g==='N'?'netral':'gigi '+g}`;if(s!==lastAria){lastAria=s;tach.setAttribute('aria-label',s)}},1000);
+
+/* strip mini muncul ketika takometer keluar layar (mobile) */
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([e])=>{strip.classList.toggle('show',!e.isIntersecting&&mq.matches)},{rootMargin:'-80px 0px 0px 0px'}).observe(gaugeEl);
+}
+
+/* ---- reveal ---- */
+const rvs=[...document.querySelectorAll('.rv')];
+if(reduce||!('IntersectionObserver' in window))rvs.forEach(e=>e.classList.add('in'));
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sib=[...e.target.parentElement.children].filter(c=>c.classList.contains('rv'));e.target.style.transitionDelay=Math.min(sib.indexOf(e.target),6)*70+'ms';e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});rvs.forEach(e=>io.observe(e))}
+
+/* ---- booking ---- */
+const tgl=$('#tgl');const today=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+tgl.min=iso(today);
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f={nama:$('#nama').value.trim(),motor:$('#motor').value.trim(),lay:sel.value,tgl:tgl.value};
+  const chk=[['#f-nama',f.nama.length>=2,'Isi nama Anda.'],['#f-motor',f.motor.length>=3,'Tulis tipe dan tahun motor.'],['#f-tgl',!!f.tgl&&f.tgl>=tgl.min,'Pilih tanggal mulai hari ini.']];
+  let first=null;
+  chk.forEach(([id,ok,msg])=>{const w=$(id);w.classList.toggle('err',!ok);w.querySelector('.msg').textContent=ok?'':msg;if(!ok&&!first)first=w.querySelector('input,select')});
+  if(first){first.focus();return}
+  const d=new Date(f.tgl+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const txt=`Halo Torsi Garage, saya mau booking servis.\n\nNama: ${f.nama}\nMotor: ${f.motor}\nLayanan: ${f.lay}\nTanggal: ${d}\n\nTerima kasih.`;
+  window.open('https://wa.me/628110008080?text='+encodeURIComponent(txt),'_blank','noopener');
+});
+})();
+</script>
+</body>
+</html>

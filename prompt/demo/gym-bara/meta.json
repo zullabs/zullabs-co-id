@@ -1,0 +1,11 @@
+{
+  "slug": "gym-bara",
+  "judul": "Bara Klub Kebugaran",
+  "tipe": "landing",
+  "industri": "Olahraga",
+  "nada": "gelap",
+  "harga": "premium",
+  "ringkas": "Landing gym tipografi kinetik: jadwal kelas berfilter dengan slot tersisa, kalkulator BMI & kalori, pass coba.",
+  "efek": ["wordmark lebar-variabel ikut kursor", "partikel bara kanvas", "marquee mengikuti kecepatan gulir", "jadwal berfilter + slot tersisa", "kalkulator BMI berjarum", "pass digital terbit"],
+  "baru": true
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "keripik-pedas",
+  "judul": "Kriuak Uni",
+  "tipe": "hero",
+  "industri": "Makanan & Minuman",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Hero UMKM keripik balado: keping SVG memantul berpegas, buyar saat di-hover, level pedas mengubah palet.",
+  "efek": ["fisika pegas", "hover menyebar", "palet dinamis", "marquee", "teks melingkar"],
+  "baru": true
+}

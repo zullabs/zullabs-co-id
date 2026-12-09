@@ -1,0 +1,6 @@
+
+# Prompt premium dijual di Lynk — jangan pernah masuk repo publik
+prompt/_premium/
+
+# Sumber thumbnail resolusi penuh (situs memakai thumb.webp)
+prompt/demo/*/thumb.png

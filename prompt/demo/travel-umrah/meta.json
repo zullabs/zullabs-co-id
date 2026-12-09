@@ -1,0 +1,11 @@
+{
+  "slug": "travel-umrah",
+  "judul": "Nur Safar Umrah",
+  "tipe": "landing",
+  "industri": "Wisata & Hospitality",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Landing biro umrah yang tenang: tab jadwal dengan bilah sisa kursi, garis waktu yang tergambar saat digulir.",
+  "efek": ["pola geometris tergambar sendiri", "tab jadwal + bilah kursi beranimasi", "garis waktu mengikuti guliran", "akordeon tanya jawab"],
+  "baru": true
+}

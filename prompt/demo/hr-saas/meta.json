@@ -1,0 +1,11 @@
+{
+  "slug": "hr-saas",
+  "judul": "Laras HR — Penggajian UMKM",
+  "tipe": "landing",
+  "industri": "SaaS",
+  "nada": "terang",
+  "harga": "premium",
+  "ringkas": "Landing SaaS HR & penggajian: tur produk sticky tiga layar, hub integrasi, kalkulator harga per karyawan.",
+  "efek": ["tur produk sticky saat gulir", "kalkulator harga per karyawan", "hub integrasi beranimasi", "notifikasi bergiliran", "FAQ akordeon halus"],
+  "baru": true
+}

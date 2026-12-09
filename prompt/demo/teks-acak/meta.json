@@ -1,0 +1,11 @@
+{
+  "slug": "teks-acak",
+  "judul": "Teks Acak Lorong Kata",
+  "tipe": "komponen",
+  "industri": "Umum",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Judul yang teracak lalu terpecahkan saat terlihat & hover, huruf muncul bertahap, dan mesin ketik berkursor.",
+  "efek": ["acak/dekode teks", "huruf bertahap", "mesin ketik"],
+  "baru": true
+}

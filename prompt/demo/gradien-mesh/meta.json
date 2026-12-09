@@ -1,0 +1,11 @@
+{
+  "slug": "gradien-mesh",
+  "judul": "Gradien Mesh Arunika",
+  "tipe": "komponen",
+  "industri": "Umum",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Latar gradien mesh hidup dari shader WebGL + fallback CSS, empat palet yang berganti mulus, dan grain halus.",
+  "efek": ["shader WebGL", "gradien mesh", "ganti palet", "grain"],
+  "baru": true
+}

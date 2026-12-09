@@ -1,0 +1,11 @@
+{
+  "slug": "emas-digital",
+  "judul": "Lantak",
+  "tipe": "hero",
+  "industri": "Fintech",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Hero tabungan emas: koin 3D ikut kursor, grafik harga berdetak live, kalkulator gram dari setoran harian.",
+  "efek": ["koin 3D CSS", "grafik harga live SVG", "kalkulator interaktif", "kemiringan ikuti kursor"],
+  "baru": true
+}

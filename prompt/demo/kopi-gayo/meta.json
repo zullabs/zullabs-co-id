@@ -1,0 +1,11 @@
+{
+  "slug": "kopi-gayo",
+  "judul": "Dataran Tinggi Roastery",
+  "tipe": "hero",
+  "industri": "Makanan & Minuman",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Hero roastery kopi Gayo: biji kopi canvas jatuh berlapis kedalaman dengan parallax gulir dan judul serif.",
+  "efek": ["parallax scroll", "partikel canvas", "rotasi 3D semu", "hitung naik angka"],
+  "baru": true
+}

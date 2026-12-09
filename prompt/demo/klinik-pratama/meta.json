@@ -1,0 +1,11 @@
+{
+  "slug": "klinik-pratama",
+  "judul": "Klinik Pratama Kenari",
+  "tipe": "situs",
+  "industri": "Kesehatan",
+  "nada": "terang",
+  "harga": "premium",
+  "ringkas": "Situs klinik pratama: papan antrean langsung, cari dokter per poli & hari, booking 5 langkah bernomor antrean.",
+  "efek": ["papan antrean flip", "garis EKG beranimasi", "filter dokter beranimasi", "alur booking bertahap", "tiket antrean tercetak"],
+  "baru": true
+}

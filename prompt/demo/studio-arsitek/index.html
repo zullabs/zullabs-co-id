@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Rangka — Demo Prompt Zul Labs</title>
+<meta name="description" content="Studio Rangka, studio arsitektur fiktif: rumah tropis yang dirakit dari tanahnya ke atas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{
+  --paper:#EEEAE2;--paper2:#E5E0D5;--card:#F6F3ED;--ink:#1B1A17;--dim:#6B665D;--faint:#9A948A;--line:#D3CCBF;
+  --terra:#B4532A;--olive:#5E6B4E;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--terra);color:var(--paper)}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1240px,calc(100% - 64px));margin:0 auto}
+.lbl{font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:18px;height:1px;background:currentColor}
+.serif{font-family:var(--serif);font-weight:400}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,box-shadow .4s}
+.nav.solid{background:rgba(238,234,226,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font:400 26px/1 var(--serif)}
+.brand svg{width:26px;height:26px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px}
+.nav ul a{position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--ink);font-size:14px;font-weight:500;transition:background .3s,color .3s}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.pill svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.pill:hover svg{transform:translate(3px,-3px)}
+
+/* assembly hero */
+#rakit{position:relative;height:420vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas,.stage .fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb{display:none!important;align-items:center;justify-content:center}
+.fb.on{display:flex!important}
+.fb svg{width:min(760px,92%);height:auto;overflow:visible}
+.ov{position:absolute;inset:0;pointer-events:none}
+.intro{position:absolute;left:0;right:0;top:118px}
+.intro h1{font:400 clamp(3.2rem,8.6vw,8.4rem)/.9 var(--serif);letter-spacing:-.02em;max-width:11ch}
+.intro h1 em{color:var(--terra)}
+.intro h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.intro h1 .w>span{display:inline-block;transform:translateY(105%);animation:up 1.1s var(--ease) forwards}
+@keyframes up{to{transform:none}}
+.intro p{margin-top:22px;max-width:360px;color:var(--dim);font-size:15px;opacity:0;animation:fade 1s .9s forwards}
+@keyframes fade{to{opacity:1}}
+.hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:var(--dim);letter-spacing:.06em;transition:opacity .4s}
+.hint i{width:1px;height:42px;background:linear-gradient(var(--ink) 50%,transparent 50%);background-size:1px 200%;animation:drip 1.8s linear infinite}
+@keyframes drip{from{background-position:0 100%}to{background-position:0 -100%}}
+.cap{position:absolute;left:max(32px,calc((100% - 1240px)/2));bottom:46px;width:min(420px,calc(100% - 64px))}
+.cap .n{font:400 88px/.8 var(--serif);color:var(--terra);display:block;height:72px;overflow:hidden}
+.cap .n span,.cap h3,.cap p{display:block;transition:transform .6s var(--ease),opacity .5s}
+.cap h3{font:500 20px/1.2 var(--sans);margin-top:14px;letter-spacing:-.01em}
+.cap p{color:var(--dim);font-size:15px;margin-top:8px;min-height:3.2em}
+.cap.swap .n span{transform:translateY(100%)}
+.cap.swap h3,.cap.swap p{opacity:0;transform:translateY(10px)}
+.cap,.rail,.meta{opacity:0;transition:opacity .6s}
+.show .cap,.show .rail,.show .meta{opacity:1}
+.rail{position:absolute;right:max(32px,calc((100% - 1240px)/2));top:50%;transform:translateY(-50%);list-style:none;display:flex;flex-direction:column;gap:18px;font-size:13px;text-align:right}
+.rail li{display:flex;align-items:center;justify-content:flex-end;gap:12px;color:var(--faint);transition:color .4s}
+.rail li i{width:22px;height:1px;background:currentColor;transition:width .5s var(--ease)}
+.rail li.on{color:var(--ink)}
+.rail li.on i{width:46px;background:var(--terra)}
+.rail li.done{color:var(--dim)}
+.meta{position:absolute;right:max(32px,calc((100% - 1240px)/2));bottom:46px;font-size:13px;color:var(--dim);text-align:right;line-height:1.7}
+.meta b{color:var(--ink);font-weight:500}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--terra);transform-origin:left;transform:scaleX(0)}
+
+/* statement */
+section{position:relative}
+.pad{padding:clamp(100px,13vw,180px) 0}
+.state{display:grid;grid-template-columns:1fr 2.2fr;gap:60px;align-items:start}
+.state p.big{font:400 clamp(1.9rem,3.6vw,3.3rem)/1.12 var(--serif);letter-spacing:-.01em}
+.state p.big em{color:var(--terra)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px;border-top:1px solid var(--line);padding-top:28px}
+.stats b{display:block;font:400 clamp(3rem,6vw,5rem)/1 var(--serif)}
+.stats span{color:var(--dim);font-size:14px}
+
+/* index */
+.idx-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px}
+.idx-head h2,.h2{font:400 clamp(2.6rem,6vw,5.4rem)/.95 var(--serif);letter-spacing:-.015em}
+.idx-head p{max-width:330px;color:var(--dim);font-size:15px}
+.filters{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.filters button{height:36px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;font-size:13px;cursor:pointer;transition:all .3s}
+.filters button.on,.filters button:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.rows{list-style:none;border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:60px 2.4fr 1.3fr 1fr 70px;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:opacity .4s,padding .5s var(--ease)}
+.row .no{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.row h3{font:400 clamp(1.6rem,2.8vw,2.5rem)/1 var(--serif);transition:transform .5s var(--ease),color .3s}
+.row .c{font-size:14px;color:var(--dim)}
+.row .y{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.row .th{display:none}
+.rows:hover .row{opacity:.35}
+.rows .row:hover{opacity:1}
+.row:hover h3{transform:translateX(14px);color:var(--terra)}
+.row.hid{display:none}
+.prev{position:fixed;left:0;top:0;width:340px;height:250px;pointer-events:none;z-index:30;border-radius:6px;overflow:hidden;clip-path:inset(50% 50% 50% 50% round 6px);transition:clip-path .55s var(--ease);box-shadow:0 30px 60px -25px rgba(27,26,23,.45)}
+.prev.on{clip-path:inset(0 0 0 0 round 6px)}
+.prev svg{width:100%;height:100%;display:block}
+.prev .tag{position:absolute;left:12px;bottom:12px;background:var(--paper);font-size:12px;padding:5px 10px;border-radius:99px}
+
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.prin article{padding:34px 34px 40px 0;border-right:1px solid var(--line)}
+.prin article+article{padding-left:34px}
+.prin article:last-child{border-right:0}
+.prin svg{width:64px;height:64px;margin-bottom:34px;stroke:var(--ink);fill:none;stroke-width:1.2}
+.prin svg .t{stroke:var(--terra)}
+.prin h3{font:400 30px/1.05 var(--serif);margin-bottom:12px}
+.prin p{color:var(--dim);font-size:15px}
+.prin .k{font-size:12px;color:var(--faint);margin-bottom:8px;display:block}
+
+/* process */
+.proc{display:grid;grid-template-columns:1fr 1.5fr;gap:70px}
+.proc .sticky{position:sticky;top:120px;align-self:start}
+.proc .sticky p{color:var(--dim);margin-top:22px;max-width:360px}
+.tl{position:relative;padding-left:52px}.tl ol{list-style:none}
+.tl .line{position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl .line i{position:absolute;inset:0;background:var(--terra);transform-origin:top;transform:scaleY(0)}
+.tl li{position:relative;padding-bottom:64px}
+.tl li:last-child{padding-bottom:0}
+.tl li .dot{position:absolute;left:-52px;top:4px;width:23px;height:23px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;transition:border-color .4s}
+.tl li .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .4s,transform .4s var(--ease)}
+.tl li.on .dot{border-color:var(--terra)}
+.tl li.on .dot::after{background:var(--terra);transform:scale(1.3)}
+.tl .wk{font-size:13px;color:var(--dim)}
+.tl h3{font:400 clamp(1.9rem,3vw,2.6rem)/1 var(--serif);margin:6px 0 12px}
+.tl p{color:var(--dim);max-width:520px}
+.tl .del{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tl .del span{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);border-radius:28px 28px 0 0}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:70px}
+.contact .h2 em{color:#E08A5F}
+.contact .lbl{color:#A8A296}
+.contact .info{margin-top:40px;display:grid;gap:22px;font-size:15px;color:#C9C3B7}
+.contact .info b{display:block;color:var(--paper);font-weight:500}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-size:13px;color:#A8A296}
+.f input,.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid #4A463F;padding:10px 0;font-size:17px;color:var(--paper);outline:none;transition:border-color .3s;border-radius:0}
+.f select option{color:var(--ink)}
+.f textarea{resize:vertical;min-height:90px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:#E08A5F}
+fieldset.f{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 16px;border:1px solid #4A463F;border-radius:99px;font-size:14px;color:#D8D2C6;transition:all .3s}
+.chips input:checked+span{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chips input:focus-visible+span{outline:2px solid #E08A5F;outline-offset:2px}
+.send{grid-column:1/-1;justify-self:start;height:56px;padding:0 28px;border-radius:99px;border:0;background:#E08A5F;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:transform .3s var(--ease),background .3s}
+.send:hover{background:var(--paper);transform:translateY(-2px)}
+.send svg{width:16px;height:16px}
+.ok{display:none;grid-column:1/-1;border:1px solid #4A463F;border-radius:18px;padding:34px}
+.ok h3{font:400 40px/1 var(--serif);margin-bottom:10px}
+.ok p{color:#C9C3B7}
+form.done .f,form.done .send{display:none}
+form.done .ok{display:block;animation:fade .6s}
+.err{font-size:12px;color:#E08A5F;min-height:14px}
+
+footer{background:var(--ink);color:#A8A296;padding:40px 0 30px;overflow:hidden}
+.word{font:400 clamp(7rem,27vw,25rem)/.78 var(--serif);color:var(--paper);letter-spacing:-.03em;margin-top:60px;white-space:nowrap}
+.word em{color:#E08A5F}
+.fl{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;border-top:1px solid #34312C;padding-top:22px}
+.fl nav{display:flex;gap:24px}
+.fl a:hover{color:var(--paper)}
+
+[data-rv]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-rv].in{opacity:1;transform:none}
+
+.zl-pita{position:fixed;right:14px;bottom:14px;z-index:99;background:var(--ink);color:var(--paper);font:500 12px/1 var(--sans);padding:9px 13px;border-radius:99px;box-shadow:0 0 0 1px rgba(238,234,226,.22),0 8px 24px -8px rgba(0,0,0,.4);transition:background .3s}
+.zl-pita:hover{background:var(--terra)}
+
+@media (min-width:981px){.fb{justify-content:flex-end;padding-right:3%}.fb svg{width:min(700px,58%)}}
+@media (max-width:980px){
+  .state,.proc,.contact .wrap{grid-template-columns:1fr;gap:40px}
+  .proc .sticky{position:static}
+  .prin{grid-template-columns:1fr}
+  .prin article,.prin article+article{padding:30px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .rail{display:none}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 36px)}
+  .nav ul{display:none}
+  .intro{top:100px}
+  .cap{left:18px;bottom:34px;width:calc(100% - 36px)}
+  .cap .n{font-size:64px;height:52px}
+  .cap p{font-size:14px}
+  .meta{display:none}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .stats span{font-size:12.5px}
+  .idx-head{flex-direction:column;align-items:start}
+  .row{grid-template-columns:64px 1fr auto;gap:14px;padding:18px 0}
+  .row .no,.row .c{display:none}
+  .row .th{display:block;width:64px;height:48px;border-radius:4px;overflow:hidden}
+  .row .th svg{width:100%;height:100%;display:block}
+  .row h3{font-size:1.55rem}
+  .row .ty{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+  .rows:hover .row{opacity:1}
+  .row:hover h3{transform:none}
+  .prev{display:none}
+  form{grid-template-columns:1fr}
+  .zl-pita{font-size:10.5px;padding:8px 11px}
+}
+.row .ty{display:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+  .intro h1 .w>span{transform:none}
+  .intro p{opacity:1}
+  [data-rv]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Studio Rangka, beranda"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23V11L13 3l10 8v12" fill="none" stroke="#1B1A17" stroke-width="1.6"/><path d="M3 15h20M13 3v20" stroke="#B4532A" stroke-width="1.6"/></svg>Rangka</a>
+    <ul><li><a href="#karya">Karya</a></li><li><a href="#prinsip">Prinsip</a></li><li><a href="#proses">Proses</a></li><li><a href="#kontak">Kontak</a></li></ul>
+    <a class="pill" href="#kontak">Mulai proyek <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section id="rakit" aria-label="Rumah Teras Lima dirakit lapis per lapis">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="fb" id="fb" aria-hidden="true"></div>
+    <div class="ov">
+      <div class="intro wrap" id="intro">
+        <h1><span class="w"><span style="animation-delay:.05s">Kami</span></span> <span class="w"><span style="animation-delay:.12s">merancang</span></span> <span class="w"><span style="animation-delay:.19s">rumah</span></span> <span class="w"><span style="animation-delay:.26s"><em>dari</em></span></span> <span class="w"><span style="animation-delay:.33s"><em>tanahnya</em></span></span> <span class="w"><span style="animation-delay:.4s">ke atas.</span></span></h1>
+        <p>Studio arsitektur di Yogyakarta untuk rumah dan ruang publik tropis. Gulir untuk melihat satu rumah kami dirakit, lapis demi lapis.</p>
+      </div>
+      <div class="hint" id="hint"><span>Gulir untuk merakit</span><i></i></div>
+      <div class="cap" id="cap" aria-live="polite"><span class="n"><span id="capN">01</span></span><h3 id="capT">Fondasi</h3><p id="capP"></p></div>
+      <ol class="rail" id="rail"></ol>
+      <div class="meta"><b>Rumah Teras Lima</b><br>Sleman · 2026 · 214 m²</div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="studio">
+  <div class="wrap">
+    <div class="state">
+      <span class="lbl" data-rv>Studio</span>
+      <div>
+        <p class="big" data-rv>Rangka adalah tujuh arsitek dan satu juru gambar yang percaya rumah yang baik <em>dimulai dari iklim</em>, bukan dari gaya. Kami membaca arah matahari, angin, dan hujan sebelum menggambar satu garis pun.</p>
+        <div class="stats">
+          <div data-rv><b data-n="42">0</b><span>bangunan selesai</span></div>
+          <div data-rv><b data-n="11">0</b><span>tahun berpraktik</span></div>
+          <div data-rv><b data-n="9">0</b><span>kota di tiga pulau</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="karya" style="padding-top:0">
+  <div class="wrap">
+    <div class="idx-head">
+      <h2 data-rv>Indeks <em>karya</em></h2>
+      <p data-rv>Pilihan proyek 2023–2026. Arahkan kursor ke judul untuk melihat sekilas.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Saring jenis proyek">
+      <button class="on" data-f="semua">Semua</button><button data-f="Hunian">Hunian</button><button data-f="Komersial">Komersial</button><button data-f="Publik">Publik</button>
+    </div>
+    <ul class="rows" id="rows"></ul>
+  </div>
+  <div class="prev" id="prev" aria-hidden="true"></div>
+</section>
+
+<section class="pad" id="prinsip" style="padding-top:0">
+  <div class="wrap">
+    <span class="lbl" data-rv style="margin-bottom:34px">Tiga prinsip</span>
+    <div class="prin">
+      <article data-rv><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50h52"/><path class="t" d="M10 50a22 22 0 0144 0"/><circle class="t" cx="46" cy="30" r="5"/><path d="M22 50V36h20v14"/></svg><span class="k">01</span><h3>Iklim lebih dulu</h3><p>Orientasi, teritis, dan ventilasi silang dirancang sebelum denah. Rumah kami rata-rata 3 °C lebih sejuk tanpa pendingin udara.</p></article>
+      <article data-rv><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="36"/><path d="M10 26h44M10 38h44M24 14v12M40 26v12M24 38v12"/><path class="t" d="M32 14v36"/></svg><span class="k">02</span><h3>Material jujur</h3><p>Bata, kayu, dan beton dibiarkan tampil apa adanya. Sebisa mungkin dari pemasok dalam radius 100 km dari lahan.</p></article>
+      <article data-rv><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54V26"/><path class="t" d="M32 34c-10 0-16-8-16-18 10 0 16 8 16 18zM32 30c8 0 14-6 14-15-8 0-14 6-14 15z"/><path d="M14 54h36"/></svg><span class="k">03</span><h3>Menua dengan baik</h3><p>Kami merancang untuk tahun kedua puluh, bukan hari serah terima: mudah dirawat, mudah ditambah, dan makin hijau seiring waktu.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="proses" style="padding-top:0">
+  <div class="wrap proc">
+    <div class="sticky">
+      <span class="lbl">Proses</span>
+      <h2 class="h2" style="margin-top:22px">Dari obrolan <em>ke kunci pintu</em></h2>
+      <p>Rata-rata 9–14 bulan untuk rumah tinggal. Anda selalu tahu kita sedang di tahap mana dan apa yang harus diputuskan berikutnya.</p>
+    </div>
+    <div class="tl" id="tl">
+      <span class="line"><i id="tlLine"></i></span><ol>
+      <li><span class="dot"></span><span class="wk">Minggu 1–2</span><h3>Mendengar lahan</h3><p>Kunjungan lahan, ukur ulang, catat arah matahari dan angin, lalu obrolan panjang tentang cara keluarga Anda tinggal.</p><div class="del"><span>Studi tapak</span><span>Brief tertulis</span></div></li>
+      <li><span class="dot"></span><span class="wk">Minggu 3–7</span><h3>Sketsa &amp; maket</h3><p>Dua sampai tiga gagasan ruang dalam bentuk sketsa tangan dan maket kayu. Kita pilih satu arah bersama.</p><div class="del"><span>Maket 1:100</span><span>Perkiraan biaya awal</span></div></li>
+      <li><span class="dot"></span><span class="wk">Minggu 8–14</span><h3>Gambar kerja</h3><p>Denah, potongan, detail, dan rencana anggaran biaya yang cukup rinci untuk ditenderkan ke kontraktor.</p><div class="del"><span>120+ lembar gambar</span><span>RAB</span><span>Spesifikasi</span></div></li>
+      <li><span class="dot"></span><span class="wk">Minggu 15–18</span><h3>Izin &amp; tender</h3><p>Kami urus persetujuan bangunan dan membantu membandingkan penawaran tiga kontraktor secara adil.</p><div class="del"><span>Berkas izin</span><span>Analisis penawaran</span></div></li>
+      <li><span class="dot"></span><span class="wk">Bulan 5–14</span><h3>Mendampingi pembangunan</h3><p>Kunjungan lapangan mingguan, laporan foto, dan keputusan cepat saat ada kejutan di lapangan, sampai kunci diserahkan.</p><div class="del"><span>Laporan mingguan</span><span>Daftar cacat</span><span>Serah terima</span></div></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="pad contact" id="kontak">
+  <div class="wrap">
+    <div>
+      <span class="lbl">Kontak</span>
+      <h2 class="h2" style="margin-top:22px">Mari mulai <em>dari tanahnya.</em></h2>
+      <div class="info">
+        <div><b>Studio</b>Jl. Sawo Kecik 12, Yogyakarta</div>
+        <div><b>Surel</b>halo@studiorangka.id</div>
+        <div><b>Jam studio</b>Senin–Jumat, 09.00–17.00 · kunjungan dengan janji</div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="nm">Nama</label><input id="nm" name="nm" autocomplete="name" required><span class="err" id="e-nm"></span></div>
+      <div class="f"><label for="em">Surel</label><input id="em" name="em" type="email" autocomplete="email" required><span class="err" id="e-em"></span></div>
+      <div class="f"><label for="lk">Lokasi lahan</label><input id="lk" name="lk" placeholder="Kota / kabupaten"></div>
+      <div class="f"><label for="ls">Luas lahan</label><select id="ls" name="ls"><option>Di bawah 150 m²</option><option selected>150–300 m²</option><option>300–600 m²</option><option>Di atas 600 m²</option></select></div>
+      <fieldset class="f full"><legend>Jenis proyek</legend><div class="chips">
+        <label><input type="radio" name="jp" value="Rumah baru" checked><span>Rumah baru</span></label>
+        <label><input type="radio" name="jp" value="Renovasi"><span>Renovasi</span></label>
+        <label><input type="radio" name="jp" value="Komersial"><span>Komersial</span></label>
+        <label><input type="radio" name="jp" value="Ruang publik"><span>Ruang publik</span></label>
+      </div></fieldset>
+      <div class="f full"><label for="ps">Ceritakan sedikit tentang rencana Anda</label><textarea id="ps" name="ps"></textarea></div>
+      <button class="send" type="submit">Kirim cerita <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+      <div class="ok" role="status"><h3>Terima kasih, <span id="okNm"></span>.</h3><p>Cerita Anda sudah sampai di meja studio. Kami membalas dalam dua hari kerja dengan beberapa pertanyaan dan jadwal kunjungan lahan.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><span>© 2026 Studio Rangka · Merek fiktif untuk demo</span><nav><a href="#karya">Karya</a><a href="#proses">Proses</a><a href="#kontak">Kontak</a></nav></div>
+    <div class="word" aria-hidden="true">Rang<em>ka</em>.</div>
+  </div>
+</footer>
+
+<a class="zl-pita" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const ease = t => 1 - Math.pow(1 - t, 3);
+
+/* nav */
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 30), {passive:true});
+
+/* reveal + count */
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  const b = e.target.querySelector('[data-n]'); if (b) count(b); }), {threshold:.2});
+$$('[data-rv]').forEach(el => io.observe(el));
+function count(b){ const n = +b.dataset.n; if (RM) { b.textContent = n; return; } const t0 = performance.now();
+  (function f(t){ const k = clamp((t - t0)/1400); b.textContent = Math.round(ease(k)*n); if (k < 1) requestAnimationFrame(f); })(t0); }
+
+/* ---------- house data (meters) ---------- */
+const STAGES = [
+  ['Fondasi','Pelat beton ditinggikan 50 cm dari tanah: lantai tetap kering di musim hujan dan udara mengalir di bawahnya.'],
+  ['Lantai dasar','Dinding masif di sisi barat menahan panas sore; kaca lebar menghadap taman timur dan cahaya pagi.'],
+  ['Pelat','Pelat lantai menjorok 2,4 m menjadi teras teduh, ditopang dua kolom ramping saja.'],
+  ['Lantai atas','Jendela pita setinggi mata dan kisi kayu yang menyaring cahaya sebelum masuk ke kamar.'],
+  ['Atap & taman','Atap miring lima derajat mengalirkan hujan ke taman. Dua pohon peneduh melengkapi rumah.']
+];
+const PIECES = [];
+const B = (s, m, w,h,d, x,y,z, rx=0) => PIECES.push({k:'box', s, m, w,h,d, x,y,z, rx});
+// 0 foundation
+B(0,'conc', 11.2,.5,8.2, 0,.25,0);
+B(0,'conc2', 4.2,.25,2.6, 2.6,.125,5.2);
+for (let i=0;i<3;i++) B(0,'conc2', 1.3,.08,.7, 2.6,.04,7.2+i*1.05);
+// 1 ground floor (y .5 → 3.5)
+B(1,'wall', 10,3,.25, 0,2,-3.375);
+B(1,'wall', .25,3,7, -4.875,2,0);
+B(1,'wall', .25,3,3, 4.875,2,-2);
+B(1,'glass', .08,3,4, 4.875,2,1.5);
+B(1,'wall', 3.5,3,.25, -3.25,2,3.375);
+B(1,'glass', 6.5,3,.08, 1.75,2,3.4);
+[0,1.7,3.4].forEach(x => B(1,'dark', .08,3,.14, x,2,3.42));
+B(1,'dark', .3,3,.3, 4.7,2,5.6);
+B(1,'dark', .3,3,.3, .6,2,5.6);
+// 2 slab
+B(2,'conc', 11,.35,9.6, 0,3.675,1.1);
+// 3 upper floor (y 3.85 → 6.65)
+B(3,'wall', 7.5,2.8,.25, -1.25,5.25,-3.375);
+B(3,'wall', .25,2.8,6, -4.875,5.25,-.5);
+B(3,'wall', .25,2.8,6, 2.375,5.25,-.5);
+B(3,'wall', 7.5,.9,.25, -1.25,4.3,2.375);
+B(3,'wall', 7.5,.5,.25, -1.25,6.4,2.375);
+B(3,'glass', 7.5,1.4,.08, -1.25,5.45,2.4);
+B(3,'wall', .4,1.4,.25, -2.5,5.45,2.375);
+for (let i=0;i<9;i++) B(3,'wood', .1,2.6,.14, 2.6,5.2,-3+i*.68);
+B(3,'rail', 11,.9,.05, 0,4.3,5.85);
+B(3,'rail', .05,.9,9.5, 5.45,4.3,1.1);
+// 4 roof + garden
+B(4,'roof', 8.6,.25,7.6, -1.25,6.95,-.4, -.085);
+PIECES.push({k:'tree', s:4, m:'leaf', r:1.7, x:-7.6, y:3.4, z:3.6, t:2.6});
+PIECES.push({k:'tree', s:4, m:'leaf', r:1.2, x:7.8, y:2.6, z:-1.8, t:1.9});
+const COL = {conc:'#CBC4B8', conc2:'#D9D3C8', wall:'#F7F3EC', glass:'#8EA7A3', rail:'#C4CFCB', dark:'#2A2824', wood:'#A3633A', roof:'#3B3833', leaf:'#6F7D55'};
+// per-stage stagger
+const perStage = STAGES.map((_,s) => PIECES.filter(p => p.s === s));
+PIECES.forEach(p => { const list = perStage[p.s], k = list.indexOf(p); p.t0 = .05 + p.s*.16 + (k/list.length)*.085; p.dur = .075; });
+const pieceT = (p, P) => ease(clamp((P - p.t0)/p.dur));
+
+/* ---------- scroll progress + overlay ---------- */
+const sec = $('#rakit'), stage = $('#stage');
+let target = 0, prog = 0, lastStage = -2;
+function readScroll(){ const r = sec.getBoundingClientRect(); target = RM ? 1 : clamp(-r.top / (r.height - innerHeight)); }
+addEventListener('scroll', readScroll, {passive:true}); readScroll();
+const rail = $('#rail'); rail.innerHTML = STAGES.map((s,i) => `<li><span>${s[0]}</span><i></i></li>`).join('');
+const railLis = [...rail.children];
+function overlay(P){
+  $('#intro').style.opacity = RM ? 1 : 1 - clamp((P - .015)/.05);
+  $('#intro').style.transform = `translateY(${-clamp(P/.07)*40}px)`;
+  $('#hint').style.opacity = 1 - clamp(P/.02);
+  stage.classList.toggle('show', P > .04);
+  $('#bar').style.transform = `scaleX(${P})`;
+  let s = Math.floor((P - .05)/.16); s = P > .86 ? 5 : clamp(s, 0, 4);
+  if (s !== lastStage){ lastStage = s; setCap(s); }
+  railLis.forEach((li,i) => { li.classList.toggle('on', i === s || (s === 5 && i === 4)); li.classList.toggle('done', i < s); });
+}
+let capTimer;
+function setCap(s){
+  const cap = $('#cap'); cap.classList.add('swap'); clearTimeout(capTimer);
+  capTimer = setTimeout(() => {
+    if (s === 5){ $('#capN').textContent = '05'; $('#capT').textContent = 'Rumah Teras Lima, selesai'; $('#capP').textContent = '214 m² di lahan 300 m², dua lantai, empat kamar. Rumah ini 3 °C lebih sejuk dari rata-rata rumah di sekitarnya.'; }
+    else { $('#capN').textContent = String(s+1).padStart(2,'0'); $('#capT').textContent = STAGES[s][0]; $('#capP').textContent = STAGES[s][1]; }
+    cap.classList.remove('swap');
+  }, RM ? 0 : 260);
+}
+
+/* ---------- pointer ---------- */
+let mx = 0, my = 0;
+addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; }, {passive:true});
+
+/* ---------- 3D ---------- */
+function webglOK(){ try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch(e){ return false; } }
+if (location.hash !== '#fallback' && webglOK()) import('three').then(init3d).catch(initFallback); else initFallback();
+
+function init3d(THREE){
+  const canvas = $('#gl');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const BG = new THREE.Color('#EEEAE2'); scene.background = BG; scene.fog = new THREE.Fog(BG, 38, 85);
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 200);
+  scene.add(new THREE.HemisphereLight('#FFFFFF', '#CFC6B6', 1.5));
+  const sun = new THREE.DirectionalLight('#FFF4E4', 2.6);
+  sun.position.set(14, 20, 10); sun.castShadow = true;
+  const sm = innerWidth < 760 ? 1024 : 2048; sun.shadow.mapSize.set(sm, sm);
+  Object.assign(sun.shadow.camera, {left:-16, right:16, top:16, bottom:-16, near:1, far:60});
+  sun.shadow.bias = -.0004; sun.shadow.normalBias = .03; scene.add(sun);
+
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(70, 64), new THREE.MeshStandardMaterial({color:'#E6E1D7', roughness:1}));
+  ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+  const grid = new THREE.GridHelper(44, 44, '#1B1A17', '#1B1A17');
+  grid.material.transparent = true; grid.material.opacity = .07; grid.position.y = .01; scene.add(grid);
+
+  const house = new THREE.Group(); scene.add(house);
+  const ghostMat = new THREE.LineBasicMaterial({color:'#1B1A17', transparent:true, opacity:.2, depthWrite:false});
+  const objs = PIECES.map(p => {
+    let geo, mesh;
+    const mat = new THREE.MeshStandardMaterial({color:COL[p.m], roughness: p.m==='glass' ? .15 : .85, metalness: p.m==='glass' ? .1 : 0, flatShading:true, transparent:true, opacity:0});
+    if (p.k === 'box'){ geo = new THREE.BoxGeometry(p.w, p.h, p.d); mesh = new THREE.Mesh(geo, mat); mesh.position.set(p.x, p.y, p.z); mesh.rotation.x = p.rx; }
+    else {
+      mesh = new THREE.Group(); mesh.position.set(p.x, 0, p.z);
+      const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(p.r, 0), mat); crown.position.y = p.y; crown.castShadow = true;
+      const trunkMat = new THREE.MeshStandardMaterial({color:'#5A4632', flatShading:true, transparent:true, opacity:0});
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.12, .18, p.t, 6), trunkMat); trunk.position.y = p.t/2; trunk.castShadow = true;
+      mesh.add(crown, trunk); mesh.userData.mats = [mat, trunkMat]; geo = crown.geometry;
+    }
+    mesh.receiveShadow = true; house.add(mesh);
+    let ghost = null;
+    if (p.k === 'box'){ ghost = new THREE.LineSegments(new THREE.EdgesGeometry(geo), ghostMat.clone()); ghost.position.copy(mesh.position); ghost.rotation.copy(mesh.rotation); house.add(ghost); }
+    return {p, mesh, ghost, mats: mesh.userData.mats || [mat], baseY: mesh.position.y};
+  });
+
+  function size(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+  size(); addEventListener('resize', size);
+
+  let visible = true;
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(stage);
+  const tgt = new THREE.Vector3();
+  let t0 = performance.now(), sx = 0, sy = 0;
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    prog += (target - prog) * (RM ? 1 : .09);
+    overlay(prog);
+    if (!visible) return;
+    const P = prog, time = (now - t0)/1000;
+    objs.forEach(o => {
+      const e = pieceT(o.p, P);
+      o.mesh.visible = e > .002;
+      const op = o.p.m === 'glass' ? .45 : o.p.m === 'rail' ? .22 : 1;
+      o.mats.forEach(m => m.opacity = e * op);
+      o.mats[0].depthWrite = o.p.m !== 'glass' && o.p.m !== 'rail';
+      if (o.p.k === 'box'){ o.mesh.position.y = o.baseY + (1 - e) * 3.2; o.mesh.castShadow = e > .6; }
+      else { const s = Math.max(.001, e); o.mesh.scale.set(s, s, s); }
+      if (o.ghost) o.ghost.material.opacity = .22 * (1 - e * .85);
+    });
+    sx += (mx - sx) * .05; sy += (my - sy) * .05;
+    const mob = camera.aspect < .8;
+    const az = -.75 + ease(P) * 1.55 + sx * .18 + (RM ? 0 : Math.sin(time * .15) * .03);
+    const R = mob ? 60 - P * 6 : 33 - P * 3;
+    const ht = (mob ? 20 : 13) - P * (mob ? 5 : 3) - sy * 1.5;
+    camera.position.set(Math.sin(az) * R, ht, Math.cos(az) * R);
+    tgt.set(mob ? 0 : -1.2 + P * 1.2, mob ? 8 - clamp(P / .1) * 6.5 : 3, 0);
+    if (!mob && P < .05) tgt.x = -4.2 + P * 60;
+    camera.lookAt(tgt);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- fallback: isometric SVG from the same data ---------- */
+function initFallback(){
+  $('#gl').style.display = 'none';
+  const fb = $('#fb'); fb.classList.add('on');
+  const C = Math.cos(Math.PI/6), S = Math.sin(Math.PI/6), K = 22;
+  const pt = (x,y,z) => [(x - z) * C * K, (-(y) + (x + z) * S) * K];
+  const shade = (hex, f) => { const n = parseInt(hex.slice(1),16); const r = Math.round(((n>>16)&255)*f), g = Math.round(((n>>8)&255)*f), b = Math.round((n&255)*f); return `rgb(${r},${g},${b})`; };
+  const boxes = PIECES.filter(p => p.k === 'box').map(p => ({p, d: p.x + p.z + p.y*.5}));
+  boxes.sort((a,b) => a.d - b.d);
+  const poly = pts => pts.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ');
+  let ghost = '';
+  const g = boxes.map(({p}) => {
+    const x0 = p.x - p.w/2, x1 = p.x + p.w/2, y0 = p.y - p.h/2, y1 = p.y + p.h/2, z0 = p.z - p.d/2, z1 = p.z + p.d/2, c = COL[p.m];
+    const top = [pt(x0,y1,z0), pt(x1,y1,z0), pt(x1,y1,z1), pt(x0,y1,z1)];
+    const front = [pt(x0,y0,z1), pt(x1,y0,z1), pt(x1,y1,z1), pt(x0,y1,z1)];
+    const side = [pt(x1,y0,z0), pt(x1,y0,z1), pt(x1,y1,z1), pt(x1,y1,z0)];
+    const op = p.m === 'glass' ? .55 : p.m === 'rail' ? .25 : 1;
+    ghost += `<polygon points="${poly(top)}"/><polygon points="${poly(front)}"/><polygon points="${poly(side)}"/>`;
+    return `<g class="pc" data-i="${PIECES.indexOf(p)}" opacity="0" style="fill-opacity:${op}" stroke="#1B1A17" stroke-width=".5" stroke-linejoin="round">
+      <polygon points="${poly(top)}" fill="${shade(c,1)}"/><polygon points="${poly(front)}" fill="${shade(c,.86)}"/><polygon points="${poly(side)}" fill="${shade(c,.72)}"/></g>`;
+  }).join('');
+  fb.innerHTML = `<svg viewBox="-230 -200 460 400" role="img" aria-label="Gambar isometrik rumah"><g fill="none" stroke="#1B1A17" stroke-width=".5" opacity=".28">${ghost}</g><g>${g}</g></svg>`;
+  const els = $$('#fb .pc');
+  (function loop(){
+    prog += (target - prog) * (RM ? 1 : .1);
+    overlay(prog);
+    els.forEach(el => { const p = PIECES[+el.dataset.i], e = pieceT(p, prog); el.setAttribute('opacity', e.toFixed(3)); el.setAttribute('transform', `translate(0 ${(-(1-e)*60).toFixed(1)})`); });
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ---------- project index ---------- */
+const PROJ = [
+  {n:'Rumah Teras Lima', l:'Sleman', t:'Hunian', y:2026, sky:['#E9D9C2','#D7B48E'], g:'#8C7A5E', b:[[90,150,180,90,'#F4EFE6'],[120,95,130,55,'#F4EFE6'],[110,88,150,8,'#3B3833'],[200,150,70,90,'#8EA7A3']], sun:[310,70]},
+  {n:'Paviliun Kopi Lereng', l:'Bangli', t:'Komersial', y:2025, sky:['#CBD5CF','#9FB1A6'], g:'#5E6B4E', b:[[70,170,260,50,'#C59A6B'],[60,150,280,20,'#2A2824'],[90,190,20,40,'#2A2824'],[300,190,20,40,'#2A2824']], sun:[80,60]},
+  {n:'Rumah Kisi Bata', l:'Malang', t:'Hunian', y:2025, sky:['#F0DCC8','#E2B595'], g:'#9C6B4A', b:[[110,90,180,150,'#B4532A'],[130,110,140,20,'#7E3A1E'],[130,150,140,20,'#7E3A1E'],[130,190,140,20,'#7E3A1E']], sun:[60,80]},
+  {n:'Sekolah Alam Rumpun', l:'Bogor', t:'Publik', y:2024, sky:['#DDE3D3','#B9C4A5'], g:'#6F7D55', b:[[40,160,110,70,'#F4EFE6'],[160,140,110,90,'#F4EFE6'],[280,160,90,70,'#F4EFE6'],[30,150,130,12,'#3B3833'],[150,128,130,14,'#3B3833'],[270,150,110,12,'#3B3833']], sun:[330,50]},
+  {n:'Galeri Lantai Batu', l:'Yogyakarta', t:'Publik', y:2024, sky:['#E6E1D7','#C9C1B2'], g:'#7A7266', b:[[60,110,280,120,'#D9D3C8'],[60,100,280,14,'#2A2824'],[170,160,60,70,'#2A2824']], sun:[340,60]},
+  {n:'Rumah Sumur Cahaya', l:'Semarang', t:'Hunian', y:2023, sky:['#D9E1E6','#A9BAC4'], g:'#6B7C86', b:[[100,120,200,110,'#F7F3EC'],[180,60,40,180,'#F7F3EC'],[120,150,60,60,'#2A2824'],[220,150,60,60,'#8EA7A3']], sun:[80,70]}
+];
+function art(p, id){
+  const rects = p.b.map(([x,y,w,h,c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('');
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs>
+    <rect width="400" height="300" fill="url(#g${id})"/><circle cx="${p.sun[0]}" cy="${p.sun[1]}" r="26" fill="#FFF7EA" opacity=".85"/>
+    <rect y="240" width="400" height="60" fill="${p.g}"/>${rects}<rect y="240" width="400" height="2" fill="#1B1A17" opacity=".25"/></svg>`;
+}
+const rows = $('#rows');
+rows.innerHTML = PROJ.map((p,i) => `<li class="row" data-t="${p.t}" data-i="${i}" tabindex="0"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="th" aria-hidden="true">${art(p,'t'+i)}</span><div><h3>${p.n}</h3><span class="ty">${p.l} · ${p.t}</span></div><span class="c">${p.l}</span><span class="c">${p.t}</span><span class="y">${p.y}</span></li>`).join('');
+const prev = $('#prev');
+let px = innerWidth/2, py = innerHeight/2, cx = px, cy = py, lastI = -1, vx = 0;
+rows.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; });
+$$('.row').forEach(r => {
+  r.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; const i = +r.dataset.i; if (i !== lastI){ lastI = i; const p = PROJ[i]; prev.innerHTML = art(p,'p'+i) + `<span class="tag">${p.l} · ${p.y}</span>`; } prev.classList.add('on'); });
+  r.addEventListener('pointerleave', () => prev.classList.remove('on'));
+});
+(function follow(){
+  const k = RM ? 1 : .14; const nx = cx + (px - cx) * k; vx = nx - cx; cx = nx; cy += (py - cy) * k;
+  prev.style.transform = `translate(${cx + 28}px, ${cy - 125}px) rotate(${clamp(vx * .25, -6, 6)}deg)`;
+  requestAnimationFrame(follow);
+})();
+$$('.filters button').forEach(b => b.addEventListener('click', () => {
+  $$('.filters button').forEach(x => x.classList.toggle('on', x === b));
+  const f = b.dataset.f;
+  $$('.row').forEach(r => { const show = f === 'semua' || r.dataset.t === f; r.classList.toggle('hid', !show); });
+}));
+
+/* ---------- process line ---------- */
+const tl = $('#tl'), tlLine = $('#tlLine'), tlItems = $$('#tl li');
+function tlUpdate(){
+  const r = tl.getBoundingClientRect(), mid = innerHeight * .6;
+  const k = clamp((mid - r.top) / r.height); tlLine.style.transform = `scaleY(${k})`;
+  tlItems.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < mid));
+}
+addEventListener('scroll', tlUpdate, {passive:true}); tlUpdate();
+
+/* ---------- form ---------- */
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nm = $('#nm'), em = $('#em'); let ok = true;
+  $('#e-nm').textContent = nm.value.trim() ? '' : (ok = false, 'Nama perlu diisi');
+  $('#e-em').textContent = /^\S+@\S+\.\S+$/.test(em.value) ? '' : (ok = false, 'Periksa alamat surel');
+  if (!ok) return;
+  $('#okNm').textContent = nm.value.trim().split(' ')[0];
+  e.target.classList.add('done');
+});
+</script>
+</body>
+</html>

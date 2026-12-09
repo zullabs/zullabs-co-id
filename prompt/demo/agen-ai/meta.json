@@ -1,0 +1,11 @@
+{
+  "slug": "agen-ai",
+  "judul": "Tugasi — Agen AI",
+  "tipe": "situs",
+  "industri": "AI & Teknologi",
+  "nada": "gelap",
+  "harga": "premium",
+  "ringkas": "Situs startup agen AI: jaringan partikel Three.js yang bereaksi ke kursor dan demo chat agen bekerja.",
+  "efek": ["jaringan partikel Three.js", "demo chat terskrip", "tab dengan indikator geser", "hitung naik angka", "toggle harga"],
+  "baru": true
+}

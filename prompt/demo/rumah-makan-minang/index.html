@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumah Makan Rangkiang Ambun — Demo Prompt Zul Labs</title>
+<meta name="description" content="Rumah Makan Rangkiang Ambun — masakan Minang rumahan di Padang. Demo prompt premium Zul Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,50;1,9..144,400..600,50&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF5EA;--surface:#FFFDF8;--line:#E8DCC6;--ink:#1F1712;--muted:#6B5D4F;
+  --red:#B8321F;--red2:#9C2817;--kunyit:#E3A21A;--leaf:#3F6B3A;--gold:#C08A2E;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --serif:"Fraunces",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-variation-settings:"SOFT" 50}
+h2{font-size:clamp(2.3rem,4.6vw,4rem);line-height:1.02}
+h2 em,h1 em{font-style:italic;color:var(--red);font-weight:400}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;color:var(--red);letter-spacing:.04em}
+.kicker::before{content:"";width:22px;height:2px;background:var(--gold)}
+.songket{height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Crect width='24' height='16' fill='%23B8321F'/%3E%3Cpath d='M12 2l6 6-6 6-6-6z' fill='none' stroke='%23E3B14F' stroke-width='1.3'/%3E%3Ccircle cx='12' cy='8' r='1.4' fill='%23E3B14F'/%3E%3Cpath d='M0 8l4-4M0 8l4 4M24 8l-4-4M24 8l-4 4' stroke='%23E3B14F' stroke-width='1'/%3E%3C/svg%3E") repeat-x}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+header.solid{background:rgba(251,245,234,.9);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:.7rem;font-weight:500;color:var(--muted);letter-spacing:.06em;margin-top:3px}
+.logo svg{width:40px;height:40px}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:.94rem;font-weight:500}
+.nav ul a{color:var(--muted);transition:color .3s}
+.nav ul a:hover{color:var(--red)}
+.order-btn{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.9rem;font-weight:600;min-height:44px}
+.order-btn b{background:var(--kunyit);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:.78rem}
+.order-btn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.08)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:.96rem;min-height:50px;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#FFF8EE;box-shadow:0 10px 24px -12px rgba(184,50,31,.7)}
+.btn-red:hover{background:var(--red2)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;padding:150px 0 70px;overflow:hidden}
+.roofline{position:absolute;left:50%;top:70px;width:1500px;transform:translateX(-50%);opacity:.5;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 12px;font-size:.88rem;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--leaf);position:relative}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.8s ease-out infinite}
+.closed .dot{background:var(--red)}
+@keyframes ping{to{transform:scale(2.6);opacity:0}}
+.hero h1{font-size:clamp(2.9rem,6vw,5.6rem);line-height:1;margin:24px 0 22px}
+.w{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.ready .w{opacity:1;transform:none}
+.lede{font-size:1.12rem;color:var(--muted);max-width:40ch}
+.ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.facts{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap}
+.facts strong{display:block;font-family:var(--serif);font-size:2.1rem;font-weight:500;line-height:1}
+.facts span{font-size:.86rem;color:var(--muted)}
+.plates{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center}
+.mat{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#F3E4C8 0 58%,#EED9B4 58.4% 60%,#F3E4C8 60.4%);box-shadow:inset 0 0 0 10px #F7EBD5}
+.pl{position:absolute;opacity:0;transform:scale(.85) rotate(-20deg);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.ready .pl{opacity:1;transform:none}
+.pl svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 22px rgba(90,50,20,.18))}
+.pl .spin{animation:spin 60s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pl-a{left:17%;top:17%;width:66%;transition-delay:.25s}
+.pl-b{right:-2%;top:-2%;width:36%;transition-delay:.45s}
+.pl-c{left:-3%;bottom:0;width:31%;transition-delay:.6s}
+.pl-b .spin{animation-duration:80s;animation-direction:reverse}
+.steam{position:absolute;left:38%;top:0;width:24%;pointer-events:none}
+.steam path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;opacity:.75;stroke-dasharray:16 12;animation:steam 3s linear infinite}
+.steam path:nth-child(2){animation-duration:3.8s}
+@keyframes steam{to{stroke-dashoffset:-56}}
+.tag{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.82rem;box-shadow:0 10px 30px -16px rgba(60,30,10,.35)}
+.tag b{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:600}
+.tag-1{right:-1%;top:37%}
+.tag-2{left:-4%;top:46%}
+
+/* menu */
+.sec{padding:120px 0}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+.menu-head p{color:var(--muted);max-width:38ch}
+.tabs{position:relative;display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;overflow-x:auto;scrollbar-width:none;margin-bottom:34px;width:max-content;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;z-index:1;padding:10px 18px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--muted);white-space:nowrap;min-height:44px;transition:color .3s}
+.tabs button[aria-selected=true]{color:#FFF8EE}
+.ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--red);transition:transform .4s var(--ease),width .4s var(--ease)}
+.menu-grid{display:grid;grid-template-columns:1fr 370px;gap:36px;align-items:start}
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;transition:transform .3s var(--ease),box-shadow .3s;animation:cardIn .5s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:scale(.96)}}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -26px rgba(90,40,10,.45)}
+.card .plate{width:76%;margin:4px auto 8px;aspect-ratio:1;transition:transform .5s var(--ease)}
+.card:hover .plate{transform:rotate(12deg)}
+.card .plate svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 12px rgba(90,50,20,.14))}
+.card h3{font-size:1.22rem;line-height:1.15}
+.card p{font-size:.85rem;color:var(--muted);line-height:1.45;min-height:2.9em}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.card-foot strong{font-weight:700}
+.add{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:600;min-height:44px;transition:background .25s,color .25s}
+.add:hover{background:var(--ink);color:var(--bg)}
+.add svg{width:14px;height:14px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--red);border-radius:999px;height:44px}
+.qty button{width:40px;height:100%;display:grid;place-items:center;color:var(--red);font-size:1.2rem;font-weight:700}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+
+/* tray */
+.tray{position:sticky;top:100px;background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(90,40,10,.4)}
+.tray.pulse{animation:bump .5s var(--ease)}
+.tray-bar{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.tray-bar h3{font-size:1.4rem}
+.tray-bar span{font-size:.85rem;color:var(--muted)}
+.tray-bar .chev{display:none}
+.tray-body{padding:8px 22px 22px}
+.items{list-style:none;max-height:330px;overflow-y:auto}
+.items li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);animation:cardIn .4s var(--ease)}
+.items li svg{width:44px;height:44px}
+.items .nm{font-weight:600;font-size:.92rem;line-height:1.2}
+.items .sub{font-size:.8rem;color:var(--muted)}
+.items .qty{height:36px;border-width:1.2px}
+.items .qty button{width:30px;font-size:1rem}
+.empty{text-align:center;padding:26px 0 18px;color:var(--muted);font-size:.92rem}
+.empty svg{width:96px;height:96px;margin-bottom:6px}
+.note{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--leaf);margin:14px 0 6px;font-weight:600}
+.note svg{width:16px;height:16px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 16px}
+.total strong{font-family:var(--serif);font-size:2.1rem;font-weight:600}
+.wa{width:100%;background:var(--leaf);color:#fff;box-shadow:none}
+.wa:hover{background:#355c31}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+.clear[hidden]{display:none}
+.clear{display:block;margin:12px auto 0;font-size:.84rem;color:var(--muted);text-decoration:underline;min-height:32px}
+.flyer{position:fixed;z-index:90;width:64px;height:64px;pointer-events:none;left:0;top:0}
+.flyer svg{width:100%;height:100%}
+
+/* hours */
+.hours{background:var(--ink);color:var(--bg);position:relative}
+.hours .kicker{color:var(--kunyit)}
+.hours h2 em{color:var(--kunyit)}
+.hours-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.clock{font-family:var(--serif);font-size:clamp(4rem,9vw,7.5rem);line-height:1;margin:26px 0 10px;font-weight:400}
+.hours .live{font-size:1.1rem;color:#E9DCC7}
+.hours .live b{color:var(--kunyit)}
+.htable{width:100%;border-collapse:collapse}
+.htable td{padding:16px 6px;border-bottom:1px solid rgba(251,245,234,.13);font-size:1rem}
+.htable td:last-child{text-align:right;color:#E9DCC7}
+.htable tr.today td{color:var(--kunyit);font-weight:700}
+.htable tr.today td:first-child::after{content:"Hari ini";margin-left:10px;font-size:.72rem;background:var(--kunyit);color:var(--ink);padding:2px 8px;border-radius:999px;font-weight:700;vertical-align:middle}
+
+/* reservation */
+.res-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.res-grid aside p{color:var(--muted);margin-top:18px;max-width:36ch}
+.perk{display:flex;gap:12px;margin-top:22px;align-items:flex-start}
+.perk svg{flex:0 0 22px;width:22px;height:22px;color:var(--red)}
+form.res{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+.f label{font-size:.85rem;font-weight:600}
+.f input,.f select,.f textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;transition:border-color .25s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--red)}
+.f.bad input,.f.bad select{border-color:var(--red)}
+.err{font-size:.78rem;color:var(--red);min-height:1.1em}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;min-height:50px;padding:0 6px}
+.stepper button{width:40px;height:40px;border-radius:10px;font-size:1.3rem;font-weight:700;color:var(--red)}
+.stepper button:hover{background:#F4E8D4}
+.stepper output{font-weight:700}
+.confirm{grid-column:1/-1;background:#EEF3E8;border:1.5px solid #C6D6B8;border-radius:18px;padding:20px;display:none}
+.confirm.show{display:block;animation:cardIn .5s var(--ease)}
+.confirm h3{font-size:1.3rem;color:var(--leaf)}
+.confirm p{font-size:.92rem;margin:6px 0 12px}
+
+/* location */
+.loc-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:40px;align-items:center}
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.road-o{fill:none;stroke:#E3D5BC;stroke-linecap:round;stroke-linejoin:round}
+.road{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.mlab{font-family:var(--sans);font-size:12px;fill:#8A7A68;font-weight:600}
+.route{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:6 9}
+.pinpulse{transform-box:fill-box;transform-origin:center;animation:ping2 1.8s ease-out infinite}
+@keyframes ping2{from{transform:scale(.6);opacity:.6}to{transform:scale(2.2);opacity:0}}
+.loc-info h3{font-size:1.8rem;line-height:1.1;margin:14px 0}
+.loc-info dl{display:grid;gap:16px;margin:22px 0 28px}
+.loc-info dt{font-size:.8rem;font-weight:700;color:var(--red)}
+.loc-info dd{color:var(--muted)}
+
+footer{background:var(--red);color:#FFF1DE;position:relative;padding:110px 0 120px;margin-top:40px}
+footer .roof{position:absolute;left:0;right:0;top:-58px;height:60px;width:100%}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+.foot .big{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.4rem);line-height:1;font-weight:500}
+.foot h4{font-size:.95rem;margin-bottom:10px;color:#FFD99A}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,241,222,.4);display:grid;place-items:center;transition:background .3s}
+.social a:hover{background:rgba(255,241,222,.12)}
+.social svg{width:18px;height:18px}
+.copy{margin-top:50px;font-size:.82rem;opacity:.8}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.badge{position:fixed;right:12px;bottom:12px;z-index:60;font-size:11px;padding:7px 11px;border-radius:999px;background:rgba(255,253,248,.9);border:1px solid var(--line);color:var(--muted);backdrop-filter:blur(6px)}
+.badge:hover{color:var(--ink)}
+.scrim{display:none}
+
+@media (max-width:1080px){
+  .dishes{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  .nav ul{display:none}
+  .hero{padding-top:120px}
+  .hero-grid,.hours-grid,.res-grid,.loc-grid{grid-template-columns:1fr}
+  .plates{max-width:440px}
+  .menu-grid{grid-template-columns:1fr}
+  .dishes{grid-template-columns:repeat(2,1fr)}
+  .tray{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:55;border-radius:22px 22px 0 0;transform:translateY(calc(100% - 72px));transition:transform .4s var(--ease);box-shadow:0 -14px 40px -20px rgba(60,30,10,.5)}
+  .tray.open{transform:none}
+  .tray-bar{cursor:pointer;height:72px;background:var(--ink);color:var(--bg);border:0}
+  .tray-bar span{color:#E9DCC7}
+  .tray-bar .chev{display:block;width:20px;height:20px;transition:transform .4s}
+  .tray.open .chev{transform:rotate(180deg)}
+  .items{max-height:38vh}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(31,23,18,.4);z-index:54;opacity:0;pointer-events:none;transition:opacity .4s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .badge{bottom:84px}
+  .tray{z-index:66}
+  .scrim{z-index:65}
+  footer{padding-bottom:150px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .logo{font-size:1.05rem}
+  .logo small{display:none}
+  .logo svg{width:34px;height:34px}
+  .hero h1{font-size:clamp(2.5rem,11.5vw,3.2rem)}
+  .facts{gap:26px}
+  .facts strong{font-size:1.7rem}
+  .ctas .btn{flex:1 1 100%}
+  .tag{display:none}
+  .sec{padding:84px 0}
+  .dishes{grid-template-columns:1fr;gap:12px}
+  .card{display:grid;grid-template-columns:96px 1fr;column-gap:14px;row-gap:2px;padding:14px;align-items:center}
+  .card .plate{grid-row:1/4;width:96px;margin:0}
+  .card p{min-height:0;font-size:.8rem}
+  .card-foot{grid-column:2;margin-top:4px}
+  form.res{grid-template-columns:1fr;padding:22px}
+  .foot{grid-template-columns:1fr}
+  .badge{font-size:10px;padding:6px 9px;right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .w,.pl,.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="gonjong" viewBox="0 0 40 40"><path d="M3 17c6 0 9-3 11-12 2 6 4 8 6 8s4-2 6-8c2 9 5 12 11 12l-4 3H7z" fill="#B8321F"/><rect x="10" y="20" width="20" height="12" rx="1" fill="#C08A2E"/><path d="M14 24h12M14 28h12" stroke="#FBF5EA" stroke-width="1.4"/><path d="M12 32v5M28 32v5" stroke="#1F1712" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Rangkiang Ambun, beranda"><svg><use href="#gonjong"/></svg><span>Rangkiang Ambun<small>Masakan Minang · Padang</small></span></a>
+    <ul><li><a href="#menu">Menu</a></li><li><a href="#jam">Jam Buka</a></li><li><a href="#reservasi">Reservasi</a></li><li><a href="#lokasi">Lokasi</a></li></ul>
+    <a href="#menu" class="order-btn" id="orderBtn">Pesanan <b class="num" id="orderN">0</b></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <svg class="roofline" viewBox="0 0 1200 200" fill="none" aria-hidden="true"><path d="M0 190Q90 180 150 40Q230 150 285 150Q340 150 420 40Q500 150 600 150Q700 150 780 40Q860 150 915 150Q970 150 1050 40Q1110 180 1200 190" stroke="#C08A2E" stroke-width="1.5"/><path d="M0 200Q90 190 150 56Q230 162 285 162Q340 162 420 56Q500 162 600 162Q700 162 780 56Q860 162 915 162Q970 162 1050 56Q1110 190 1200 200" stroke="#E3C690" stroke-width="1"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status" id="heroStatus"><span class="dot"></span><span class="st-text">Memeriksa jam buka…</span></span>
+      <h1 id="h1">Masakan Minang, <em>dimasak</em> seperti di rumah Bundo.</h1>
+      <p class="lede">Resep tiga generasi dari Bukit Ambun: rendang diaduk enam jam di atas kayu, gulai dari santan yang diperas pagi itu juga.</p>
+      <div class="ctas">
+        <a href="#menu" class="btn btn-red">Lihat Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#reservasi" class="btn btn-line">Pesan Meja</a>
+      </div>
+      <div class="facts">
+        <div><strong class="num">1987</strong><span>sejak kedai pertama</span></div>
+        <div><strong class="num">40+</strong><span>hidangan setiap hari</span></div>
+        <div><strong class="num">6 jam</strong><span>rendang diaduk</span></div>
+      </div>
+    </div>
+    <div class="plates" aria-hidden="true">
+      <div class="mat"></div>
+      <div class="pl pl-b" id="plB"></div>
+      <div class="pl pl-a" id="plA"></div>
+      <div class="pl pl-c" id="plC"></div>
+      <svg class="steam" viewBox="0 0 120 120"><path d="M40 118c-14-20 14-30 0-52s12-34 0-60"/><path d="M76 118c-14-20 14-30 0-52s12-34 0-56"/></svg>
+      <div class="tag tag-1"><b>Gulai Tunjang</b>Kuah kental, empuk</div>
+      <div class="tag tag-2"><b>Rendang Daging</b>Diaduk 6 jam. Lamak bana!</div>
+
+    </div>
+  </div>
+</section>
+<div class="songket" aria-hidden="true"></div>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div><span class="kicker">Menu hari ini</span><h2>Lamak bana, <em>pilih</em> sesuka hati.</h2></div>
+      <p>Pilih hidangan, atur jumlahnya, lalu kirim pesanan langsung ke WhatsApp dapur kami. Nasi putih selalu gratis isi ulang.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Kategori menu" id="tabs"><span class="ind" id="ind"></span></div>
+    <div class="menu-grid">
+      <div class="dishes" id="dishes" role="tabpanel"></div>
+      <aside class="tray" id="tray" aria-label="Baki pesanan">
+        <button class="tray-bar" id="trayBar" aria-expanded="false"><div><h3>Baki Pesanan</h3><span id="traySum" aria-live="polite">Belum ada hidangan</span></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
+        <div class="tray-body">
+          <ul class="items" id="items"></ul>
+          <div class="empty" id="empty"><svg viewBox="0 0 200 200"><circle cx="100" cy="104" r="88" fill="#EADFCB"/><circle cx="100" cy="100" r="88" fill="#fff" stroke="#E8DCC6" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="none" stroke="#C08A2E" stroke-width="2" stroke-dasharray="2 6"/></svg><p>Piring masih kosong.<br>Rendang tidak akan memesan dirinya sendiri.</p></div>
+          <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Nasi putih &amp; isi ulang gratis</p>
+          <div class="total"><span>Total</span><strong class="num" id="total">Rp 0</strong></div>
+          <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Kirim Pesanan via WhatsApp</a>
+          <button class="clear" id="clearBtn" hidden>Kosongkan baki</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<div class="scrim" id="scrim"></div>
+
+<section class="sec hours" id="jam">
+  <div class="wrap hours-grid">
+    <div class="reveal">
+      <span class="kicker">Jam buka</span>
+      <h2>Dapur menyala <em>sejak</em> pagi.</h2>
+      <div class="clock num" id="clock" aria-hidden="true">00.00</div>
+      <p class="live" id="liveText" aria-live="polite">Memeriksa…</p>
+    </div>
+    <table class="htable reveal" id="htable" aria-label="Jadwal buka mingguan"></table>
+  </div>
+</section>
+<div class="songket" aria-hidden="true"></div>
+
+<section class="sec" id="reservasi">
+  <div class="wrap res-grid">
+    <aside class="reveal">
+      <span class="kicker">Reservasi</span>
+      <h2>Simpan meja untuk <em>keluarga</em> besar.</h2>
+      <p>Arisan, syukuran, atau sekadar makan siang kantor. Kami siapkan meja panjang dan hidangan dihidangkan ala bajamba bila diminta.</p>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Konfirmasi lewat WhatsApp dalam 15 menit pada jam buka.</span></div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 20V10l6-5 6 5v10"/></svg><span>Ruang lesehan lantai dua muat hingga 40 orang.</span></div>
+    </aside>
+    <form class="res reveal" id="resForm" novalidate>
+      <div class="f"><label for="rName">Nama pemesan</label><input id="rName" autocomplete="name" aria-describedby="eName"><span class="err" id="eName"></span></div>
+      <div class="f"><label for="rPhone">Nomor WhatsApp</label><input id="rPhone" inputmode="tel" placeholder="08xx xxxx xxxx" autocomplete="tel" aria-describedby="ePhone"><span class="err" id="ePhone"></span></div>
+      <div class="f"><label for="rDate">Tanggal</label><input id="rDate" type="date" aria-describedby="eDate"><span class="err" id="eDate"></span></div>
+      <div class="f"><label for="rTime">Jam</label><select id="rTime" aria-describedby="eTime"></select><span class="err" id="eTime"></span></div>
+      <div class="f full"><label id="gLab">Jumlah tamu</label><div class="stepper" role="group" aria-labelledby="gLab"><button type="button" id="gMinus" aria-label="Kurangi tamu">−</button><output id="gOut" class="num" aria-live="polite">4 orang</output><button type="button" id="gPlus" aria-label="Tambah tamu">+</button></div></div>
+      <div class="f full"><label for="rNote">Catatan (opsional)</label><textarea id="rNote" rows="3" placeholder="Mis. kursi bayi, meja dekat jendela, hidangan bajamba"></textarea></div>
+      <div class="f full"><button class="btn btn-red" type="submit">Pesan Meja Sekarang</button></div>
+      <div class="confirm" id="confirm" role="status"><h3>Meja sudah kami catat.</h3><p id="cText"></p><a class="btn wa" id="cWa" target="_blank" rel="noopener" href="#">Kirim juga via WhatsApp</a></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="lokasi" style="padding-top:20px">
+  <div class="wrap loc-grid">
+    <div class="mapbox reveal">
+      <svg viewBox="0 0 800 520" role="img" aria-label="Peta lokasi Rumah Makan Rangkiang Ambun di Jalan Ambun Pagi, dekat Jembatan Ambun">
+        <rect width="800" height="520" fill="#F5EDDF"/>
+        <g fill="#EFE4D1">
+          <rect x="250" y="40" width="120" height="90" rx="8"/><rect x="400" y="40" width="160" height="90" rx="8"/><rect x="590" y="40" width="180" height="90" rx="8"/>
+          <rect x="250" y="160" width="120" height="110" rx="8"/><rect x="590" y="160" width="180" height="110" rx="8"/>
+          <rect x="250" y="400" width="200" height="100" rx="8"/><rect x="480" y="400" width="130" height="100" rx="8"/><rect x="640" y="400" width="140" height="100" rx="8"/>
+        </g>
+        <rect x="400" y="160" width="160" height="110" rx="12" fill="#D9E6C8"/>
+        <g fill="#BCD3A6"><circle cx="440" cy="200" r="12"/><circle cx="470" cy="230" r="15"/><circle cx="520" cy="195" r="11"/><circle cx="530" cy="240" r="9"/></g>
+        <path d="M0 0H190C150 120 205 220 150 330S120 470 160 520H0Z" fill="#CFE3DF"/>
+        <path d="M190 0C150 120 205 220 150 330S120 470 160 520" fill="none" stroke="#EADBB8" stroke-width="16"/>
+        <g fill="none" stroke="#B5D2CD" stroke-width="2" stroke-linecap="round"><path d="M30 80q15-8 30 0t30 0"/><path d="M50 200q15-8 30 0t30 0"/><path d="M20 330q15-8 30 0t30 0"/><path d="M40 450q15-8 30 0t30 0"/></g>
+        <path d="M800 300C700 290 660 350 560 345S400 300 330 335 210 360 165 345" fill="none" stroke="#C3DDD9" stroke-width="26" stroke-linecap="round"/>
+        <g>
+          <path class="road-o" stroke-width="22" d="M230 0V520M385 0V520M575 0V380M230 145H800M230 385H800"/>
+          <path class="road" stroke-width="16" d="M230 0V520M385 0V520M575 0V380M230 145H800M230 385H800"/>
+          <path class="road-o" stroke-width="11" d="M465 145V385M230 285H385M575 285H800M680 385V520"/>
+          <path class="road" stroke-width="7" d="M465 145V385M230 285H385M575 285H800M680 385V520"/>
+        </g>
+        <rect x="372" y="300" width="26" height="44" rx="4" fill="#E3D5BC"/><rect x="376" y="300" width="18" height="44" fill="#fff"/>
+        <path id="route" class="route" d="M385 500V385H575V250"/>
+        <g class="mlab"><text x="240" y="135" class="mlab">Jl. Ambun Pagi</text><text x="660" y="137" class="mlab">Jl. Ambun Pagi</text><text x="396" y="376" class="mlab" transform="rotate(-90 396 376)">Jl. Gonjong</text><text x="410" y="215" class="mlab" style="fill:#5E7A4C">Taman Kaca</text><text x="610" y="378" class="mlab">Jl. Pasa Usang</text><text x="400" y="330" class="mlab" style="fill:#5E8E88">Jembatan Ambun</text><text x="30" y="270" class="mlab" style="fill:#5E8E88">Pantai Ambun</text><text x="690" y="325" class="mlab" style="fill:#5E8E88">Batang Ambun</text></g>
+        <g transform="translate(575 228)">
+          <circle class="pinpulse" r="20" fill="#B8321F" opacity=".4"/>
+          <path d="M0 22C-16 2-22-6-22-16A22 22 0 0 1 22-16C22-6 16 2 0 22Z" fill="#B8321F" transform="translate(0 -18)"/>
+          <use href="#gonjong" x="-13" y="-50" width="26" height="26" style="filter:brightness(4) saturate(0)"/>
+          <rect x="-86" y="-96" width="172" height="34" rx="17" fill="#1F1712"/>
+          <text x="0" y="-74" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="700" fill="#FBF5EA">Rangkiang Ambun</text>
+        </g>
+        <g transform="translate(385 500)"><circle r="9" fill="#3F6B3A"/><circle r="4" fill="#fff"/></g>
+      </svg>
+    </div>
+    <div class="loc-info reveal">
+      <span class="kicker">Lokasi</span>
+      <h3>Jl. Ambun Pagi No. 12, Padang, Sumatera Barat</h3>
+      <dl>
+        <div><dt>Patokan</dt><dd>150 m dari Jembatan Ambun, seberang Taman Kaca.</dd></div>
+        <div><dt>Parkir</dt><dd>Muat 20 mobil dan 60 motor, gratis untuk tamu.</dd></div>
+        <div><dt>Telepon</dt><dd class="num">0812 0000 0000</dd></div>
+      </dl>
+      <a href="#lokasi" class="btn btn-red">Petunjuk Arah <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="roof" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V52Q120 50 200 6Q270 46 340 46Q410 46 480 6Q540 46 600 46Q660 46 720 6Q790 46 860 46Q930 46 1000 6Q1080 50 1200 52V60Z" fill="#B8321F"/></svg>
+  <div class="wrap foot">
+    <div><div class="big">Rangkiang Ambun</div><p style="margin-top:14px;max-width:32ch;opacity:.9">Masakan Minang rumahan, dimasak dengan sabar sejak 1987.</p></div>
+    <div><h4>Jam buka</h4><p>Senin–Kamis 10.00–21.30<br>Jumat 10.00–11.30, 13.00–21.30<br>Sabtu–Minggu 09.00–22.00</p></div>
+    <div><h4>Ikuti kami</h4><div class="social">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c.5 3 2.5 5 5 5"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+    </div></div>
+  </div>
+  <p class="wrap copy">© 2026 Rumah Makan Rangkiang Ambun. Merek fiktif untuk demo.</p>
+</footer>
+
+<a class="badge" href="https://zullabs.co.id/prompt/" target="_blank" rel="noopener">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const rp=n=>'Rp '+n.toLocaleString('id-ID');
+const WA='6281200000000';
+
+/* ---------- plate generator ---------- */
+function rng(seed){let s=seed>>>0||1;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
+function blob(cx,cy,r,rough,R){const n=11,p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(1+(R()-.5)*rough);p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr]);}
+  let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];
+  d+=`C${(b[0]+(c[0]-a[0])/6).toFixed(1)},${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(e[0]-b[0])/6).toFixed(1)},${(c[1]-(e[1]-b[1])/6).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;}return d+'Z';}
+let uid=0;
+function plate(d){
+  const R=rng(d.seed||7),id='g'+(uid++);let s=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="${id}" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+  if(d.kind==='glass'){
+    s+=`<circle cx="100" cy="100" r="80" fill="#fff" stroke="#E2D6C2" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="${d.sauce}"/>`;
+    if(d.foam)s+=`<path d="${blob(100,100,46,.25,R)}" fill="${d.foam}"/>`+Array.from({length:14},()=>`<circle cx="${(70+R()*60).toFixed(0)}" cy="${(70+R()*60).toFixed(0)}" r="${(1.5+R()*3).toFixed(1)}" fill="#fff" opacity=".55"/>`).join('');
+    (d.bits||[]).forEach(b=>{for(let i=0;i<b.n;i++){const a=R()*6.28,rr=R()*44;s+=`<rect x="${(100+Math.cos(a)*rr-b.s/2).toFixed(0)}" y="${(100+Math.sin(a)*rr-b.s/2).toFixed(0)}" width="${b.s}" height="${b.s}" rx="${b.s/4}" fill="${b.c}" transform="rotate(${(R()*90).toFixed(0)} ${(100+Math.cos(a)*rr).toFixed(0)} ${(100+Math.sin(a)*rr).toFixed(0)})"/>`;}});
+    if(d.ice)for(let i=0;i<d.ice;i++){const a=i/d.ice*6.28+R(),rr=26+R()*14,x=100+Math.cos(a)*rr,y=100+Math.sin(a)*rr;s+=`<rect x="${(x-12).toFixed(0)}" y="${(y-12).toFixed(0)}" width="24" height="24" rx="5" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-opacity=".8" transform="rotate(${(R()*60).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`;}
+    if(d.rim)s+=`<circle cx="100" cy="100" r="76" fill="none" stroke="${d.rim}" stroke-width="10"/>`;
+    s+=`<circle cx="100" cy="100" r="70" fill="url(#${id})"/>`;
+    if(d.straw)s+=`<path d="M118 82L188 22" stroke="${d.straw}" stroke-width="7" stroke-linecap="round"/>`;
+    return s+'</svg>';
+  }
+  if(d.kind==='leaf'){
+    s+=`<path d="M18 120C40 50 120 20 186 40C170 110 100 170 20 150Z" fill="#4E7F3A"/><path d="M24 146C70 110 120 70 182 44" stroke="#7FA85E" stroke-width="2" fill="none"/>`+[0,1,2,3,4,5].map(i=>`<path d="M${50+i*22} ${126-i*16}l${-14+i} ${-26+i*2}" stroke="#6E9A51" stroke-width="1.2"/>`).join('');
+  }else{
+    const pr=d.small?70:88;
+    s+=`<circle cx="100" cy="106" r="${pr}" fill="#E9DDC8"/><circle cx="100" cy="100" r="${pr}" fill="#FFFFFF" stroke="#E6DAC5" stroke-width="2"/><circle cx="100" cy="100" r="${pr-12}" fill="none" stroke="#C08A2E" stroke-width="2.2" stroke-dasharray="1.5 5"/><circle cx="100" cy="100" r="${pr-18}" fill="#FAF6EE"/>`;
+  }
+  if(d.sauce&&d.kind!=='glass')s+=`<path d="${blob(100,100,d.sr||56,d.rough||.18,R)}" fill="${d.sauce}"/><path d="${blob(96,96,(d.sr||56)*.62,.2,R)}" fill="${d.sauce2||d.sauce}" opacity=".55"/>`;
+  (d.pcs||[]).forEach(g=>{for(let i=0;i<g.n;i++){const a=(i/g.n)*6.28+R()*.8,rr=g.n===1?0:(g.spread||28)*(.6+R()*.5),x=100+Math.cos(a)*rr,y=100+Math.sin(a)*rr,rot=(R()*180).toFixed(0);
+    s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><ellipse rx="${g.rx}" ry="${g.ry}" fill="${g.c}"/>${g.edge?`<ellipse rx="${g.rx}" ry="${g.ry}" fill="none" stroke="${g.edge}" stroke-width="3"/>`:''}${g.stripe?`<path d="M${-g.rx*.6} -4h${g.rx*1.2}M${-g.rx*.6} 5h${g.rx*1.2}" stroke="${g.stripe}" stroke-width="3" stroke-linecap="round"/>`:''}<ellipse cx="${-g.rx*.3}" cy="${-g.ry*.35}" rx="${g.rx*.4}" ry="${g.ry*.25}" fill="#fff" opacity=".22"/></g>`;}});
+  (d.gar||[]).forEach(g=>{for(let i=0;i<g.n;i++){const a=R()*6.28,rr=R()*(g.spread||50),x=100+Math.cos(a)*rr,y=100+Math.sin(a)*rr;
+    s+=g.t==='strip'?`<rect x="${(x-6).toFixed(0)}" y="${(y-1.6).toFixed(0)}" width="12" height="3.2" rx="1.6" fill="${g.c}" transform="rotate(${(R()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(g.r||2)*(0.6+R()*.6)}" fill="${g.c}"/>`;}});
+  s+=`<circle cx="100" cy="100" r="70" fill="url(#${id})"/>`;
+  return s+'</svg>';
+}
+
+/* ---------- data ---------- */
+const CATS=['Semua','Gulai & Kalio','Rendang & Bakar','Sayur & Sambal','Minuman','Kue'];
+const M=[
+ {id:'tunjang',c:1,n:'Gulai Tunjang',p:32000,t:'Kikil sapi empuk dalam kuah gulai kuning yang kental dan wangi.',v:{seed:3,sauce:'#E58A2B',sauce2:'#F2A94A',pcs:[{n:4,c:'#EBDDC2',rx:15,ry:10,edge:'#D9C4A0'}],gar:[{t:'strip',n:10,c:'#C0301E'}]}},
+ {id:'kepalaikan',c:1,n:'Gulai Kepala Ikan Kakap',p:65000,t:'Kepala kakap segar, kuah asam pedas, dan kacang panjang.',v:{seed:9,sauce:'#E9952F',sauce2:'#F5B055',sr:60,pcs:[{n:1,c:'#DCCAA8',rx:38,ry:26,edge:'#C9B188'},{n:4,c:'#6E8B3D',rx:4,ry:13,spread:44}],gar:[{t:'strip',n:8,c:'#C0301E'}]}},
+ {id:'gulaiayam',c:1,n:'Gulai Ayam',p:26000,t:'Ayam kampung dimasak perlahan dengan santan dan daun kunyit.',v:{seed:5,sauce:'#E7A23C',sauce2:'#F3BE62',pcs:[{n:3,c:'#D9A55E',rx:17,ry:12,edge:'#C28A40'}],gar:[{t:'strip',n:6,c:'#5D8A3A'}]}},
+ {id:'kalio',c:1,n:'Kalio Daging',p:34000,t:'Adik rendang: bumbunya sama, kuahnya masih basah dan legit.',v:{seed:12,sauce:'#A8551F',sauce2:'#C26D2C',pcs:[{n:4,c:'#6B3518',rx:13,ry:10}],gar:[{t:'dot',n:16,c:'#E0A24A',r:1.6}]}},
+ {id:'rendang',c:2,n:'Rendang Daging',p:35000,t:'Diaduk enam jam di atas kayu hingga hitam, kering, dan meresap.',v:{seed:21,sauce:'#5A2E14',sauce2:'#6E3A1A',rough:.4,sr:58,pcs:[{n:5,c:'#3E1D0C',rx:15,ry:11,edge:'#2C1307'}],gar:[{t:'dot',n:40,c:'#8A4A22',r:2.2}]}},
+ {id:'ayampop',c:2,n:'Ayam Pop',p:28000,t:'Ayam kukus-goreng pucat yang lembut, dengan sambal merah khas.',v:{seed:4,pcs:[{n:1,c:'#F2E3BF',rx:40,ry:30,edge:'#E2CC9C'}],sauce:null,gar:[{t:'dot',n:1,c:'#C8402A',r:14,spread:2}],extra:'pop'}},
+ {id:'ayambakar',c:2,n:'Ayam Bakar Padang',p:30000,t:'Dibakar setelah dimasak bumbu gulai, sedikit gosong di tepi.',v:{seed:8,sauce:'#C66A23',sr:46,rough:.3,pcs:[{n:1,c:'#8E4A1E',rx:40,ry:28,stripe:'#4A220C'}],gar:[{t:'strip',n:6,c:'#5D8A3A'}]}},
+ {id:'dendeng',c:2,n:'Dendeng Batokok',p:38000,t:'Daging dipukul tipis, digoreng renyah, ditimpa lado mudo.',v:{seed:15,pcs:[{n:3,c:'#5C2A14',rx:30,ry:14,edge:'#47200F',spread:22}],gar:[{t:'strip',n:26,c:'#4E8A3A',spread:46},{t:'dot',n:14,c:'#CFE08A',r:1.6}]}},
+ {id:'singkong',c:3,n:'Gulai Daun Singkong',p:10000,t:'Pucuk singkong muda dalam kuah santan kuning yang ringan.',v:{seed:31,sauce:'#E0A63A',sauce2:'#EDBD5D',pcs:[{n:9,c:'#4F7A35',rx:8,ry:5,spread:36}]}},
+ {id:'ladohijau',c:3,n:'Sambal Lado Hijau',p:6000,t:'Cabai hijau ditumbuk kasar dengan bawang dan tomat hijau.',v:{seed:2,small:true,sauce:'#7FA34A',sauce2:'#9BBE5E',rough:.45,sr:44,gar:[{t:'dot',n:30,c:'#DCEBA0',r:1.6,spread:36}]}},
+ {id:'terung',c:3,n:'Terung Balado',p:12000,t:'Terung ungu lembut berbalut sambal merah manis pedas.',v:{seed:17,sauce:'#C8402A',sauce2:'#DE5A3A',rough:.3,pcs:[{n:4,c:'#5B3A5E',rx:17,ry:9,edge:'#3F2541'}],gar:[{t:'dot',n:12,c:'#F08B5A',r:1.8}]}},
+ {id:'perkedel',c:3,n:'Perkedel Kentang',p:5000,t:'Kentang tumbuk, daun bawang, digoreng berbalut telur.',v:{seed:6,pcs:[{n:3,c:'#C98A3A',rx:20,ry:18,edge:'#A86E28',spread:26}],gar:[{t:'dot',n:18,c:'#6E8B3D',r:1.4}]}},
+ {id:'tehtalua',c:4,n:'Teh Talua',p:18000,t:'Teh kental dikocok dengan kuning telur hingga berbusa lembut.',v:{seed:41,kind:'glass',sauce:'#B57A3E',foam:'#EBD3A6'}},
+ {id:'estebak',c:4,n:'Es Tebak',p:20000,t:'Es serut, tebak tepung beras, cincau, alpukat, dan sirup merah.',v:{seed:44,kind:'glass',sauce:'#F0C6BE',bits:[{n:8,c:'#2F3B2A',s:12},{n:6,c:'#8BB65A',s:11},{n:5,c:'#E44C4C',s:9}],ice:3,straw:'#B8321F'}},
+ {id:'kawa',c:4,n:'Kawa Daun',p:15000,t:'Seduhan daun kopi sangrai, disajikan di batok kelapa.',v:{seed:47,kind:'glass',sauce:'#8B5A2B',rim:'#6B4A2E',foam:null}},
+ {id:'esteh',c:4,n:'Es Teh Manis',p:7000,t:'Teh tubruk wangi, gula tebu, dan banyak es batu.',v:{seed:49,kind:'glass',sauce:'#B0642A',ice:4,straw:'#E3A21A'}},
+ {id:'lamang',c:5,n:'Lamang Tapai',p:16000,t:'Ketan bakar dalam bambu disantap bersama tapai ketan hitam.',v:{seed:52,kind:'leaf',pcs:[{n:3,c:'#F4EBD8',rx:20,ry:20,edge:'#CDB78C',spread:30}],sauce:null,gar:[{t:'dot',n:24,c:'#3A2230',r:3.2,spread:22}]}},
+ {id:'lapek',c:5,n:'Lapek Bugih',p:8000,t:'Ketan hitam isi unti kelapa, dibungkus daun pisang kukus.',v:{seed:55,kind:'leaf',pcs:[{n:3,c:'#6A8F3C',rx:24,ry:16,edge:'#4E7030',spread:30}]}},
+ {id:'pinyaram',c:5,n:'Pinyaram',p:10000,t:'Kue gula aren bertepi renda, garing di luar lembut di dalam.',v:{seed:58,kind:'leaf',pcs:[{n:3,c:'#4A2A18',rx:23,ry:22,edge:'#8A5A30',spread:30}]}}
+];
+M.forEach(m=>{m.svg=plate(m.v);});
+
+/* hero plates */
+const rend=M.find(m=>m.id==='rendang'),gul=M.find(m=>m.id==='tunjang'),lado=M.find(m=>m.id==='ladohijau');
+$('#plA').innerHTML=`<div class="spin">${rend.svg}</div>`;$('#plB').innerHTML=`<div class="spin">${gul.svg}</div>`;$('#plC').innerHTML=`<div class="spin">${lado.svg}</div>`;
+
+/* headline words */
+const h1=$('#h1');let wi=0;
+h1.innerHTML=h1.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(x=>x).map(t=>/^\s+$/.test(t)?' ':`<span class="w" style="transition-delay:${(wi++)*80}ms">${t}</span>`).join('');
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+addEventListener('scroll',()=>$('header').classList.toggle('solid',scrollY>20),{passive:true});
+
+/* ---------- tabs & dishes ---------- */
+const tabs=$('#tabs'),ind=$('#ind'),dishes=$('#dishes');let cat=0;
+CATS.forEach((c,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=c;b.setAttribute('aria-selected',i===0);b.tabIndex=i===0?0:-1;b.onclick=()=>setCat(i);tabs.appendChild(b);});
+const tabBtns=[...tabs.querySelectorAll('button')];
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=(cat+(e.key==='ArrowRight'?1:-1)+CATS.length)%CATS.length;setCat(n);tabBtns[n].focus();});
+function moveInd(){const b=tabBtns[cat];ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`;}
+function setCat(i){cat=i;tabBtns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;});moveInd();renderDishes();}
+const order={};
+function ctrl(m){const q=order[m.id]||0;return q?`<div class="qty" role="group" aria-label="Jumlah ${m.n}"><button data-a="-" data-id="${m.id}" aria-label="Kurangi ${m.n}">−</button><span class="num">${q}</span><button data-a="+" data-id="${m.id}" aria-label="Tambah ${m.n}">+</button></div>`
+  :`<button class="add" data-a="add" data-id="${m.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Tambah</button>`;}
+function renderDishes(){
+  const list=M.filter(m=>cat===0||m.c===cat);
+  dishes.innerHTML=list.map((m,i)=>`<article class="card" style="animation-delay:${i*40}ms"><div class="plate" data-p="${m.id}">${m.svg}</div><h3>${m.n}</h3><p>${m.t}</p><div class="card-foot"><strong class="num">${rp(m.p)}</strong><span class="ctl" data-c="${m.id}">${ctrl(m)}</span></div></article>`).join('');
+}
+function refreshCtl(id){const el=dishes.querySelector(`[data-c="${id}"]`);if(el)el.innerHTML=ctrl(M.find(m=>m.id===id));}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+  if(a==='add'||a==='+'){order[id]=(order[id]||0)+1;if(a==='add')fly(id,b);}
+  else{order[id]=Math.max(0,(order[id]||0)-1);if(!order[id])delete order[id];}
+  refreshCtl(id);renderTray();});
+renderDishes();
+addEventListener('load',moveInd);moveInd();addEventListener('resize',moveInd);
+if(document.fonts)document.fonts.ready.then(moveInd);
+
+/* ---------- tray ---------- */
+const tray=$('#tray'),items=$('#items'),totalEl=$('#total');let shownTotal=0,tAnim;
+function renderTray(){
+  const ids=Object.keys(order);let total=0,count=0;
+  items.innerHTML=ids.map(id=>{const m=M.find(x=>x.id===id),q=order[id];total+=m.p*q;count+=q;
+    return `<li>${m.svg}<div><div class="nm">${m.n}</div><div class="sub num">${q} × ${rp(m.p)}</div></div><div class="qty"><button data-a="-" data-id="${id}" aria-label="Kurangi ${m.n}">−</button><span class="num">${q}</span><button data-a="+" data-id="${id}" aria-label="Tambah ${m.n}">+</button></div></li>`;}).join('');
+  $('#empty').style.display=ids.length?'none':'block';$('#clearBtn').hidden=!ids.length;
+  $('#orderN').textContent=count;$('#traySum').textContent=count?`${count} item · ${rp(total)}`:'Belum ada hidangan';
+  const wa=$('#waBtn');wa.setAttribute('aria-disabled',!count);
+  const lines=ids.map(id=>{const m=M.find(x=>x.id===id);return `• ${m.n} × ${order[id]} = ${rp(m.p*order[id])}`;});
+  wa.href=`https://wa.me/${WA}?text=`+encodeURIComponent(`Assalamualaikum, Rangkiang Ambun. Saya mau pesan:\n${lines.join('\n')}\n\nTotal: ${rp(total)}\nTerima kasih.`);
+  countTo(total);
+}
+function countTo(to){const from=shownTotal,t0=performance.now();cancelAnimationFrame(tAnim);
+  const st=n=>{const p=RM?1:Math.min(1,(n-t0)/500),e=1-Math.pow(1-p,3);shownTotal=Math.round(from+(to-from)*e);totalEl.textContent=rp(Math.round(shownTotal/100)*100);if(p<1)tAnim=requestAnimationFrame(st);else{shownTotal=to;totalEl.textContent=rp(to);}};tAnim=requestAnimationFrame(st);}
+$('#clearBtn').onclick=()=>{for(const k in order)delete order[k];renderDishes();renderTray();};
+renderTray();
+const mob=()=>innerWidth<=980,scrim=$('#scrim');
+function setOpen(o){tray.classList.toggle('open',o);scrim.classList.toggle('show',o);$('#trayBar').setAttribute('aria-expanded',o);}
+$('#trayBar').onclick=()=>{if(mob())setOpen(!tray.classList.contains('open'));};
+scrim.onclick=()=>setOpen(false);
+$('#orderBtn').onclick=e=>{if(mob()){e.preventDefault();setOpen(true);}};
+
+function fly(id,from){
+  const pulse=()=>{tray.classList.remove('pulse');void tray.offsetWidth;tray.classList.add('pulse');const ob=$('#orderBtn');ob.classList.remove('bump');void ob.offsetWidth;ob.classList.add('bump');};
+  const src=dishes.querySelector(`[data-p="${id}"]`);
+  if(RM||!src||!from.animate){pulse();return;}
+  const a=src.getBoundingClientRect(),tgt=(mob()?$('#trayBar'):$('#total')).getBoundingClientRect();
+  const f=document.createElement('div');f.className='flyer';f.innerHTML=M.find(m=>m.id===id).svg;document.body.appendChild(f);
+  const x0=a.left+a.width/2-32,y0=a.top+a.height/2-32,x1=tgt.left+tgt.width/2-32,y1=tgt.top+tgt.height/2-32,k=[];
+  for(let i=0;i<=12;i++){const t=i/12,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-Math.sin(t*Math.PI)*160;k.push({transform:`translate(${x}px,${y}px) scale(${1.4-t*.8}) rotate(${t*200}deg)`,opacity:t>.9?.3:1});}
+  f.animate(k,{duration:650,easing:'cubic-bezier(.45,0,.55,1)'}).onfinish=()=>{f.remove();pulse();};
+}
+
+/* ---------- hours ---------- */
+const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const H={0:[[540,1320]],1:[[600,1290]],2:[[600,1290]],3:[[600,1290]],4:[[600,1290]],5:[[600,690],[780,1290]],6:[[540,1320]]};
+const hm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}.${String(m%60).padStart(2,'0')}`;
+function status(now=new Date()){
+  const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+  for(const [a,b] of H[d])if(m>=a&&m<b)return{open:true,txt:`Buka sekarang · tutup ${hm(b)}`,long:`Kami <b>buka sekarang</b>. Dapur tutup pukul ${hm(b)}.`};
+  for(let k=0;k<8;k++){const dd=(d+k)%7;for(const [a] of H[dd]){if(k===0&&a<=m)continue;
+    const when=k===0?`pukul ${hm(a)}`:k===1?`besok ${hm(a)}`:`${DAYS[dd]} ${hm(a)}`;
+    const why=(d===5&&k===0&&m>=690&&m<780)?' (jeda salat Jumat)':'';
+    return{open:false,txt:`Sedang tutup${why} · buka ${when}`,long:`Kami <b>sedang tutup</b>${why}. Buka lagi ${when}.`};}}
+}
+const ht=$('#htable');
+ht.innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr data-d="${d}"><td>${DAYS[d]}</td><td class="num">${H[d].map(([a,b])=>hm(a)+'–'+hm(b)).join(', ')}</td></tr>`).join('');
+function tick(){const now=new Date(),s=status(now);
+  $('#clock').textContent=`${String(now.getHours()).padStart(2,'0')}.${String(now.getMinutes()).padStart(2,'0')}.${String(now.getSeconds()).padStart(2,'0')}`;
+  const hs=$('#heroStatus');hs.classList.toggle('closed',!s.open);hs.querySelector('.st-text').textContent=s.txt;
+  if($('#liveText').dataset.v!==s.long){$('#liveText').innerHTML=s.long;$('#liveText').dataset.v=s.long;}
+  ht.querySelectorAll('tr').forEach(r=>r.classList.toggle('today',+r.dataset.d===now.getDay()));}
+tick();setInterval(tick,1000);
+
+/* ---------- reservation ---------- */
+const rDate=$('#rDate'),rTime=$('#rTime');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=new Date();rDate.min=iso(today);rDate.value=iso(new Date(today.getTime()+86400000));
+function slots(){const [y,mo,da]=rDate.value.split('-').map(Number);if(!y){rTime.innerHTML='<option value="">Pilih tanggal dulu</option>';return;}
+  const d=new Date(y,mo-1,da).getDay(),out=[];H[d].forEach(([a,b])=>{for(let t=a;t<=b-60;t+=30)out.push(hm(t));});
+  rTime.innerHTML='<option value="">Pilih jam</option>'+out.map(t=>`<option${t==='12.00'?' selected':''}>${t}</option>`).join('');}
+rDate.addEventListener('change',slots);slots();
+let guests=4;const gOut=$('#gOut');
+$('#gMinus').onclick=()=>{guests=Math.max(1,guests-1);gOut.textContent=guests+' orang';};
+$('#gPlus').onclick=()=>{guests=Math.min(20,guests+1);gOut.textContent=guests+' orang';};
+function setErr(inp,id,msg){$('#'+id).textContent=msg;inp.closest('.f').classList.toggle('bad',!!msg);inp.setAttribute('aria-invalid',!!msg);return !msg;}
+$('#resForm').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('#rName'),p=$('#rPhone');let ok=true;
+  ok&=setErr(n,'eName',n.value.trim().length<2?'Mohon isi nama pemesan.':'');
+  ok&=setErr(p,'ePhone',/^(\+?62|0)8\d{7,11}$/.test(p.value.replace(/[\s-]/g,''))?'':'Nomor WhatsApp belum valid, contoh 0812 3456 7890.');
+  ok&=setErr(rDate,'eDate',!rDate.value||rDate.value<iso(new Date())?'Pilih tanggal hari ini atau setelahnya.':'');
+  ok&=setErr(rTime,'eTime',rTime.value?'':'Pilih jam kedatangan.');
+  if(!ok){const f=document.querySelector('.f.bad input,.f.bad select');f&&f.focus();return;}
+  const [y,mo,da]=rDate.value.split('-').map(Number),dt=new Date(y,mo-1,da);
+  const tgl=dt.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+  const txt=`Atas nama ${n.value.trim()}, ${guests} orang, ${tgl} pukul ${rTime.value}.`;
+  $('#cText').textContent=txt+' Kami akan menghubungi '+p.value.trim()+' untuk konfirmasi.';
+  $('#cWa').href=`https://wa.me/${WA}?text=`+encodeURIComponent(`Halo Rangkiang Ambun, saya mau reservasi meja. ${txt}${$('#rNote').value.trim()?' Catatan: '+$('#rNote').value.trim():''}`);
+  $('#confirm').classList.add('show');});
+
+/* ---------- route draw + reveal ---------- */
+const route=$('#route');
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);
+  if(e.target.contains(route)&&!RM){route.animate([{strokeDashoffset:420,opacity:0},{strokeDashoffset:0,opacity:1}],{duration:1600,easing:'cubic-bezier(.2,.8,.2,1)'});}}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(r=>rio.observe(r));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "slug": "sorot-kursor",
+  "judul": "Sorot Kursor Bukit Lintang",
+  "tipe": "komponen",
+  "industri": "Umum",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Senter kursor yang menyingkap peta bintang, bento bertepi berpendar ke arah kursor, plus fallback sentuh.",
+  "efek": ["senter mask radial", "tepi bento berpendar", "judul menyala background-clip"],
+  "baru": true
+}

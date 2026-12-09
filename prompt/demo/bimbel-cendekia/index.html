@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cendekia — Demo Prompt Zul Labs</title>
+<meta name="description" content="Cendekia, bimbingan belajar SD–SMA dengan kelas kecil maksimal 8 siswa dan rapor perkembangan bulanan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Kalam:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7EE; --ink:#1D2A24; --mut:#5B655F; --board:#1F3B33; --chalk:#F3F1E7;
+  --cy:#F2D06B; --bata:#C8573A; --sage:#8FB8A2; --wood:#8A5A3B;
+  --line:rgba(29,42,36,.13); --card:#FFFFFF;
+  --serif:"Young Serif", Georgia, serif; --sans:"Figtree", system-ui, sans-serif; --hand:"Kalam", "Comic Sans MS", cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bata);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(32px,4.2vw,50px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--bata);margin:0 0 14px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.sub{color:var(--mut);max-width:560px;margin:14px 0 0}
+section{padding:clamp(64px,9vw,112px) 0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(251,247,238,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.sc{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:23px}
+.brand svg{width:34px;height:34px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;color:var(--mut)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s, background .2s, box-shadow .2s}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#2c3d35}
+.btn-cy{background:var(--cy);color:var(--ink);box-shadow:0 2px 0 #c9a83e}
+.btn-cy:hover{background:#f5da82}
+.btn-ghost{background:transparent;color:var(--chalk);border:1.5px dashed rgba(243,241,231,.55)}
+.btn-ghost:hover{border-color:var(--chalk);background:rgba(243,241,231,.06)}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding:28px 0 0}
+.frame{position:relative;padding:14px;border-radius:18px;
+  background:repeating-linear-gradient(91deg,rgba(0,0,0,.07) 0 2px,transparent 2px 11px),repeating-linear-gradient(89deg,rgba(255,255,255,.05) 0 1px,transparent 1px 7px),linear-gradient(180deg,#9C6846,#7A4D31);
+  box-shadow:0 40px 70px -40px rgba(60,35,15,.65),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.2)}
+.board{position:relative;overflow:hidden;border-radius:8px;padding:clamp(22px,4.4vw,60px) clamp(20px,4.4vw,64px) clamp(30px,4.4vw,56px);
+  background:radial-gradient(60% 50% at 22% 30%,rgba(255,255,255,.06),transparent 70%),radial-gradient(40% 40% at 80% 78%,rgba(255,255,255,.045),transparent 70%),var(--board);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.28),inset 0 14px 40px rgba(0,0,0,.28);color:var(--chalk)}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.board::after{content:"";position:absolute;inset:-20%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 30%,rgba(243,241,231,.035) 36%,transparent 44%),linear-gradient(97deg,transparent 58%,rgba(243,241,231,.03) 63%,transparent 70%);transform:rotate(-4deg)}
+.bgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-areas:"date doodle" "head doodle" "lead doodle" "cta doodle";column-gap:clamp(24px,4vw,64px);align-items:start}
+.date{grid-area:date;font-family:var(--hand);font-size:19px;color:rgba(243,241,231,.72);margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.date::after{content:"";height:2px;width:60px;background:rgba(243,241,231,.35);border-radius:2px}
+.headline{grid-area:head;width:100%;max-width:640px;height:auto;overflow:visible}
+.headline text{font-family:var(--hand);font-weight:700;font-size:118px;fill:var(--chalk);fill-opacity:0;stroke:var(--chalk);stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420}
+.headline .uline{fill:none;stroke:var(--cy);stroke-width:7;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
+.lead{grid-area:lead;max-width:520px;margin:18px 0 0;font-size:clamp(17px,1.5vw,19px);color:rgba(243,241,231,.84)}
+.cta{grid-area:cta;display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;opacity:0;transform:translateY(10px)}
+.doodles{grid-area:doodle;width:100%;max-width:380px;justify-self:end;align-self:center;height:auto;overflow:visible}
+.doodles .dd{fill:none;stroke:var(--chalk);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
+.doodles .dd.y{stroke:var(--cy)}
+.doodles text{font-family:var(--hand);fill:var(--chalk);opacity:0}
+.doodles text.y{fill:var(--cy)}
+.chalky{filter:url(#chalk)}
+.tray{position:relative;height:20px;margin:-4px -10px 0;border-radius:4px 4px 10px 10px;background:linear-gradient(180deg,#A36D4A,#6F4429);box-shadow:0 14px 24px -14px rgba(60,35,15,.6)}
+.tray i{position:absolute;bottom:15px;height:9px;border-radius:3px;background:linear-gradient(180deg,#fff,#E6E2D3);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.tray i:nth-child(1){left:9%;width:52px}
+.tray i:nth-child(2){left:calc(9% + 62px);width:34px;background:linear-gradient(180deg,#F7DD8A,#E3C25A)}
+.tray i:nth-child(3){left:calc(9% + 104px);width:22px}
+.tray b{position:absolute;bottom:15px;right:12%;width:118px;height:30px;border-radius:5px;background:linear-gradient(180deg,#D7B48C 0 58%,#3B3A36 58%);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+
+/* stats */
+.stats{padding:clamp(40px,6vw,64px) 0 0}
+.stats ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats li{padding:6px 22px;border-left:1px solid var(--line)}
+.stats li:first-child{border-left:0;padding-left:0}
+.stats strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.1}
+.stats span{color:var(--mut);font-size:15px}
+
+/* programs */
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.progs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.pcard{position:relative;display:flex;flex-direction:column;padding:34px 22px 22px 44px;border:1px solid var(--line);border-radius:6px 6px 14px 14px;
+  background:linear-gradient(90deg,transparent 28px,#EDC6B8 28px 29.5px,transparent 29.5px),repeating-linear-gradient(180deg,var(--card) 0 27px,#E4ECE7 27px 28px);
+  box-shadow:0 22px 34px -28px rgba(29,42,36,.45);transition:transform .25s ease, box-shadow .25s ease}
+.pcard:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 30px 40px -28px rgba(29,42,36,.5)}
+.pcard .tab{position:absolute;top:-13px;left:44px;padding:4px 12px 3px;border-radius:7px 7px 0 0;background:var(--c);color:var(--tc,var(--ink));font-size:13px;font-weight:700}
+.pcard h3{font-size:24px;line-height:28px;margin:0 0 14px;min-height:56px}
+.pcard ul{list-style:none;margin:0 0 14px;padding:0;line-height:28px;font-size:15.5px;color:#34413b}
+.pcard li{display:flex;gap:8px;align-items:flex-start}
+.pcard li svg{flex:0 0 16px;width:16px;height:16px;margin-top:6px;color:var(--bata)}
+.pcard .meta{font-size:14px;color:var(--mut);line-height:28px;margin:auto 0 0}
+.pcard .price{font-family:var(--serif);font-size:28px;line-height:42px}
+.pcard .price small{font-family:var(--sans);font-size:14px;color:var(--mut)}
+.pcard .btn{margin-top:12px;min-height:44px;width:100%;background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.pcard .btn:hover{background:var(--ink);color:var(--paper)}
+
+/* testimonials */
+.testi{background:#EAF0EA}
+.tgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ctrl{display:flex;align-items:center;gap:12px;margin-top:30px}
+.rbtn{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.rbtn:hover{background:var(--ink);color:var(--paper)}
+.rbtn svg{width:20px;height:20px}
+.dots{display:flex;gap:8px;margin-left:10px}
+.dots button{width:10px;height:10px;padding:0;border-radius:6px;border:0;background:rgba(29,42,36,.25);cursor:pointer;transition:width .3s, background .3s}
+.dots button[aria-current="true"]{width:28px;background:var(--bata)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 50px -40px rgba(29,42,36,.5)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(28px,4.4vw,56px);display:flex;flex-direction:column;min-height:330px}
+.slide .q{width:44px;height:44px;color:var(--sage);margin-bottom:18px}
+.slide blockquote{margin:0;font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.35}
+.slide .who{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:28px}
+.slide .ini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--board);color:var(--chalk);font-family:var(--hand);font-size:22px;font-weight:700}
+.slide .who b{display:block;font-weight:600}
+.slide .who span{color:var(--mut);font-size:15px}
+.slide .tag{margin-left:auto;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#F1EEE3;color:#4a544f;white-space:nowrap}
+.note{font-size:13.5px;color:var(--mut);margin-top:18px}
+
+/* schedule */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.daytabs{display:none}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:28px}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 2px 10px;border-bottom:2px solid var(--ink);font-weight:700}
+.dh em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--bata);padding:2px 8px;border-radius:999px}
+.col.today .dh{border-color:var(--bata)}
+.ses{position:relative;margin-top:12px;padding:12px 12px 12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;background:var(--card);transition:opacity .2s ease, transform .2s ease, filter .2s ease}
+.ses.dim{opacity:.28;transform:scale(.96);filter:grayscale(1)}
+.ses time{display:block;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.ses b{display:block;font-weight:600;font-size:15.5px;line-height:1.3;margin:3px 0 2px}
+.ses .m{font-size:13px;color:var(--mut)}
+.ses .m.low{color:var(--bata);font-weight:600}
+.ses button{margin-top:10px;width:100%;min-height:36px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.ses button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.ses button:disabled{border-style:dashed;border-color:rgba(29,42,36,.3);color:var(--mut);cursor:not-allowed}
+
+/* form */
+.daftar{background:linear-gradient(180deg,var(--paper),#F4EEDF)}
+.fgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.steps{list-style:none;margin:30px 0 0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 22px 56px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--board);color:var(--chalk);font-family:var(--hand);font-weight:700;font-size:20px}
+.steps li::after{content:"";position:absolute;left:18px;top:42px;bottom:4px;border-left:2px dashed rgba(29,42,36,.2)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--mut);font-size:15.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,40px);box-shadow:0 34px 60px -48px rgba(29,42,36,.6)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.row2>*,.fgrid>*,.tgrid>*{min-width:0}
+.field{margin-bottom:18px;border-radius:12px;transition:box-shadow .4s}
+.field.flash{box-shadow:0 0 0 4px rgba(242,208,107,.75)}
+.field>label,.field legend{display:block;font-weight:600;font-size:15px;margin-bottom:7px;padding:0}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+.inp{width:100%;min-height:50px;padding:0 15px;border-radius:12px;border:1.5px solid rgba(29,42,36,.2);background:#FFFEFB;transition:border-color .2s, box-shadow .2s}
+.inp:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(143,184,162,.35)}
+.inp[aria-invalid="true"]{border-color:var(--bata)}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:42px;background:#FFFEFB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231D2A24' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+select.inp:disabled{color:#98a19c;background-color:#F6F3EA}
+.err{display:block;min-height:0;color:var(--bata);font-size:13.5px;font-weight:500;margin-top:5px}
+.err:empty{display:none}
+.jchips{display:flex;gap:10px}
+.jchips label{flex:1}
+.jchips input{position:absolute;opacity:0;pointer-events:none}
+.jchips span{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;border:1.5px solid rgba(29,42,36,.2);font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.jchips input:checked+span{background:var(--board);border-color:var(--board);color:var(--chalk)}
+.jchips input:focus-visible+span{outline:3px solid var(--bata);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;margin:4px 0 22px;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--board);flex:0 0 22px}
+.submit{width:100%;min-height:54px;font-size:17px}
+.fine{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
+.ticket{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.ticket header{background:var(--board);color:var(--chalk);padding:22px 26px;font-family:var(--hand);font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ticket header strong{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--cy);letter-spacing:.02em}
+.ticket dl{margin:0;padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;border-bottom:2px dashed var(--line)}
+.ticket dt{color:var(--mut);font-size:14.5px}
+.ticket dd{margin:0;font-weight:600}
+.ticket p{margin:0;padding:18px 26px 4px;color:var(--mut);font-size:15px}
+.ticket .btn{margin:14px 26px 24px}
+
+/* footer */
+footer{background:var(--board);color:var(--chalk);padding:60px 0 90px;position:relative}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer .brand{color:var(--chalk)}
+footer p,footer li{color:rgba(243,241,231,.72);font-size:15.5px}
+footer h3{font-family:var(--hand);font-weight:700;font-size:21px;margin-bottom:8px;color:var(--cy)}
+footer ul{list-style:none;padding:0;margin:0}
+footer .copy{margin-top:40px;padding-top:20px;border-top:1px solid rgba(243,241,231,.15);font-size:13.5px;color:rgba(243,241,231,.55)}
+
+.ribbon{position:fixed;right:14px;bottom:14px;z-index:60;background:var(--ink);color:#fff;font:600 12.5px/1 var(--sans);padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
+.ribbon:hover{background:var(--bata)}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .progs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .days{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .tgrid,.fgrid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .bgrid{grid-template-columns:1fr;grid-template-areas:"date" "head" "doodle" "lead" "cta"}
+  .doodles{max-width:230px;justify-self:start;margin:8px 0 -4px}
+  .stats ul{grid-template-columns:1fr 1fr;row-gap:18px}
+  .stats li:nth-child(3){border-left:0;padding-left:0}
+  .progs{grid-template-columns:1fr}
+  .pcard h3{min-height:0}
+  .daytabs{display:flex;gap:6px;margin-top:24px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .daytabs button{flex:1 0 auto;min-width:48px;min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2;font-size:15px}
+  .daytabs button small{font-weight:500;font-size:11.5px;color:var(--mut)}
+  .daytabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .daytabs button[aria-selected="true"] small{color:rgba(251,247,238,.7)}
+  .days{grid-template-columns:1fr;margin-top:8px}
+  .col{display:none}
+  .col.on{display:block}
+  .dh{display:none}
+  .row2{grid-template-columns:1fr;gap:0}
+  .slide{min-height:0}
+  .slide .who{flex-wrap:wrap}
+  .slide .tag{margin-left:60px}
+  .fcols{grid-template-columns:1fr}
+  .tray b{width:84px}
+  .ribbon{font-size:11px;padding:8px 11px;right:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="chalk" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.45" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
+      <feTurbulence type="turbulence" baseFrequency=".06" numOctaves="1" seed="2" result="w"/>
+      <feDisplacementMap in="c" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Cendekia, ke atas">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1F3B33"/><path d="M6 14 17 9l11 5-11 5-11-5Z" fill="none" stroke="#F3F1E7" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 16.6v5.2c0 1.6 2.7 3 6 3s6-1.4 6-3v-5.2" fill="none" stroke="#F3F1E7" stroke-width="1.8"/><path d="M28 14v6" stroke="#F2D06B" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Cendekia
+    </a>
+    <ul>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#jadwal">Jadwal</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+    </ul>
+    <a class="btn btn-ink" href="#daftar">Daftar</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hl-title">
+    <div class="wrap">
+      <div class="frame">
+        <div class="board" id="board">
+          <div class="bgrid">
+            <p class="date"><span id="today">Hari ini</span></p>
+            <h1 class="sr" id="hl-title">Belajar jadi masuk akal.</h1>
+            <svg class="headline" id="hl" viewBox="0 0 640 300" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="c1"><rect id="r1" x="0" y="0" width="0" height="0"/></clipPath>
+                <clipPath id="c2"><rect id="r2" x="0" y="0" width="0" height="0"/></clipPath>
+              </defs>
+              <g id="hlG" class="chalky">
+                <text id="l1" x="0" y="110" clip-path="url(#c1)">Belajar jadi</text>
+                <text id="l2" x="0" y="250" clip-path="url(#c2)">masuk akal.</text>
+                <path class="uline" id="ul" pathLength="1" d="M6 278 C 120 268, 260 272, 420 266"/>
+              </g>
+              <g id="stick" opacity="0"><rect x="-4" y="-34" width="12" height="40" rx="4" fill="#F3F1E7" transform="rotate(28)"/><rect x="-4" y="-34" width="12" height="9" rx="3" fill="#D9D4C2" transform="rotate(28)"/></g>
+            </svg>
+            <svg class="doodles chalky" viewBox="0 0 330 300" aria-hidden="true" focusable="false">
+              <text x="14" y="44" font-size="38" style="--d:.1s">a² + b² = c²</text>
+              <path class="dd y" pathLength="1" style="--d:.5s" d="M178 26 C 186 6, 226 6, 232 24 C 238 44, 204 54, 186 42 C 176 34, 182 16, 200 12"/>
+              <path class="dd" pathLength="1" style="--d:.2s" d="M40 250 L 214 250 L 40 96 Z"/>
+              <path class="dd" pathLength="1" style="--d:.7s" d="M40 226 H 64 V 250"/>
+              <text x="12" y="180" font-size="30" style="--d:.8s">a</text>
+              <text x="118" y="284" font-size="30" style="--d:.9s">b</text>
+              <text x="136" y="160" font-size="30" style="--d:1s">c</text>
+              <path class="dd" pathLength="1" style="--d:1.1s" d="M232 214 C 284 196, 300 150, 282 112"/>
+              <path class="dd" pathLength="1" style="--d:1.5s" d="M270 124 L 282 110 L 292 128"/>
+              <text class="y" x="236" y="96" font-size="30" font-weight="700" style="--d:1.6s">paham!</text>
+            </svg>
+            <p class="lead">Kelas kecil, paling banyak 8 siswa. Tutor menjelaskan sampai konsepnya benar-benar dipahami, lalu orang tua menerima rapor perkembangan setiap bulan.</p>
+            <div class="cta">
+              <a class="btn btn-cy" href="#daftar">Coba kelas gratis
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="btn btn-ghost" href="#jadwal">Lihat jadwal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tray" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <ul class="rv">
+        <li><strong>12 tahun</strong><span>mengajar di lingkungan yang sama</span></li>
+        <li><strong>18 tutor</strong><span>lulusan pendidikan &amp; sains</span></li>
+        <li><strong>Maks. 8</strong><span>siswa dalam satu kelas</span></li>
+        <li><strong>Bulanan</strong><span>rapor perkembangan untuk orang tua</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="program" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="head-row rv">
+        <div>
+          <p class="eyebrow">Program belajar</p>
+          <h2 id="prog-h">Satu program untuk<br>tiap tahap sekolah.</h2>
+        </div>
+        <p class="sub" style="margin:0;max-width:420px">Semua program mencakup modul cetak, latihan soal, dan sesi konsultasi orang tua setiap akhir bulan.</p>
+      </div>
+      <div class="progs" id="progs"></div>
+    </div>
+  </section>
+
+  <section class="testi" id="testimoni" aria-labelledby="testi-h">
+    <div class="wrap tgrid">
+      <div class="rv">
+        <p class="eyebrow">Testimoni</p>
+        <h2 id="testi-h">Kata mereka yang sudah belajar di sini.</h2>
+        <div class="ctrl">
+          <button class="rbtn" id="prev" type="button" aria-label="Testimoni sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="rbtn" id="next" type="button" aria-label="Testimoni berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dots" id="dots" role="group" aria-label="Pilih testimoni"></div>
+        </div>
+        <p class="note">Nama disamarkan. Testimoni bersifat ilustratif untuk demo.</p>
+      </div>
+      <div class="rv" role="region" aria-roledescription="carousel" aria-label="Testimoni siswa dan orang tua">
+        <div class="slides" id="slides" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jadwal" aria-labelledby="jadwal-h">
+    <div class="wrap">
+      <div class="head-row rv" style="margin-bottom:0">
+        <div>
+          <p class="eyebrow">Jadwal kelas</p>
+          <h2 id="jadwal-h">Pilih jam yang cocok<br>dengan jadwal sekolah.</h2>
+        </div>
+        <div>
+          <div class="filters" role="group" aria-label="Saring jenjang">
+            <button class="chip" type="button" data-f="ALL" aria-pressed="true">Semua</button>
+            <button class="chip" type="button" data-f="SD" aria-pressed="false">SD</button>
+            <button class="chip" type="button" data-f="SMP" aria-pressed="false">SMP</button>
+            <button class="chip" type="button" data-f="SMA" aria-pressed="false">SMA</button>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i style="--c:var(--sage)"></i>SD</span><span><i style="--c:var(--cy)"></i>SMP</span><span><i style="--c:var(--bata)"></i>SMA</span>
+          </div>
+        </div>
+      </div>
+      <div class="daytabs" id="daytabs" role="tablist" aria-label="Hari"></div>
+      <div class="days rv" id="days"></div>
+    </div>
+  </section>
+
+  <section class="daftar" id="daftar" aria-labelledby="daftar-h">
+    <div class="wrap fgrid">
+      <div class="rv">
+        <p class="eyebrow">Pendaftaran</p>
+        <h2 id="daftar-h">Daftar sekarang, mulai minggu depan.</h2>
+        <p class="sub">Isi formulir singkat ini. Tidak ada biaya sampai Anda yakin setelah kelas uji coba.</p>
+        <ol class="steps">
+          <li><b>Kirim formulir</b><span>Kurang dari dua menit, cukup data dasar.</span></li>
+          <li><b>Kelas uji coba gratis</b><span>Siswa ikut satu sesi bersama kelompoknya.</span></li>
+          <li><b>Tes pemetaan singkat</b><span>Tutor melihat bagian mana yang perlu dikuatkan.</span></li>
+          <li><b>Mulai belajar rutin</b><span>Rapor pertama terbit di akhir bulan.</span></li>
+        </ol>
+      </div>
+      <div class="panel rv" id="panel">
+        <form id="form" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="fNama">Nama siswa</label>
+              <input class="inp" id="fNama" name="nama" autocomplete="off" placeholder="mis. Raka Pratama" aria-describedby="eNama">
+              <span class="err" id="eNama"></span>
+            </div>
+            <fieldset class="field" id="fsJ" aria-describedby="eJ">
+              <legend>Jenjang</legend>
+              <div class="jchips">
+                <label><input type="radio" name="j" value="SD"><span>SD</span></label>
+                <label><input type="radio" name="j" value="SMP"><span>SMP</span></label>
+                <label><input type="radio" name="j" value="SMA"><span>SMA</span></label>
+              </div>
+              <span class="err" id="eJ"></span>
+            </fieldset>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="fProg">Program</label>
+              <select class="inp" id="fProg" disabled aria-describedby="eProg"><option value="">Pilih jenjang dulu</option></select>
+              <span class="err" id="eProg"></span>
+            </div>
+            <div class="field" id="sesField">
+              <label for="fSes">Sesi pilihan</label>
+              <select class="inp" id="fSes" disabled aria-describedby="eSes"><option value="">Pilih jenjang dulu</option></select>
+              <span class="err" id="eSes"></span>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="fOrtu">Nama orang tua/wali</label>
+              <input class="inp" id="fOrtu" autocomplete="off" placeholder="mis. Ibu Sari" aria-describedby="eOrtu">
+              <span class="err" id="eOrtu"></span>
+            </div>
+            <div class="field">
+              <label for="fWa">Nomor WhatsApp</label>
+              <input class="inp" id="fWa" inputmode="tel" autocomplete="off" placeholder="08xx xxxx xxxx" aria-describedby="eWa">
+              <span class="err" id="eWa"></span>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="fTrial" checked> Ikut kelas uji coba gratis terlebih dahulu</label>
+          <button class="btn btn-ink submit" type="submit">Kirim pendaftaran</button>
+          <p class="fine">Demo: data tidak dikirim ke mana pun.</p>
+        </form>
+        <div id="done" hidden tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="brand" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#F3F1E7"/><path d="M6 14 17 9l11 5-11 5-11-5Z" fill="none" stroke="#1F3B33" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 16.6v5.2c0 1.6 2.7 3 6 3s6-1.4 6-3v-5.2" fill="none" stroke="#1F3B33" stroke-width="1.8"/><path d="M28 14v6" stroke="#C8573A" stroke-width="1.8" stroke-linecap="round"/></svg>Cendekia</a>
+        <p>Bimbingan belajar SD–SMA dengan kelas kecil.<br>Jl. Kenari No. 14, Kota Contoh.</p>
+      </div>
+      <div>
+        <h3>Jam belajar</h3>
+        <ul><li>Senin–Jumat 14.00–21.00</li><li>Sabtu 08.00–12.00</li><li>Minggu libur</li></ul>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul><li>WhatsApp 0812-0000-1414</li><li>halo@cendekia.contoh</li></ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Cendekia. Merek dan data fiktif untuk keperluan demo.</p>
+  </div>
+</footer>
+
+<a class="ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rp = n => 'Rp' + n.toLocaleString('id-ID');
+  const check = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
+
+  /* ---------- data ---------- */
+  const PROG = [
+    { id:'sd',  j:'SD',  tab:'SD · Kelas 1–6', c:'var(--sage)', name:'Calistung & Matematika SD', pts:['Membaca lancar dan menulis rapi','Berhitung dengan benda nyata','PR didampingi tutor'], meta:'3× seminggu · 60 menit', price:350000 },
+    { id:'smp', j:'SMP', tab:'SMP · Kelas 7–9', c:'var(--cy)', name:'Penguatan SMP', pts:['Matematika, IPA, B. Inggris','Latihan soal per bab','Simulasi ujian tiap akhir bulan'], meta:'2× seminggu · 90 menit', price:450000 },
+    { id:'sma', j:'SMA', tab:'SMA · Kelas 12', c:'var(--bata)', tc:'#fff', name:'Intensif UTBK', pts:['Penalaran umum dan kuantitatif','Tryout berkala dengan pembahasan','Konsultasi pilihan jurusan'], meta:'3× seminggu · 120 menit', price:650000 },
+    { id:'en',  j:'ALL', tab:'SD–SMA', c:'var(--board)', tc:'var(--chalk)', name:'Bahasa Inggris Percakapan', pts:['Berbicara dalam kelompok kecil','Kosakata sekolah dan sehari-hari','Presentasi singkat tiap bulan'], meta:'2× seminggu · 60 menit', price:400000 }
+  ];
+  const DAYS = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const SES = [
+    [0,'14.00–15.00','Calistung','SD',2],[0,'15.30–17.00','Matematika','SMP',3],[0,'16.00–18.00','UTBK Penalaran Umum','SMA',1],
+    [1,'14.00–15.00','Matematika','SD',4],[1,'15.30–17.00','Bahasa Inggris','SMP',5],[1,'19.00–21.00','UTBK Kuantitatif','SMA',2],
+    [2,'14.00–15.00','Calistung','SD',2],[2,'15.30–17.00','IPA','SMP',3],[2,'16.00–18.00','UTBK Literasi','SMA',4],
+    [3,'14.00–15.00','Bahasa Inggris','SD',6],[3,'15.30–17.00','Matematika','SMP',2],[3,'19.00–21.00','UTBK Penalaran Umum','SMA',0],
+    [4,'14.00–15.00','Matematika','SD',3],[4,'15.30–17.00','Simulasi Ujian','SMP',5],[4,'16.00–18.00','Tryout & Pembahasan','SMA',6],
+    [5,'08.00–09.00','Calistung','SD',1],[5,'09.00–12.00','Tryout UTBK','SMA',8],[5,'09.30–11.00','Bahasa Inggris','SMP',4]
+  ].map((s,i) => ({ id:'s'+i, d:s[0], t:s[1], m:s[2], j:s[3], sisa:s[4] }));
+  const JC = { SD:'var(--sage)', SMP:'var(--cy)', SMA:'var(--bata)' };
+  const TESTI = [
+    { q:'Dulu anak saya menangis tiap ada PR pecahan. Sekarang dia yang menjelaskan ke adiknya.', n:'Ibu R.', r:'Orang tua siswa kelas 5', tag:'Matematika SD' },
+    { q:'Kelasnya kecil, jadi saya berani bertanya hal yang saya kira sepele. Ternyata teman-teman juga bingung di bagian yang sama.', n:'Siswa D.', r:'Kelas 12', tag:'Intensif UTBK' },
+    { q:'Rapor bulanannya jujur. Tidak semua bagus, tapi kami tahu persis apa yang perlu dilatih di rumah.', n:'Bapak S.', r:'Orang tua siswa kelas 8', tag:'Penguatan SMP' },
+    { q:'Tryout tiap bulan membuat saya terbiasa dengan batas waktu. Soal penalaran sekarang tidak lagi saya lewati.', n:'Siswa A.', r:'Kelas 12', tag:'Intensif UTBK' },
+    { q:'Awalnya dia malu bicara bahasa Inggris. Bulan ketiga dia presentasi tentang kucingnya di depan kelas.', n:'Ibu N.', r:'Orang tua siswa kelas 4', tag:'Bahasa Inggris' }
+  ];
+
+  /* ---------- nav & date ---------- */
+  const nav = $('nav');
+  addEventListener('scroll', () => nav.classList.toggle('sc', scrollY > 8), { passive:true });
+  const now = new Date();
+  try { $('today').textContent = new Intl.DateTimeFormat('id-ID', { weekday:'long', day:'numeric', month:'long' }).format(now); } catch(e){}
+  const todayIdx = now.getDay() === 0 ? -1 : now.getDay() - 1;
+
+  /* ---------- chalk headline ---------- */
+  const board = $('board'), hl = $('hl'), stick = $('stick');
+  const L = [{ t:$('l1'), r:$('r1') }, { t:$('l2'), r:$('r2') }];
+  function fit(){
+    const g = $('hlG').getBBox();
+    hl.setAttribute('viewBox', `${(g.x - 6).toFixed(1)} ${(g.y - 8).toFixed(1)} ${(g.width + 48).toFixed(1)} ${(g.height + 18).toFixed(1)}`);
+    L.forEach(o => {
+      const b = o.t.getBBox();
+      o.x = b.x - 6; o.w = b.width + 14; o.y = b.y; o.h = b.height;
+      o.r.setAttribute('x', o.x); o.r.setAttribute('y', b.y - 14); o.r.setAttribute('height', b.height + 34);
+    });
+  }
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ease = p => p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+  const DUR = 1250, GAP = 1400, T_DOODLE = 2500, T_CTA = 3300, T_END = 4900;
+  const ul = $('ul'), cta = document.querySelector('.cta');
+  const doodles = [...document.querySelectorAll('.doodles .dd, .doodles text')].map(el => ({ el, d: parseFloat(el.style.getPropertyValue('--d')) * 1000 || 0, stroke: el.classList.contains('dd') }));
+  /* every hero state is computed from elapsed time e (ms), so the final frame is exact */
+  function render(e){
+    let sx = null, sy = null;
+    L.forEach((o, i) => {
+      const p = clamp((e - i*GAP) / DUR), pe = ease(p);
+      o.r.setAttribute('width', (o.w * pe).toFixed(1));
+      o.t.style.strokeDashoffset = (420 * (1 - p)).toFixed(1);
+      o.t.style.fillOpacity = (.94 * clamp((e - i*GAP - DUR + 250) / 550)).toFixed(3);
+      if (p > 0 && p < 1){ sx = o.x + o.w * pe; sy = o.y + o.h * (.45 + .2 * Math.sin(e / 55)); }
+    });
+    stick.setAttribute('opacity', sx === null ? 0 : 1);
+    if (sx !== null) stick.setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+    const pu = ease(clamp((e - GAP - DUR + 100) / 700));
+    ul.style.opacity = pu > 0 ? 1 : 0; ul.style.strokeDashoffset = 1 - pu;
+    doodles.forEach(o => {
+      const p = clamp((e - T_DOODLE - o.d) / (o.stroke ? 800 : 500));
+      if (o.stroke){ o.el.style.opacity = p > 0 ? (o.el.classList.contains('y') ? 1 : .85) : 0; o.el.style.strokeDashoffset = 1 - ease(p); }
+      else o.el.style.opacity = (.9 * p).toFixed(3);
+    });
+    const pc = ease(clamp((e - T_CTA) / 600));
+    cta.style.opacity = pc; cta.style.transform = `translateY(${(10 * (1 - pc)).toFixed(1)}px)`;
+  }
+  function showAll(){ L.forEach(o => o.done = 1); render(T_END + 1000); }
+  function write(){
+    const t0 = performance.now() + 250;
+    /* rAF for smoothness, with a timer fallback so the sequence always finishes (background tabs, headless renders) */
+    const next = () => { let f = false; const run = () => { if (!f){ f = true; tick(performance.now()); } }; requestAnimationFrame(run); setTimeout(run, 40); };
+    function tick(t){
+      const e = t - t0;
+      render(Math.max(0, e));
+      if (e < T_END) next(); else showAll();
+    }
+    next();
+  }
+  const fontsReady = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1800))]) : Promise.resolve();
+  fontsReady.then(() => { fit(); reduce ? showAll() : write(); });
+  addEventListener('resize', () => { if (L[0].done) { fit(); render(T_END + 1000); } });
+
+  /* ---------- programs ---------- */
+  $('progs').innerHTML = PROG.map((p, i) => `
+    <article class="pcard rv" style="--c:${p.c};${p.tc ? '--tc:' + p.tc : ''};transition-delay:${i*70}ms">
+      <span class="tab">${p.tab}</span>
+      <h3>${p.name}</h3>
+      <ul>${p.pts.map(x => `<li>${check}<span>${x}</span></li>`).join('')}</ul>
+      <p class="meta">${p.meta}</p>
+      <p class="price" style="margin:0">${rp(p.price)}<small> /bulan</small></p>
+      <button class="btn" type="button" data-prog="${p.id}">Pilih program</button>
+    </article>`).join('');
+
+  /* ---------- testimonials ---------- */
+  const slides = $('slides'), dots = $('dots');
+  slides.innerHTML = TESTI.map((s, i) => `
+    <figure class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} dari ${TESTI.length}" style="margin:0">
+      <svg class="q" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c0-9 3.6-16 12-20l2 3.4c-4.6 2.6-6.8 6-7 10.6H20V38H8v-4Zm20 0c0-9 3.6-16 12-20l2 3.4c-4.6 2.6-6.8 6-7 10.6H40V38H28v-4Z" fill="currentColor"/></svg>
+      <blockquote>“${s.q}”</blockquote>
+      <figcaption class="who"><span class="ini" aria-hidden="true">${s.n[s.n.length - 2]}</span><span><b>${s.n}</b><span>${s.r}</span></span><span class="tag">${s.tag}</span></figcaption>
+    </figure>`).join('');
+  dots.innerHTML = TESTI.map((_, i) => `<button type="button" aria-label="Testimoni ${i+1}" aria-current="${i===0}"></button>`).join('');
+  let cur = 0, paused = false;
+  const go = i => { cur = (i + TESTI.length) % TESTI.length; slides.scrollTo({ left: cur * slides.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); mark(); };
+  const mark = () => [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === cur));
+  let st;
+  slides.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const i = Math.round(slides.scrollLeft / slides.clientWidth); if (i !== cur){ cur = i; mark(); } }, 80); }, { passive:true });
+  $('prev').onclick = () => go(cur - 1);
+  $('next').onclick = () => go(cur + 1);
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go([...dots.children].indexOf(b)); });
+  const car = slides.parentElement.parentElement;
+  ['mouseenter','focusin'].forEach(ev => car.addEventListener(ev, () => paused = true));
+  ['mouseleave','focusout'].forEach(ev => car.addEventListener(ev, () => paused = false));
+  if (!reduce) setInterval(() => { if (!paused && !document.hidden) go(cur + 1); }, 6000);
+
+  /* ---------- schedule ---------- */
+  const days = $('days'), tabs = $('daytabs');
+  let dayOn = todayIdx < 0 ? 0 : todayIdx;
+  days.innerHTML = DAYS.map((d, di) => `
+    <div class="col${di === todayIdx ? ' today' : ''}${di === dayOn ? ' on' : ''}" id="day-${di}" role="tabpanel" aria-label="${d}">
+      <div class="dh">${d}${di === todayIdx ? '<em>Hari ini</em>' : ''}</div>
+      ${SES.filter(s => s.d === di).map(s => `
+        <div class="ses" data-j="${s.j}" style="--c:${JC[s.j]}">
+          <time>${s.t}</time><b>${s.m}</b>
+          <span class="m${s.sisa > 0 && s.sisa <= 2 ? ' low' : ''}">${s.j} · ${s.sisa ? 'sisa ' + s.sisa + ' kursi' : 'kelas penuh'}</span>
+          <button type="button" data-ses="${s.id}" ${s.sisa ? '' : 'disabled'} aria-label="${s.sisa ? 'Pilih' : 'Penuh'} sesi ${s.m} ${s.j}, ${d} ${s.t}">${s.sisa ? 'Pilih' : 'Penuh'}</button>
+        </div>`).join('')}
+    </div>`).join('');
+  tabs.innerHTML = DAYS.map((d, di) => `<button type="button" role="tab" aria-controls="day-${di}" aria-selected="${di === dayOn}" tabindex="${di === dayOn ? 0 : -1}">${d.slice(0,3)}${di === todayIdx ? '<small>hari ini</small>' : ''}</button>`).join('');
+  const setDay = (i, focus) => {
+    dayOn = i;
+    [...tabs.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+    [...days.children].forEach((c, k) => c.classList.toggle('on', k === i));
+    if (focus) tabs.children[i].focus();
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setDay([...tabs.children].indexOf(b)); });
+  tabs.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); setDay((dayOn + (e.key === 'ArrowRight' ? 1 : 5)) % 6, true); }
+  });
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+    const f = c.dataset.f;
+    days.querySelectorAll('.ses').forEach(s => s.classList.toggle('dim', f !== 'ALL' && s.dataset.j !== f));
+  }));
+
+  /* ---------- form ---------- */
+  const form = $('form'), fProg = $('fProg'), fSes = $('fSes');
+  const radios = [...form.querySelectorAll('input[name="j"]')];
+  const jenjang = () => (radios.find(r => r.checked) || {}).value || '';
+  function fillSelects(j){
+    const ps = PROG.filter(p => p.j === j || p.j === 'ALL');
+    fProg.innerHTML = '<option value="">Pilih program…</option>' + ps.map(p => `<option value="${p.id}">${p.name} — ${rp(p.price)}/bln</option>`).join('');
+    const ss = SES.filter(s => s.j === j && s.sisa > 0);
+    fSes.innerHTML = '<option value="">Pilih sesi…</option>' + ss.map(s => `<option value="${s.id}">${DAYS[s.d]} ${s.t} · ${s.m}</option>`).join('');
+    fProg.disabled = fSes.disabled = false;
+  }
+  const setJ = j => { radios.forEach(r => r.checked = r.value === j); fillSelects(j); clearErr('eJ'); };
+  radios.forEach(r => r.addEventListener('change', () => setJ(r.value)));
+  const toForm = () => {
+    if (!$('done').hidden) reset();
+    $('daftar').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+  };
+  const flash = el => { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); };
+  $('progs').addEventListener('click', e => {
+    const b = e.target.closest('[data-prog]'); if (!b) return;
+    const p = PROG.find(x => x.id === b.dataset.prog);
+    toForm();
+    setJ(p.j === 'ALL' ? (jenjang() || 'SD') : p.j);
+    fProg.value = p.id; clearErr('eProg');
+    flash(fProg.parentElement);
+  });
+  days.addEventListener('click', e => {
+    const b = e.target.closest('[data-ses]'); if (!b) return;
+    const s = SES.find(x => x.id === b.dataset.ses);
+    toForm();
+    setJ(s.j);
+    fSes.value = s.id; clearErr('eSes');
+    if (!fProg.value) fProg.value = /Inggris/.test(s.m) ? 'en' : PROG.find(p => p.j === s.j).id;
+    flash($('sesField'));
+  });
+
+  function err(id, msg, input){ $(id).textContent = msg; if (input) input.setAttribute('aria-invalid', 'true'); }
+  function clearErr(id){ $(id).textContent = ''; const i = form.querySelector(`[aria-describedby="${id}"]`); if (i) i.removeAttribute('aria-invalid'); }
+  ['fNama','fOrtu','fWa'].forEach(id => $(id).addEventListener('input', () => clearErr('e' + id.slice(1))));
+  fProg.addEventListener('change', () => clearErr('eProg'));
+  fSes.addEventListener('change', () => clearErr('eSes'));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let first = null;
+    const bad = (id, msg, el) => { err(id, msg, el); first = first || el; };
+    const nama = $('fNama').value.trim(), ortu = $('fOrtu').value.trim(), wa = $('fWa').value.replace(/[\s-]/g, '');
+    if (nama.length < 3) bad('eNama', 'Tulis nama siswa (min. 3 huruf).', $('fNama'));
+    if (!jenjang()) bad('eJ', 'Pilih jenjang sekolah.', radios[0]);
+    else {
+      if (!fProg.value) bad('eProg', 'Pilih program.', fProg);
+      if (!fSes.value) bad('eSes', 'Pilih satu sesi.', fSes);
+    }
+    if (ortu.length < 3) bad('eOrtu', 'Tulis nama orang tua atau wali.', $('fOrtu'));
+    if (!/^(08|\+628|628)\d{7,11}$/.test(wa)) bad('eWa', 'Nomor WhatsApp belum benar, contoh 0812 3456 7890.', $('fWa'));
+    if (first){ first.focus(); return; }
+    const p = PROG.find(x => x.id === fProg.value), s = SES.find(x => x.id === fSes.value);
+    const code = 'CD-' + (1000 + Math.floor(Math.random() * 9000));
+    const esc = v => v.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+    const done = $('done');
+    done.innerHTML = `
+      <div class="ticket">
+        <header><span>Kartu pendaftaran</span><strong>${code}</strong></header>
+        <dl>
+          <dt>Siswa</dt><dd>${esc(nama)} (${jenjang()})</dd>
+          <dt>Program</dt><dd>${p.name}</dd>
+          <dt>Sesi</dt><dd>${DAYS[s.d]}, ${s.t} · ${s.m}</dd>
+          <dt>Orang tua</dt><dd>${esc(ortu)}</dd>
+          <dt>Uji coba</dt><dd>${$('fTrial').checked ? 'Ya, gratis' : 'Langsung kelas rutin'}</dd>
+        </dl>
+        <p>Admin Cendekia akan menghubungi ${esc(wa)} lewat WhatsApp dalam 1×24 jam untuk konfirmasi. Simpan kode di atas.</p>
+        <button class="btn btn-ink" type="button" id="again">Daftarkan siswa lain</button>
+      </div>`;
+    form.hidden = true; done.hidden = false; done.focus();
+    $('again').onclick = () => { reset(); $('fNama').focus(); };
+  });
+  function reset(){
+    form.reset(); form.hidden = false; $('done').hidden = true;
+    fProg.innerHTML = fSes.innerHTML = '<option value="">Pilih jenjang dulu</option>';
+    fProg.disabled = fSes.disabled = true;
+    ['eNama','eJ','eProg','eSes','eOrtu','eWa'].forEach(clearErr);
+  }
+
+  /* ---------- reveal ---------- */
+  const rvs = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) rvs.forEach(n => n.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin:'0px 0px -8% 0px' });
+    rvs.forEach(n => io.observe(n));
+  }
+})();
+</script>
+</body>
+</html>

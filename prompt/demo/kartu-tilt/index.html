@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartu Tilt 3D — Demo Prompt Zul Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EFE7; --ink:#1B1A17; --dim:#6B675E; --line:#DDD8CB;
+    --terra:#C8553D; --moss:#2F5D50; --mustard:#E0A93B; --night:#16181D;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter Tight",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1240px;margin:0 auto;padding-left:36px;padding-right:36px}
+  :focus-visible{outline:2px solid var(--terra);outline-offset:6px}
+
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.02em;text-decoration:none;color:inherit}
+  .hdr-note{font-size:13px;color:var(--dim)}
+
+  .hero{padding-top:72px;padding-bottom:56px;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8.2vw,104px);line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 144}
+  h1 em{font-style:italic;color:var(--terra)}
+  .lede{font-size:18px;line-height:1.6;color:var(--dim);max-width:380px}
+  .hint{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+  .hint span{font-size:12.5px;padding:6px 11px;border:1px solid var(--line);border-radius:99px;color:var(--ink);background:#F8F6F0}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding-bottom:40px}
+  figure{display:flex;flex-direction:column;align-items:center}
+  figcaption{margin-top:30px;text-align:center}
+  figcaption b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.01em}
+  figcaption span{font-size:14.5px;color:var(--dim);line-height:1.5;display:block;margin-top:6px;max-width:300px}
+
+  /* tilt */
+  .tilt{width:100%;max-width:360px;aspect-ratio:3/4;perspective:1100px;border-radius:22px;touch-action:pan-y;cursor:default;-webkit-tap-highlight-color:transparent}
+  .tilt:focus-visible{outline-offset:10px}
+  .card{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform;border-radius:22px}
+  .bg{position:absolute;inset:0;border-radius:22px;overflow:hidden;
+    box-shadow:calc(var(--sx,0)*1px) calc(var(--sy,0)*1px + 24px) 48px -18px rgba(40,30,15,.35),
+               calc(var(--sx,0)*.4px) calc(var(--sy,0)*.4px + 6px) 14px -6px rgba(40,30,15,.18)}
+  .lay{position:absolute;pointer-events:none}
+  .glare{position:absolute;inset:0;border-radius:22px;overflow:hidden;pointer-events:none;transform:translateZ(1px);opacity:var(--go,0)}
+  .glare::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.6),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light}
+  .glare.hi::before{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.42),rgba(255,255,255,0) 50%);mix-blend-mode:overlay}
+
+  /* 1 lanskap */
+  .c1 .bg{background:#FBF8F1;border:1px solid #E7E1D2}
+  .c1 .art{inset:14px 14px 30%;border-radius:14px;overflow:hidden;transform:translateZ(20px)}
+  .c1 .art svg{width:100%;height:100%;display:block}
+  .c1 .ttl{left:22px;right:22px;bottom:22px;transform:translateZ(50px)}
+  .c1 .ttl small{font-size:11.5px;letter-spacing:.08em;color:var(--dim);display:block;margin-bottom:6px}
+  .c1 .ttl h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.02;letter-spacing:-.02em}
+  .c1 .ttl h3 i{color:var(--terra)}
+  .badge{top:28px;left:28px;transform:translateZ(70px);background:var(--ink);color:#F8F4EA;font-size:11.5px;font-weight:500;padding:7px 11px;border-radius:99px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+
+  /* 2 anggota */
+  .c2 .bg{background:radial-gradient(120% 80% at 20% 0%,#2A2E37 0%,var(--night) 60%)}
+  .c2 .holo{position:absolute;inset:0;opacity:.32;mix-blend-mode:screen;
+    background:conic-gradient(from calc(var(--ha,0)*1deg) at 60% 40%,#C8553D,#E0A93B,#7FD1B9,#8FA8E8,#E59BB8,#C8553D);
+    filter:blur(28px)}
+  .c2 .lines{position:absolute;inset:0;opacity:.14;background:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 9px)}
+  .c2 .mark{top:28px;left:28px;transform:translateZ(60px);color:#F2EFE7;display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:20px;font-weight:600}
+  .c2 .tier{top:30px;right:28px;transform:translateZ(40px);font-size:11px;letter-spacing:.1em;color:#E0A93B;border:1px solid rgba(224,169,59,.5);border-radius:99px;padding:5px 10px}
+  .c2 .chip{top:42%;left:28px;transform:translateZ(40px)}
+  .c2 .num{left:28px;right:28px;bottom:92px;transform:translateZ(50px);color:#F2EFE7;font-size:21px;font-weight:500;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+  .c2 .name{left:28px;right:28px;bottom:30px;transform:translateZ(30px);display:flex;justify-content:space-between;align-items:end;color:#B9B4A7;font-size:11px;letter-spacing:.06em}
+  .c2 .name b{display:block;color:#F2EFE7;font-size:15px;letter-spacing:0;font-weight:500;margin-top:4px}
+
+  /* 3 tiket */
+  .c3 .bg{background:var(--mustard);
+    -webkit-mask:radial-gradient(circle 16px at 0 68%,transparent 15.5px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 68%,transparent 15.5px,#000 16px) right/51% 100% no-repeat;
+            mask:radial-gradient(circle 16px at 0 68%,transparent 15.5px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 68%,transparent 15.5px,#000 16px) right/51% 100% no-repeat}
+  .c3 .glare{-webkit-mask:inherit;mask:inherit}
+  .c3 .bigT{top:20px;right:22px;transform:translateZ(20px);font-family:var(--serif);font-style:italic;font-size:clamp(130px,15vw,190px);line-height:1;color:#C8553D;opacity:.9;letter-spacing:-.06em}
+  .c3 .ev{left:26px;top:28px;right:26px;transform:translateZ(50px)}
+  .c3 .ev small{font-size:11.5px;letter-spacing:.08em;color:#5A4418}
+  .c3 .ev h3{font-family:var(--serif);font-weight:600;font-size:36px;line-height:.98;letter-spacing:-.03em;margin-top:10px;max-width:200px}
+  .c3 .perf{left:26px;right:26px;top:68%;border-top:2px dashed rgba(27,26,23,.35);transform:translateZ(10px)}
+  .c3 .row{left:26px;right:26px;bottom:24px;transform:translateZ(30px);display:flex;justify-content:space-between;font-size:11px;color:#5A4418;letter-spacing:.05em}
+  .c3 .row b{display:block;font-size:17px;color:var(--ink);letter-spacing:0;margin-top:4px;font-weight:600}
+  .c3 .seat{left:26px;top:55%;transform:translateZ(70px);background:var(--ink);color:var(--mustard);font-size:12px;font-weight:600;padding:7px 12px;border-radius:99px}
+  .c3 .date{right:26px;top:calc(68% - 64px);transform:translateZ(40px);font-family:var(--serif);font-size:40px;line-height:1;text-align:right;font-variant-numeric:lining-nums}
+  .c3 .date small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:#5A4418}
+
+  .how{margin-top:72px;border-top:1px solid var(--line);display:grid;grid-template-columns:200px repeat(3,1fr);gap:32px;padding-top:32px}
+  .how h2{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.02em}
+  .how div b{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin-bottom:8px}
+  .how div b i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-style:normal;font-size:12px}
+  .how p{font-size:15px;color:var(--dim);line-height:1.6}
+  kbd{font-family:var(--sans);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#FBF9F4;color:var(--ink)}
+  footer .wrap{margin-top:80px;padding-top:24px;padding-bottom:96px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .zl-ribbon{position:fixed;right:14px;bottom:14px;z-index:50;font:500 12px/1 var(--sans);color:var(--paper);background:var(--ink);padding:9px 13px;border-radius:999px;text-decoration:none}
+  .zl-ribbon:hover{background:var(--terra)}
+
+  @media (max-width:1000px){
+    .grid{gap:28px}
+    .how{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr;justify-items:center;gap:56px}
+  }
+  @media (max-width:640px){
+    .wrap{padding-left:20px;padding-right:20px}
+    .hdr-note{display:none}
+    .hero{padding-top:44px;padding-bottom:40px;gap:24px}
+    h1{font-size:44px}
+    .tilt{width:86vw;max-width:360px}
+    .how{grid-template-columns:1fr;gap:22px}
+    .zl-ribbon{font-size:10.5px;right:10px;bottom:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .glare{opacity:.7!important}
+    .glare::before{--gx:18%;--gy:12%}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="0" width="26" height="5" rx="2.5" fill="#C8553D"/><rect x="3" y="8.5" width="20" height="5" rx="2.5" fill="#E0A93B"/><rect x="6" y="17" width="14" height="5" rx="2.5" fill="#2F5D50"/></svg>lapis</a>
+  <span class="hdr-note">Komponen · Kartu tilt 3D</span>
+</div></header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Kedalaman ada di <em>ujung</em> jari.</h1>
+    <div>
+      <p class="lede">Kartu yang menjawab gerak, bukan sekadar bayangan. Setiap lapisan melayang di jaraknya sendiri, dan cahaya mengikuti ke mana kamu menunjuk.</p>
+      <div class="hint"><span>Arahkan kursor</span><span>Tekan Tab + panah</span><span>Sentuh &amp; geser</span></div>
+    </div>
+  </section>
+
+  <section class="wrap grid">
+    <figure>
+      <div class="tilt c1" tabindex="0" role="group" aria-label="Kartu lanskap: Senja di Lembah Sianok, cetak seni A3">
+        <div class="card">
+          <div class="bg"></div>
+          <div class="lay art" aria-hidden="true">
+            <svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C677"/><stop offset=".65" stop-color="#E9895C"/><stop offset="1" stop-color="#C8553D"/></linearGradient></defs>
+              <rect width="300" height="260" fill="url(#sky)"/>
+              <circle cx="196" cy="120" r="38" fill="#FBE7B5"/>
+              <path d="M0 150 C40 120 80 125 120 140 S200 110 240 128 S290 120 300 126 V260 H0Z" fill="#9C4A39"/>
+              <path d="M0 178 C50 150 90 170 140 160 S230 146 300 168 V260 H0Z" fill="#5D6B4B"/>
+              <path d="M0 206 C60 186 120 206 170 196 S260 186 300 200 V260 H0Z" fill="#2F5D50"/>
+              <path d="M0 236 C80 220 150 236 210 228 S280 226 300 230 V260 H0Z" fill="#1F3E36"/>
+              <g fill="#1F3E36"><path d="M48 212 l8 -26 8 26z"/><path d="M60 214 l6 -18 6 18z"/><path d="M236 206 l7 -22 7 22z"/></g>
+              <path d="M88 70 q6 -5 12 0 q6 -5 12 0" stroke="#7A3A2C" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="lay badge">Cetak Seni · A3</div>
+          <div class="lay ttl"><small>SERI SUMATRA BARAT · 03/12</small><h3>Senja di <i>Lembah</i> Sianok</h3></div>
+          <div class="glare"></div>
+        </div>
+      </div>
+      <figcaption><b>Kartu Lanskap</b><span>Ilustrasi di 20px, judul di 50px, lencana di 70px dari permukaan.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="tilt c2" tabindex="0" role="group" aria-label="Kartu anggota Lapis, nomor LPS 0412 2026, atas nama Raka Pradipta">
+        <div class="card">
+          <div class="bg"><div class="holo"></div><div class="lines"></div></div>
+          <div class="lay mark" aria-hidden="true"><svg width="22" height="19" viewBox="0 0 26 22"><rect width="26" height="5" rx="2.5" fill="#C8553D"/><rect x="3" y="8.5" width="20" height="5" rx="2.5" fill="#E0A93B"/><rect x="6" y="17" width="14" height="5" rx="2.5" fill="#7FD1B9"/></svg>lapis</div>
+          <div class="lay tier">ANGGOTA INTI</div>
+          <div class="lay chip" aria-hidden="true"><svg width="52" height="40" viewBox="0 0 52 40"><rect width="52" height="40" rx="8" fill="#D9B46A"/><path d="M0 14h16M0 26h16M36 14h16M36 26h16M16 0v40M36 0v40M16 20h20" stroke="#9B7A3A" stroke-width="1.4" fill="none"/></svg></div>
+          <div class="lay num">LPS 0412 2026</div>
+          <div class="lay name"><span>PEMEGANG<b>Raka Pradipta</b></span><span style="text-align:right">BERLAKU<b>12/28</b></span></div>
+          <div class="glare hi"></div>
+        </div>
+      </div>
+      <figcaption><b>Kartu Anggota</b><span>Lapisan holografis berputar mengikuti sudut — cahaya terasa dari dalam kartu.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="tilt c3" tabindex="0" role="group" aria-label="Tiket acara Malam Tipografi, 14 Februari, kursi C-12">
+        <div class="card">
+          <div class="bg"></div>
+          <div class="lay bigT" aria-hidden="true">Aa</div>
+          <div class="lay ev"><small>LAPIS STUDIO MEMPERSEMBAHKAN</small><h3>Malam Tipografi</h3></div>
+          <div class="lay date"><small>FEB</small>14</div>
+          <div class="lay seat">Kursi C-12</div>
+          <div class="lay perf" aria-hidden="true"></div>
+          <div class="lay row"><span>PINTU<b>19.00</b></span><span>TEMPAT<b>Gudang 9</b></span><span>KODE<b>TPG-88</b></span></div>
+          <div class="glare"></div>
+        </div>
+      </div>
+      <figcaption><b>Kartu Tiket</b><span>Sobekan bergerigi dari mask CSS; kursi melayang paling depan.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap how" aria-labelledby="how-h">
+    <h2 id="how-h">Cara kerja</h2>
+    <div><b><i>1</i>Pointer</b><p>Posisi kursor dipetakan ke −1…1, kemiringan maksimum 14°, dihaluskan lerp 0,12 per frame.</p></div>
+    <div><b><i>2</i>Keyboard</b><p>Fokus dengan <kbd>Tab</kbd> memiringkan kartu ke pose pamer; <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> menggeser 3° per tekan.</p></div>
+    <div><b><i>3</i>Sentuh</b><p>Tanpa giroskop: geser jari di kartu untuk memiringkannya; saat dilepas, kartu bergoyang pelan sendiri.</p></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>lapis studio — kartu yang punya kedalaman.</span><span>Vanilla JS · CSS 3D</span></div></footer>
+
+<a class="zl-ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  const MAX = 14, L = 0.12;
+  const cards = [...document.querySelectorAll('.tilt')].map((el, i) => ({
+    el, card: el.querySelector('.card'), bg: el.querySelector('.bg'),
+    rx:0, ry:0, gx:50, gy:50, go:0,
+    trx:0, try_:0, tgx:50, tgy:50, tgo:0,
+    mode:'idle', visible:false, phase:i*2.1, kx:0, ky:0
+  }));
+  let userTouched = false; // stops desktop attract-mode after first real hover
+  let raf = 0;
+
+  const setFromPoint = (c, x, y) => {
+    const r = c.el.getBoundingClientRect();
+    const nx = Math.max(-1, Math.min(1, ((x - r.left) / r.width) * 2 - 1));
+    const ny = Math.max(-1, Math.min(1, ((y - r.top) / r.height) * 2 - 1));
+    c.try_ = nx * MAX; c.trx = -ny * MAX;
+    c.tgx = (nx + 1) * 50; c.tgy = (ny + 1) * 50; c.tgo = 1;
+  };
+  const flat = c => { c.trx = c.try_ = 0; c.tgo = 0; c.tgx = c.tgy = 50; };
+
+  const tick = t => {
+    let active = false;
+    for (const c of cards) {
+      if (c.mode === 'idle' && c.visible && !userTouched) {
+        const a = t / 6000 * Math.PI * 2 + c.phase;
+        c.try_ = Math.cos(a) * 9; c.trx = Math.sin(a) * 6;
+        c.tgx = 50 + Math.cos(a) * 40; c.tgy = 50 - Math.sin(a) * 40; c.tgo = .75;
+        active = true;
+      }
+      c.rx += (c.trx - c.rx) * L; c.ry += (c.try_ - c.ry) * L;
+      c.gx += (c.tgx - c.gx) * L; c.gy += (c.tgy - c.gy) * L; c.go += (c.tgo - c.go) * L;
+      c.card.style.transform = `rotateX(${c.rx.toFixed(2)}deg) rotateY(${c.ry.toFixed(2)}deg)`;
+      const s = c.el.style;
+      s.setProperty('--gx', c.gx.toFixed(1) + '%'); s.setProperty('--gy', c.gy.toFixed(1) + '%');
+      s.setProperty('--go', c.go.toFixed(3));
+      s.setProperty('--sx', (-c.ry * 1.2).toFixed(1)); s.setProperty('--sy', (c.rx * 1.2).toFixed(1));
+      s.setProperty('--ha', (c.ry * 8 + c.rx * 5).toFixed(1));
+      if (Math.abs(c.trx-c.rx)+Math.abs(c.try_-c.ry)+Math.abs(c.tgo-c.go) > .01) active = true;
+    }
+    raf = active ? requestAnimationFrame(tick) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+  const io = new IntersectionObserver(es => { es.forEach(e => { const c = cards.find(c => c.el === e.target); c.visible = e.isIntersecting; }); kick(); }, {threshold:.25});
+
+  cards.forEach(c => {
+    io.observe(c.el);
+    c.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { userTouched = true; c.mode = 'pointer'; } });
+    c.el.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse' || c.mode === 'touch') { c.mode = e.pointerType === 'mouse' ? 'pointer' : 'touch'; setFromPoint(c, e.clientX, e.clientY); kick(); }
+    });
+    c.el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { c.mode = 'touch'; setFromPoint(c, e.clientX, e.clientY); kick(); } });
+    const release = e => {
+      if (c.mode === 'focus') return;
+      if (e.pointerType === 'mouse' || c.mode === 'touch') { c.mode = 'idle'; flat(c); kick(); }
+    };
+    c.el.addEventListener('pointerleave', release);
+    c.el.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') release(e); });
+    c.el.addEventListener('pointercancel', release);
+
+    c.el.addEventListener('focus', () => {
+      if (!c.el.matches(':focus-visible')) return;
+      userTouched = true; c.mode = 'focus'; c.kx = -6; c.ky = 8;
+      c.trx = c.kx; c.try_ = c.ky; c.tgx = 72; c.tgy = 28; c.tgo = 1; kick();
+    });
+    c.el.addEventListener('blur', () => { c.mode = 'idle'; flat(c); kick(); });
+    c.el.addEventListener('keydown', e => {
+      if (c.mode !== 'focus') return;
+      const d = {ArrowLeft:[0,-3], ArrowRight:[0,3], ArrowUp:[3,0], ArrowDown:[-3,0]}[e.key];
+      if (!d) return;
+      e.preventDefault();
+      c.kx = Math.max(-MAX, Math.min(MAX, c.kx + d[0])); c.ky = Math.max(-MAX, Math.min(MAX, c.ky + d[1]));
+      c.trx = c.kx; c.try_ = c.ky; c.tgx = 50 + c.ky / MAX * 45; c.tgy = 50 - c.kx / MAX * 45; kick();
+    });
+  });
+
+  // touch devices keep the gentle sway whenever a card is idle
+  if (matchMedia('(hover: none)').matches) addEventListener('touchend', () => { userTouched = false; kick(); }, {passive:true});
+  kick();
+})();
+</script>
+</body>
+</html>

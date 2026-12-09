@@ -1,0 +1,11 @@
+{
+  "slug": "perumahan-asri",
+  "judul": "Griya Asri Kenanga",
+  "tipe": "landing",
+  "industri": "Properti",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Landing perumahan dengan siteplan SVG interaktif, filter kavling, denah tipe rumah, dan kalkulator KPR.",
+  "efek": ["siteplan SVG interaktif", "filter kavling", "kalkulator KPR anuitas", "denah lantai SVG"],
+  "baru": true
+}

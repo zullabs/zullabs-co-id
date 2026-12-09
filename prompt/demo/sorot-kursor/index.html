@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorot Kursor — Demo Prompt Zul Labs</title>
+<meta name="description" content="Komponen sorotan kursor: senter yang menyingkap isi, bento berpendar, dan judul yang menyala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --latar:#07080A; --permukaan:#0E1014; --garis:#1C1F25; --teks:#ECE8DF; --redup:#7C7A74;
+    --lampu:#FFB547; --dingin:#7FD1C7; --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--latar);color:var(--teks);font:400 16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wadah{width:min(1240px,100% - 48px);margin-inline:auto}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  a{color:inherit}
+
+  /* Kepala */
+  .kepala{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 24px;pointer-events:none}
+  .kepala > *{pointer-events:auto}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 15px/1 "Inter Tight",sans-serif}
+  .logo svg{width:26px;height:26px}
+  .kepala nav a{font-size:14px;color:var(--teks);text-decoration:none;padding:10px 16px;border:1px solid var(--garis);border-radius:999px;background:rgba(14,16,20,.6);backdrop-filter:blur(8px);transition:border-color .3s}
+  .kepala nav a:hover{border-color:var(--lampu)}
+
+  /* Varian A — panggung senter */
+  .panggung{position:relative;height:max(600px,88vh);overflow:hidden;cursor:none;isolation:isolate;--x:50%;--y:50%;--r:180px;touch-action:pan-y}
+  .lapis{position:absolute;inset:0}
+  .lapis svg.langit{position:absolute;inset:0;width:100%;height:100%}
+  .isi-panggung{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(24px,calc((100vw - 1240px)/2)) 10vh}
+  .isi-panggung .label{font-size:13px;color:var(--redup);margin-bottom:14px;letter-spacing:.02em}
+  .isi-panggung h1{font-size:clamp(3.2rem,10vw,9rem);line-height:.92;letter-spacing:-.02em;max-width:11ch}
+  .isi-panggung p{max-width:40ch;margin-top:22px;font-size:clamp(1rem,1.4vw,1.15rem)}
+  .lapis-dasar h1{color:#1E2026}
+  .lapis-dasar p{color:#2A2C31}
+  .lapis-dasar .label{color:var(--redup)}
+  .lapis-terang{
+    -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0%,rgba(0,0,0,.92) 32%,transparent 100%);
+            mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0%,rgba(0,0,0,.92) 32%,transparent 100%);
+    background:radial-gradient(circle calc(var(--r) * 1.2) at var(--x) var(--y),rgba(255,181,71,.10),transparent 70%);
+  }
+  .lapis-terang h1 em{color:var(--lampu);font-style:italic}
+  .lapis-terang p{color:var(--teks)}
+  .lapis-terang .label{opacity:0}
+  .cincin-senter{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--lampu);box-shadow:0 0 18px 4px rgba(255,181,71,.5);pointer-events:none;z-index:3;transform:translate3d(var(--px),var(--py),0);--px:50vw;--py:50vh}
+  .kontrol{position:absolute;right:max(24px,calc((100vw - 1240px)/2));bottom:10vh;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .petunjuk{font-size:13px;color:var(--redup);text-align:right;max-width:24ch}
+  .tombol{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #2C3038;background:rgba(14,16,20,.75);color:var(--teks);font:500 14px/1 "Inter Tight",sans-serif;cursor:pointer;transition:border-color .3s,background .3s}
+  .tombol:hover{border-color:var(--lampu)}
+  .tombol[aria-pressed="true"]{background:var(--lampu);color:#1A1205;border-color:var(--lampu)}
+  .tombol:focus-visible{outline:2px solid var(--lampu);outline-offset:3px}
+  .tombol svg{width:16px;height:16px}
+
+  /* Judul bagian */
+  .bagian{padding:110px 0 40px}
+  .bagian-kepala{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .tag{font-size:13px;color:var(--lampu);margin-bottom:10px;display:block}
+  .bagian h2{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1;letter-spacing:-.01em}
+  .bagian h2 em{font-style:italic;color:var(--redup)}
+  .bagian-kepala p{color:var(--redup);max-width:40ch}
+
+  /* Varian B — bento */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(200px,auto);gap:14px}
+  .kartu{position:relative;border-radius:20px;background:var(--permukaan);padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;overflow:hidden;--mx:-999px;--my:-999px;isolation:isolate}
+  .kartu::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:radial-gradient(340px circle at var(--mx) var(--my),#FFC56E,rgba(255,181,71,.45) 35%,transparent 72%),linear-gradient(var(--garis),var(--garis));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+            mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+    pointer-events:none;z-index:2}
+  .kartu::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(460px circle at var(--mx) var(--my),rgba(255,181,71,.10),transparent 60%);pointer-events:none;z-index:-1}
+  .kartu.besar{grid-column:span 2;grid-row:span 2}
+  .kartu.lebar{grid-column:span 2}
+  .kartu .ikon{width:40px;height:40px;border-radius:12px;border:1px solid #262A31;display:grid;place-items:center;color:var(--lampu)}
+  .kartu .ikon svg{width:20px;height:20px}
+  .kartu h3{font:400 clamp(1.5rem,2.2vw,2rem)/1.05 "Instrument Serif",serif}
+  .kartu p{color:var(--redup);font-size:15px;margin-top:8px;max-width:36ch}
+  .kartu .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .kartu .chip{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid #262A31;color:#B8B4AA}
+  .kartu.besar h3{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+  .jam{font:400 clamp(3rem,6vw,5.4rem)/1 "Instrument Serif",serif;color:var(--teks);letter-spacing:-.02em}
+  .jam span{color:var(--redup)}
+  .teleskop-visual{position:relative;height:120px;margin-top:6px}
+  .teleskop-visual svg{width:100%;height:100%}
+
+  /* Varian C */
+  .judul-nyala{padding:60px 0 140px}
+  .judul-nyala h2{font-size:clamp(3.6rem,10.5vw,10rem);line-height:.9;letter-spacing:-.025em;
+    background:radial-gradient(260px circle at var(--cx,-999px) var(--cy,-999px),#FFE3B0 0%,var(--lampu) 22%,#6E6C66 60%) ;
+    -webkit-background-clip:text;background-clip:text;color:transparent;max-width:12ch}
+  .judul-nyala h2 em{font-style:italic}
+  .judul-nyala p{color:var(--redup);margin-top:24px;max-width:46ch}
+
+  footer{border-top:1px solid var(--garis);padding:30px 0 90px;color:var(--redup);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .zl-pita{position:fixed;right:12px;bottom:12px;z-index:60;font:500 11.5px/1 "Inter Tight",sans-serif;padding:9px 13px;border-radius:999px;background:rgba(236,232,223,.92);color:#07080A;text-decoration:none}
+  .zl-pita:hover{background:var(--lampu)}
+
+  @media (hover:none){ .panggung{cursor:auto} .cincin-senter{display:none} }
+  @media (max-width:900px){
+    .bento{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .wadah{width:calc(100% - 32px)}
+    .kepala{padding:16px}
+    .kepala nav a{padding:9px 12px;font-size:13px}
+    .panggung{height:max(560px,86vh)}
+    .isi-panggung{padding:0 16px 210px}
+    .kepala nav{display:none}
+    .isi-panggung h1{font-size:clamp(3.6rem,18vw,4.6rem)}
+    .panggung{height:680px}
+    .kontrol{left:16px;right:16px;bottom:40px;align-items:flex-start}
+    .petunjuk{text-align:left}
+    .bento{grid-template-columns:1fr}
+    .kartu.besar,.kartu.lebar{grid-column:auto;grid-row:auto}
+    .bagian{padding:80px 0 30px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .lapis-terang{-webkit-mask-image:none;mask-image:none;opacity:.92}
+    .cincin-senter{display:none}
+    .panggung{cursor:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="kepala">
+  <a class="logo" href="#" aria-label="Observatorium Bukit Lintang">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 20.5 5.5Z" fill="none" stroke="#ECE8DF" stroke-width="1.6"/><circle cx="24" cy="9" r="2" fill="#FFB547"/></svg>
+    Observatorium Bukit Lintang
+  </a>
+  <nav><a href="#jadwal">Malam Langit Terbuka</a></nav>
+</header>
+
+<main>
+  <!-- Varian A -->
+  <section class="panggung" id="panggung" aria-labelledby="judulA">
+    <div class="lapis lapis-dasar" aria-hidden="true">
+      <svg class="langit" id="langitDasar" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="isi-panggung">
+        <span class="label">Varian A — senter yang menyingkap</span>
+        <h1 class="serif">Gelap bukan <em>kosong.</em></h1>
+        <p>Ada 2.500 bintang yang bisa dilihat mata telanjang malam ini. Kebanyakan orang tak pernah menunggu cukup lama untuk melihatnya.</p>
+      </div>
+    </div>
+    <div class="lapis lapis-terang" id="lapisTerang">
+      <svg class="langit" id="langitTerang" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="isi-panggung">
+        <span class="label" aria-hidden="true">Varian A</span>
+        <h1 class="serif" id="judulA">Gelap bukan <em>kosong.</em></h1>
+        <p>Ada 2.500 bintang yang bisa dilihat mata telanjang malam ini. Kebanyakan orang tak pernah menunggu cukup lama untuk melihatnya.</p>
+      </div>
+    </div>
+    <div class="cincin-senter" id="titikSenter" aria-hidden="true"></div>
+    <div class="kontrol">
+      <span class="petunjuk" id="petunjuk">Gerakkan kursor untuk menyinari langit. Tahan klik untuk memperbesar.</span>
+      <button class="tombol" id="tombolNyala" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>
+        <span>Nyalakan semua</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Varian B -->
+  <section class="bagian wadah" id="jadwal" aria-labelledby="judulB">
+    <div class="bagian-kepala">
+      <div>
+        <span class="tag">Varian B — bento berpendar</span>
+        <h2 class="serif" id="judulB">Malam Langit Terbuka <em>untuk semua.</em></h2>
+      </div>
+      <p>Garis tepi tiap kartu menangkap cahaya dari arah kursor — kartu tetangga ikut berpendar di sisi terdekat.</p>
+    </div>
+    <div class="bento" id="bento">
+      <article class="kartu besar">
+        <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div>
+          <div class="jam">19.00<span>–</span>23.00</div>
+          <h3>Jadwal Malam Terbuka</h3>
+          <p>Setiap Sabtu, kecuali saat purnama. Gratis untuk umum, cukup daftar di gerbang dan matikan lampu senter ponsel.</p>
+        </div>
+        <div class="meta"><span class="chip">Sabtu</span><span class="chip">Tanpa biaya</span><span class="chip">Kuota 120 orang</span></div>
+      </article>
+      <article class="kartu lebar">
+        <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 15 12-7 2 3.5-12 7z"/><path d="M8 18.5 6 22M10 17l2 5"/><circle cx="19" cy="6" r="2"/></svg></div>
+        <div><h3>Teleskop 40 cm</h3><p>Reflektor terbesar di dataran tinggi ini — cukup untuk melihat cincin Saturnus dan pita awan Jupiter.</p></div>
+      </article>
+      <article class="kartu">
+        <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></div>
+        <div><h3>Kelas Astrofoto</h3><p>Memotret Bima Sakti dengan ponsel dan tripod.</p></div>
+      </article>
+      <article class="kartu">
+        <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l9 9M8 3l7 7M3 9l6 6"/><circle cx="17" cy="17" r="3.5"/></svg></div>
+        <div><h3>Hujan Meteor Geminid</h3><p>Puncak 14 Desember, hingga 120 meteor per jam.</p></div>
+      </article>
+      <article class="kartu lebar">
+        <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4"/></svg></div>
+        <div><h3>Kunjungan Sekolah</h3><p>Paket siang–malam untuk 40 siswa: planetarium mini, praktik membaca peta bintang, dan pengamatan Bulan.</p></div>
+      </article>
+      <article class="kartu lebar">
+        <div class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <div><h3>Lokasi &amp; Akses</h3><p>1.480 mdpl, 40 menit dari kota. Jalan aspal sampai gerbang; bawa jaket, suhu bisa 14°C.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Varian C -->
+  <section class="judul-nyala wadah" aria-labelledby="judulC">
+    <span class="tag">Varian C — judul yang menyala</span>
+    <h2 class="serif" id="judulC">Cahaya butuh <em>gelap</em> untuk terlihat.</h2>
+    <p>Huruf menangkap cahaya hanya di dekat kursor. Efek ini memakai satu gradien radial dengan background-clip: text — ringan, tanpa kanvas.</p>
+  </section>
+</main>
+
+<footer class="wadah">
+  <span>Observatorium Bukit Lintang — merek fiktif untuk demo komponen.</span>
+  <span>Senter, bento, judul: satu loop requestAnimationFrame.</span>
+</footer>
+
+<a class="zl-pita" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  const kurangGerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sentuh = matchMedia('(hover: none)').matches;
+  const kecil = () => innerWidth <= 640;
+
+  /* ---------- Langit SVG ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  let benih = 7;
+  const acak = () => (benih = (benih * 16807) % 2147483647) / 2147483647;
+  const rasi = {
+    Orion: {pts:[[420,170],[340,225],[505,240],[398,362],[430,350],[462,338],[330,478],[505,484]], garis:[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]], label:[300,160]},
+    Biduk: {pts:[[690,150],[752,128],[812,140],[868,166],[884,236],[968,244],[978,174]], garis:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]], label:[700,105]},
+    'Layang-layang': {pts:[[930,382],[936,548],[880,470],[992,456],[956,498]], garis:[[0,1],[2,3]], label:[860,600]}
+  };
+  function bangunLangit(svg, terang){
+    const g = document.createElementNS(NS,'g');
+    for (let i=0;i<190;i++){
+      const c = document.createElementNS(NS,'circle');
+      const r = acak()*1.4+.35;
+      c.setAttribute('cx',(acak()*1200).toFixed(1)); c.setAttribute('cy',(acak()*700).toFixed(1));
+      c.setAttribute('r',r.toFixed(2));
+      c.setAttribute('fill', acak()>.88 ? '#FFD9A0' : '#ECE8DF');
+      c.setAttribute('opacity', terang ? (.35+acak()*.65).toFixed(2) : (.05+acak()*.08).toFixed(2));
+      g.appendChild(c);
+    }
+    svg.appendChild(g);
+    benih = 7;
+    if (!terang) return;
+    for (const [nama, d] of Object.entries(rasi)){
+      for (const [a,b] of d.garis){
+        const l = document.createElementNS(NS,'line');
+        l.setAttribute('x1',d.pts[a][0]); l.setAttribute('y1',d.pts[a][1]);
+        l.setAttribute('x2',d.pts[b][0]); l.setAttribute('y2',d.pts[b][1]);
+        l.setAttribute('stroke','#7FD1C7'); l.setAttribute('stroke-width','1'); l.setAttribute('opacity','.55');
+        svg.appendChild(l);
+      }
+      d.pts.forEach(([x,y],i) => {
+        const halo = document.createElementNS(NS,'circle');
+        halo.setAttribute('cx',x); halo.setAttribute('cy',y); halo.setAttribute('r',9); halo.setAttribute('fill','#FFB547'); halo.setAttribute('opacity','.12');
+        const c = document.createElementNS(NS,'circle');
+        c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r', i===0 ? 3.6 : 2.8); c.setAttribute('fill','#FFF4E0');
+        svg.append(halo, c);
+      });
+      const t = document.createElementNS(NS,'text');
+      t.setAttribute('x',d.label[0]); t.setAttribute('y',d.label[1]);
+      t.setAttribute('fill','#7FD1C7'); t.setAttribute('font-family','Instrument Serif, serif'); t.setAttribute('font-style','italic'); t.setAttribute('font-size','26');
+      t.textContent = nama; svg.appendChild(t);
+    }
+  }
+  bangunLangit(document.getElementById('langitDasar'), false);
+  bangunLangit(document.getElementById('langitTerang'), true);
+
+  /* ---------- Status pointer ---------- */
+  const panggung = document.getElementById('panggung');
+  const titik = document.getElementById('titikSenter');
+  const tombol = document.getElementById('tombolNyala');
+  const petunjuk = document.getElementById('petunjuk');
+  const kartu = [...document.querySelectorAll('.kartu')];
+  const judulC = document.getElementById('judulC');
+  if (sentuh) petunjuk.textContent = 'Sentuh dan geser untuk menyinari langit. Saat diam, senter berkeliling sendiri.';
+
+  const ptr = {x: innerWidth*.5, y: innerHeight*.5, ada:false, waktu:0};   // koordinat viewport
+  const senter = {x: innerWidth*.5, y: innerHeight*.55, r: 180, tr: 180};
+  const halus = {x: ptr.x, y: ptr.y};
+  let tahan = false, penuh = false;
+
+  const setPtr = (x, y) => { ptr.x = x; ptr.y = y; ptr.ada = true; ptr.waktu = performance.now(); };
+  addEventListener('pointermove', e => setPtr(e.clientX, e.clientY), {passive:true});
+  addEventListener('touchstart', e => { const t = e.touches[0]; if (t) setPtr(t.clientX, t.clientY); }, {passive:true});
+  addEventListener('touchmove', e => { const t = e.touches[0]; if (t) setPtr(t.clientX, t.clientY); }, {passive:true});
+  panggung.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') tahan = true; });
+  addEventListener('pointerup', () => tahan = false);
+  tombol.addEventListener('click', () => {
+    penuh = !penuh;
+    tombol.setAttribute('aria-pressed', penuh);
+    tombol.querySelector('span').textContent = penuh ? 'Kembali ke senter' : 'Nyalakan semua';
+  });
+
+  if (kurangGerak){
+    // Tanpa gerak otomatis; bento & judul tetap merespons posisi langsung tanpa lerp.
+  }
+
+  let t0 = performance.now();
+  function frame(now){
+    const rect = panggung.getBoundingClientRect();
+    const dalam = ptr.ada && ptr.y >= rect.top && ptr.y <= rect.bottom && (now - ptr.waktu) < 2600;
+    const dasarR = kecil() ? 130 : 220;
+    senter.tr = penuh ? Math.hypot(rect.width, rect.height) * 1.1 : (tahan ? (kecil() ? 200 : 320) : dasarR);
+
+    let tx, ty;
+    if (dalam){ tx = ptr.x - rect.left; ty = ptr.y - rect.top; }
+    else {
+      // Lintasan Lissajous pelan agar isi tetap tertemukan
+      const t = (now - t0) / 1000 * (2*Math.PI/9);
+      tx = rect.width * (.5 + .32*Math.sin(t*1.0 + .6));
+      ty = rect.height * (.56 + .26*Math.sin(t*1.6));
+    }
+    const k = kurangGerak ? 1 : .14;
+    senter.x += (tx - senter.x) * k;
+    senter.y += (ty - senter.y) * k;
+    senter.r += (senter.tr - senter.r) * (kurangGerak ? 1 : .09);
+    panggung.style.setProperty('--x', senter.x.toFixed(1) + 'px');
+    panggung.style.setProperty('--y', senter.y.toFixed(1) + 'px');
+    panggung.style.setProperty('--r', senter.r.toFixed(1) + 'px');
+    titik.style.setProperty('--px', senter.x.toFixed(1) + 'px');
+    titik.style.setProperty('--py', senter.y.toFixed(1) + 'px');
+    titik.style.opacity = dalam && !penuh ? 1 : 0;
+
+    // Bento & judul: posisi halus pointer global
+    halus.x += (ptr.x - halus.x) * (kurangGerak ? 1 : .2);
+    halus.y += (ptr.y - halus.y) * (kurangGerak ? 1 : .2);
+    if (ptr.ada){
+      for (const el of kartu){
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > innerHeight + 300) continue;
+        el.style.setProperty('--mx', (halus.x - r.left).toFixed(1) + 'px');
+        el.style.setProperty('--my', (halus.y - r.top).toFixed(1) + 'px');
+      }
+      const rc = judulC.getBoundingClientRect();
+      judulC.style.setProperty('--cx', (halus.x - rc.left).toFixed(1) + 'px');
+      judulC.style.setProperty('--cy', (halus.y - rc.top).toFixed(1) + 'px');
+    } else {
+      // Belum ada pointer: cahaya pelan berkeliling bento & judul
+      const t = kurangGerak ? 0 : (now - t0) / 1000;
+      kartu.forEach((el, i) => {
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.setProperty('--mx', (w * (.5 + .7*Math.cos(t*.5 + i))).toFixed(1) + 'px');
+        el.style.setProperty('--my', (h * (.5 + .7*Math.sin(t*.5 + i))).toFixed(1) + 'px');
+      });
+      judulC.style.setProperty('--cx', (judulC.offsetWidth * (.5 + .45*Math.sin(t*.4))).toFixed(1) + 'px');
+      judulC.style.setProperty('--cy', (judulC.offsetHeight * (.5 + .3*Math.cos(t*.55))).toFixed(1) + 'px');
+    }
+    if (!kurangGerak || ptr.ada) requestAnimationFrame(frame);
+    else setTimeout(() => requestAnimationFrame(frame), 120);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

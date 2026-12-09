@@ -1,0 +1,11 @@
+{
+  "slug": "bengkel-motor",
+  "judul": "Torsi Garage",
+  "tipe": "hero",
+  "industri": "Otomotif",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Hero bengkel motor gelap: takometer SVG yang jarumnya naik mengikuti guliran, lengkap dengan percikan api.",
+  "efek": ["takometer SVG ikut guliran", "sapuan jarum pembuka", "percikan api canvas", "lampu shift + indikator gigi"],
+  "baru": true
+}

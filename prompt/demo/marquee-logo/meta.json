@@ -1,0 +1,11 @@
+{
+  "slug": "marquee-logo",
+  "judul": "Marquee Logo",
+  "tipe": "komponen",
+  "industri": "Umum",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Baris logo, teks raksasa, dan testimoni tanpa ujung yang melaju mengikuti kecepatan gulir.",
+  "efek": ["marquee tak berujung", "kecepatan ikut gulir", "berhenti halus saat hover", "mask tepi memudar"],
+  "baru": true
+}

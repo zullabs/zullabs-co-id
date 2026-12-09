@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wastra Laras — Demo Prompt Zul Labs</title>
+<meta name="description" content="Wastra Laras, toko batik dari Laweyan, Solo. Demo e-commerce dari prompt Zul Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1E7;--sf:#FBF8F2;--ink:#2A1E16;--mu:#6E6257;--ln:#E4DACB;--sogan:#8A4B22;--nila:#1F3A5F;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--sogan);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.05}
+em{font-style:italic;color:var(--sogan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.btn-d{background:var(--ink);color:var(--sf)}
+.btn-d:hover{background:var(--sogan)}
+.btn-o{border:1px solid #CDBFAB}
+.btn-o:hover{border-color:var(--ink)}
+.lbl{font-size:13px;color:var(--sogan);font-weight:600;letter-spacing:.04em}
+
+.ann{background:var(--nila);color:#E8E4DA;font-size:13px;text-align:center;padding:8px 16px}
+header.hd{position:sticky;top:0;z-index:30;background:rgba(246,241,231,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hd .wrap{display:flex;align-items:center;height:68px;gap:36px}
+.logo{font-family:var(--serif);font-size:24px;font-weight:500;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo svg{flex:none}
+.hd nav{display:flex;gap:28px;font-size:15px;margin-right:auto}
+.hd nav a{text-decoration:none;color:#4A3E34}
+.hd nav a:hover{color:var(--sogan)}
+.cartbtn{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);font-size:15px;font-weight:500;margin-left:auto}
+.cartbtn:hover{border-color:#CDBFAB}
+.badge{min-width:22px;height:22px;border-radius:11px;background:var(--sogan);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 6px}
+.badge.bump{animation:bump .4s var(--ease)}
+@keyframes bump{40%{transform:scale(1.3)}}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,6.2vw,92px);margin:16px 0 24px}
+.hero p{font-size:18px;color:#4F443A;max-width:44ch;margin-bottom:34px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:36px;margin-top:48px;padding-top:24px;border-top:1px solid var(--ln)}
+.facts b{display:block;font-family:var(--serif);font-size:28px;font-weight:500}
+.facts span{font-size:13.5px;color:var(--mu)}
+.stack{position:relative;aspect-ratio:1/1.02}
+.stack svg{position:absolute;border-radius:6px;box-shadow:0 1px 0 rgba(42,30,22,.06),0 24px 40px -28px rgba(42,30,22,.45);opacity:0;animation:pin .8s var(--ease) forwards}
+.stack .p1{width:62%;height:78%;left:0;top:10%;transform:rotate(-4deg);--r:-4deg;animation-delay:.05s}
+.stack .p2{width:56%;height:70%;right:2%;top:0;--r:3deg;animation-delay:.17s}
+.stack .p3{width:52%;height:52%;left:28%;bottom:0;--r:-1deg;animation-delay:.29s}
+@keyframes pin{from{opacity:0;transform:translateY(24px) rotate(var(--r))}to{opacity:1;transform:rotate(var(--r))}}
+.tagc{position:absolute;right:4%;bottom:7%;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px 14px;font-size:13px;z-index:2;opacity:0;animation:pin .8s var(--ease) .5s forwards;--r:0deg}
+.tagc b{font-family:var(--serif);font-weight:500;font-size:16px;display:block}
+
+/* collection */
+section.s{padding:96px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+.sh h2{font-size:clamp(34px,4.4vw,58px);margin-top:8px}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.chip:hover{border-color:#CDBFAB}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sf);border-color:var(--ink)}
+.chip span{opacity:.55;margin-left:4px;font-size:12.5px}
+.sort{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mu)}
+.sort select{min-height:42px;border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:0 34px 0 12px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232A1E16' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;transition:opacity .2s}
+.grid.fade{opacity:0}
+.card{display:flex;flex-direction:column}
+.card.enter{animation:cin .55s var(--ease) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes cin{from{opacity:0;transform:translateY(14px)}}
+.ph{position:relative;aspect-ratio:5/6;border-radius:8px;overflow:hidden;background:#EDE4D3;display:block;width:100%}
+.ph svg{width:100%;height:100%;display:block;transition:transform .5s var(--ease)}
+.card:hover .ph svg{transform:scale(1.03)}
+.qv{position:absolute;left:12px;right:12px;bottom:12px;min-height:42px;border-radius:7px;background:rgba(251,248,242,.94);font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s var(--ease)}
+.card:hover .qv,.qv:focus-visible{opacity:1;transform:none}
+.tagt{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;background:var(--sf);padding:3px 9px;border-radius:99px}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;align-items:flex-start}
+.meta h3{font-family:"DM Sans",sans-serif;font-size:15.5px;font-weight:600;letter-spacing:0;line-height:1.35}
+.meta small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+.price{font-weight:600;font-size:15px;margin-top:6px}
+.add{flex:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--ln);display:grid;place-items:center;background:var(--sf);transition:background .25s,color .25s,border-color .25s}
+.add:hover{background:var(--ink);color:var(--sf);border-color:var(--ink)}
+
+/* motif stories */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.story{background:var(--sf);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.story svg{display:block;width:100%;height:220px}
+.story div{padding:22px 24px 26px}
+.story h3{font-size:28px;margin-bottom:8px}
+.story p{color:#4F443A;font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:st}
+.step{border-top:1px solid var(--ink);padding-top:20px}
+.step::before{counter-increment:st;content:"0" counter(st);font-family:var(--serif);font-size:44px;color:var(--sogan);display:block;line-height:1;margin-bottom:14px}
+.step h3{font-family:"DM Sans",sans-serif;font-size:18px;font-weight:600;letter-spacing:0;margin-bottom:6px}
+.step p{color:#4F443A;font-size:15px;max-width:34ch}
+
+footer{border-top:1px solid var(--ln);padding:48px 0 90px;font-size:14.5px;color:var(--mu)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+footer .logo{color:var(--ink);margin-bottom:10px}
+
+/* overlay, modal, drawer */
+.ov{position:fixed;inset:0;background:rgba(42,30,22,.4);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;left:50%;top:50%;z-index:70;width:min(920px,calc(100% - 40px));max-height:calc(100vh - 40px);overflow:auto;background:var(--sf);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.97);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.modal .mi{background:#EDE4D3;min-height:100%}
+.modal .mi svg{width:100%;height:100%;display:block;min-height:420px}
+.modal .mb{padding:36px 34px;display:flex;flex-direction:column;gap:14px;position:relative}
+.modal h2{font-size:34px}
+.modal .mp{font-size:22px;font-weight:600}
+.modal .mk{color:#4F443A;font-size:15px}
+.modal dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:12px 0}
+.modal dt{color:var(--mu)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{width:48px;height:44px;border:1px solid var(--ln);border-radius:7px;font-weight:600;font-size:14px}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--sf);border-color:var(--ink)}
+.flabel{font-size:13px;color:var(--mu);margin-bottom:6px;display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:8px}
+.qty button{width:44px;height:44px;display:grid;place-items:center}
+.qty output{min-width:30px;text-align:center;font-weight:600}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
+.x:hover{background:#EFE6D6}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px,100%);background:var(--sf);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s var(--ease),visibility 0s linear .35s;visibility:hidden}
+.drawer.on{transform:none;visibility:visible;transition:transform .35s var(--ease),visibility 0s}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--ln)}
+.dh h2{font-size:26px}
+.dl{flex:1;overflow:auto;padding:8px 22px;list-style:none}
+.ci{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--ln);align-items:start}
+.ci .th{width:72px;height:86px;border-radius:6px;overflow:hidden;background:#EDE4D3}
+.ci .th svg{width:100%;height:100%;display:block}
+.ci h3{font-family:"DM Sans",sans-serif;font-size:15px;font-weight:600;letter-spacing:0;line-height:1.35}
+.ci small{color:var(--mu);font-size:13px;display:block;margin-bottom:8px}
+.ci .qty button{width:36px;height:36px}
+.ci .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:14px;font-weight:600;font-size:14.5px}
+.ci .rm{font-size:13px;color:var(--mu);font-weight:500;text-decoration:underline;min-height:32px}
+.empty{padding:60px 10px;text-align:center;color:var(--mu)}
+.empty svg{margin-bottom:14px;color:#C2B39C}
+.df{padding:18px 22px 22px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:10px}
+.df .row{display:flex;justify-content:space-between;font-size:15px}
+.df .row b{font-size:19px}
+.df small{color:var(--mu);font-size:13px}
+.wa{background:#1F6E43;color:#fff;width:100%}
+.wa:hover{background:#185836}
+.wa[disabled]{opacity:.45;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:28px;z-index:80;transform:translate(-50%,20px);background:var(--ink);color:var(--sf);padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.zl{position:fixed;right:12px;bottom:12px;z-index:50;font:500 11px/1 "DM Sans",sans-serif;color:#4A3E34;background:rgba(251,248,242,.92);border:1px solid var(--ln);padding:8px 11px;border-radius:999px;text-decoration:none;backdrop-filter:blur(6px)}
+.zl:hover{color:var(--sogan)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hd nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .stack{max-width:560px;width:100%;margin-inline:auto;order:-1}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .hd .wrap{height:60px}
+  .logo{font-size:21px}
+  .hero{padding:32px 0 64px}
+  .hero h1{font-size:clamp(40px,11.5vw,60px)}
+  .hero p{font-size:16.5px}
+  .facts{gap:22px}
+  .facts b{font-size:23px}
+  section.s{padding:68px 0}
+  .tools{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  .chips{margin:0 -16px;padding:2px 16px;width:calc(100% + 32px);min-width:0}
+  .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
+  .meta{flex-direction:column;gap:8px}
+  .meta h3{font-size:14.5px}
+  .add{width:100%;height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:600}
+  .add::after{content:"Keranjang"}
+  .qv{display:none}
+  .stories,.steps{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .modal{left:0;right:0;top:auto;bottom:0;width:100%;max-height:92vh;border-radius:14px 14px 0 0;grid-template-columns:1fr;transform:translateY(100%)}
+  .modal.on{transform:none}
+  .modal .mi svg{min-height:0;height:min(260px,32vh)}
+  .toast{bottom:auto;top:14px;transform:translate(-50%,-20px)}
+  .modal .mb{padding:24px 20px 28px}
+  .modal h2{font-size:28px}
+  .zl{font-size:10px;right:8px;bottom:8px;padding:7px 10px}
+}
+@media (max-width:400px){.ctxt{display:none}.cartbtn{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .stack svg,.tagc{opacity:1;transform:rotate(var(--r))}
+}
+</style>
+</head>
+<body>
+
+<div class="ann">Gratis ongkir Jawa–Bali untuk belanja di atas Rp500.000</div>
+<header class="hd">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Wastra Laras, beranda"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#8A4B22"/><g fill="none" stroke="#F6F1E7" stroke-width="1.6"><ellipse cx="13" cy="7.5" rx="3" ry="4.5"/><ellipse cx="13" cy="18.5" rx="3" ry="4.5"/><ellipse cx="7.5" cy="13" rx="4.5" ry="3"/><ellipse cx="18.5" cy="13" rx="4.5" ry="3"/></g></svg>Wastra Laras</a>
+    <nav aria-label="Utama"><a href="#koleksi">Koleksi</a><a href="#motif">Cerita Motif</a><a href="#pesan">Cara Pesan</a></nav>
+    <button class="cartbtn" id="cartBtn" aria-label="Buka keranjang" aria-haspopup="dialog" aria-controls="drawer">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 016 0V8" stroke-linecap="round"/></svg>
+      <span class="ctxt">Keranjang</span> <span class="badge" id="badge">0</span>
+    </button>
+    <span class="sr" aria-live="polite" id="live"></span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="lbl">Rumah batik Laweyan, Solo · sejak 1987</div>
+      <h1>Kain yang dibuat <em>pelan,</em> untuk dipakai lama.</h1>
+      <p>Batik tulis dan cap dari pewarna alam: sogan dari kulit kayu, nila dari daun indigofera. Setiap lembar dikerjakan tangan selama dua sampai enam minggu.</p>
+      <div class="ctas"><a href="#koleksi" class="btn btn-d">Lihat koleksi</a><a href="#motif" class="btn btn-o">Cerita motif</a></div>
+      <div class="facts"><div><b>38</b><span>pembatik</span></div><div><b>6 mgg</b><span>untuk satu kain tulis</span></div><div><b>100%</b><span>pewarna alam</span></div></div>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<section class="s" id="koleksi" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sh"><div><div class="lbl">Koleksi</div><h2>Dari kain sampai <em>ikat kepala</em></h2></div></div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+      <label class="sort">Urutkan
+        <select id="sort"><option value="pop">Terpopuler</option><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option></select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="s" id="motif" style="background:var(--sf);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)">
+  <div class="wrap">
+    <div class="sh"><div><div class="lbl">Cerita motif</div><h2>Setiap pola membawa <em>doa</em></h2></div></div>
+    <div class="stories" id="stories"></div>
+  </div>
+</section>
+
+<section class="s" id="pesan">
+  <div class="wrap">
+    <div class="sh"><div><div class="lbl">Cara pesan</div><h2>Tiga langkah, lalu kami yang <em>membungkus</em></h2></div></div>
+    <div class="steps">
+      <div class="step"><h3>Pilih kain</h3><p>Masukkan produk ke keranjang. Untuk kemeja, pilih ukuran S sampai XL.</p></div>
+      <div class="step"><h3>Cek keranjang</h3><p>Ubah jumlah atau hapus barang. Total dihitung otomatis dalam Rupiah.</p></div>
+      <div class="step"><h3>Kirim lewat WhatsApp</h3><p>Pesanan tersusun rapi di chat. Kami balas dengan ongkir dan nomor rekening dalam 1 jam kerja.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo">Wastra Laras</div><p>Jl. Sidoluhur No. 12, Laweyan, Surakarta. Merek dan alamat fiktif untuk keperluan demo.</p></div>
+    <div><b>Jam buka</b>Senin–Sabtu, 09.00–17.00 WIB<br>Minggu tutup</div>
+    <div><b>Bantuan</b>Ukuran & perawatan kain<br>Pengiriman & retur</div>
+  </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="mi" id="mImg"></div>
+  <div class="mb">
+    <button class="x" id="mClose" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lbl" id="mCat"></div>
+    <h2 id="mTitle"></h2>
+    <div class="mp" id="mPrice"></div>
+    <p class="mk" id="mDesc"></p>
+    <dl id="mDl"></dl>
+    <div id="mSizeWrap"><span class="flabel" id="szl">Ukuran</span><div class="sizes" id="mSizes" role="group" aria-labelledby="szl"></div></div>
+    <div><span class="flabel">Jumlah</span>
+      <div class="qty"><button id="qMinus" aria-label="Kurangi jumlah"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><output id="qVal" aria-live="polite">1</output><button id="qPlus" aria-label="Tambah jumlah"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    </div>
+    <button class="btn btn-d" id="mAdd" style="margin-top:6px">Masukkan keranjang</button>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dh"><h2 id="dTitle">Keranjang</h2><button class="x" style="position:static" id="dClose" aria-label="Tutup keranjang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ul class="dl" id="dList"></ul>
+  <div class="df">
+    <div class="row"><span>Subtotal</span><b id="dTotal">Rp0</b></div>
+    <small id="dShip">Ongkir dihitung penjual setelah pesanan diterima.</small>
+    <button class="btn wa" id="checkout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 1.8.8c-.2 1.2-1.1 1.9-2.3 1.9A6.5 6.5 0 018 9.2c0-1.2.7-2.1 1.9-2.3l.8 1.8z" stroke-width="1.3"/></svg>Pesan lewat WhatsApp</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<a class="zl" href="https://zullabs.co.id/prompt/" target="_blank" rel="noopener">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WA_NUMBER = '6280000000000'; // contoh — ganti dengan nomor WhatsApp toko
+  const fmt = new Intl.NumberFormat('id-ID');
+  const rp = n => 'Rp' + fmt.format(n);
+  const $ = s => document.querySelector(s);
+
+  // ---------- palettes ----------
+  const C = {
+    sogan:  {bg:'#E6D3B3', fg:'#6B3A1C', ac:'#2A1A10', mid:'#A8703F'},
+    nila:   {bg:'#E9E4D8', fg:'#1F3A5F', ac:'#7E97B6', mid:'#3F5F86'},
+    malam:  {bg:'#1E2638', fg:'#D8C49A', ac:'#9A5A2C', mid:'#5A6788'},
+    kopi:   {bg:'#D9C3A0', fg:'#4A2C1A', ac:'#A65E2E', mid:'#7A4A2A'},
+    indigo: {bg:'#1F3A5F', fg:'#E8DCC4', ac:'#7E9CC2', mid:'#355780'},
+    rose:   {bg:'#F0DCD2', fg:'#9C3B2E', ac:'#4A2C1A', mid:'#C97A66'},
+    pasir:  {bg:'#EFE3CB', fg:'#A8703F', ac:'#5B3A1F', mid:'#C9A27A'},
+    mega:   {bg:'#F2EEE6', fg:'#1F3A5F', ac:'#A9BCD3', mid:'#4F6E94'},
+    bata:   {bg:'#EBD9C2', fg:'#8E3B23', ac:'#2A1E16', mid:'#B9674A'}
+  };
+
+  // ---------- motif pattern bodies ----------
+  const MOTIF = {
+    parang: (c) => ({w:44, h:44, rot:45, body:
+      `<rect width="44" height="44" fill="${c.bg}"/>
+       <path d="M-4 22 C8 4 22 40 33 22 S48 4 48 22" fill="none" stroke="${c.fg}" stroke-width="8" stroke-linecap="round"/>
+       <path d="M-4 22 C8 4 22 40 33 22 S48 4 48 22" fill="none" stroke="${c.mid}" stroke-width="2"/>
+       <path d="M0 4H44M0 40H44" stroke="${c.ac}" stroke-width="2.2"/>
+       <circle cx="11" cy="34" r="1.8" fill="${c.fg}"/><circle cx="33" cy="10" r="1.8" fill="${c.fg}"/>`}),
+    kawung: (c) => {
+      const petal = (a) => `<g transform="rotate(${a} 20 20)"><ellipse cx="20" cy="9.6" rx="5.6" ry="8.6" fill="${c.fg}"/><ellipse cx="20" cy="10.4" rx="1.9" ry="4.2" fill="${c.bg}"/><circle cx="20" cy="4.6" r="1" fill="${c.ac}"/></g>`;
+      return {w:40, h:40, rot:0, body:`<rect width="40" height="40" fill="${c.bg}"/>${[45,135,225,315].map(petal).join('')}<circle cx="20" cy="20" r="2.2" fill="${c.ac}"/><g fill="${c.mid}"><circle cx="20" cy="0" r="1.6"/><circle cx="20" cy="40" r="1.6"/><circle cx="0" cy="20" r="1.6"/><circle cx="40" cy="20" r="1.6"/></g>`};
+    },
+    truntum: (c) => {
+      const fl = (x,y) => { let s=''; for (let i=0;i<8;i++){ const a=i*Math.PI/4; s+=`<circle cx="${(x+Math.cos(a)*5).toFixed(2)}" cy="${(y+Math.sin(a)*5).toFixed(2)}" r="1.7" fill="${c.fg}"/>`; } return s + `<circle cx="${x}" cy="${y}" r="2" fill="${c.ac}"/>`; };
+      return {w:32, h:32, rot:0, body:`<rect width="32" height="32" fill="${c.bg}"/>${fl(8,8)}${fl(24,24)}<g fill="${c.mid}"><circle cx="24" cy="8" r="1"/><circle cx="8" cy="24" r="1"/><circle cx="16" cy="16" r=".9"/><circle cx="0" cy="16" r=".9"/><circle cx="16" cy="0" r=".9"/><circle cx="32" cy="16" r=".9"/><circle cx="16" cy="32" r=".9"/></g>`};
+    },
+    megamendung: (c) => {
+      const cloud = 'M6 34 C6 26 13 22 19 24 C20 15 29 11 36 15 C41 8 53 9 56 17 C64 15 71 22 68 30 C74 32 74 40 66 40 L12 40 C6 40 4 36 6 34 Z';
+      const ring = (s, col) => `<path d="${cloud}" fill="${col}" transform="translate(39 28) scale(${s}) translate(-39 -28)"/>`;
+      const body = `<rect width="80" height="52" fill="${c.bg}"/>` + [ [1,c.fg],[.86,c.mid],[.72,c.ac],[.58,c.bg],[.44,c.mid],[.3,c.fg] ].map(([s,col]) => ring(s,col)).join('')
+        + `<g transform="translate(40 26)">` + [ [1,c.fg],[.86,c.mid],[.72,c.ac],[.58,c.bg],[.44,c.mid],[.3,c.fg] ].map(([s,col]) => `<path d="${cloud}" fill="${col}" transform="translate(39 28) scale(${s*.62}) translate(-39 -28)"/>`).join('') + `</g>`;
+      return {w:80, h:52, rot:0, body};
+    },
+    ceplok: (c) => ({w:36, h:36, rot:0, body:
+      `<rect width="36" height="36" fill="${c.bg}"/>
+       <path d="M18 5 Q21 15 31 18 Q21 21 18 31 Q15 21 5 18 Q15 15 18 5Z" fill="${c.fg}"/>
+       <circle cx="18" cy="18" r="3.2" fill="${c.ac}"/><circle cx="18" cy="18" r="1.3" fill="${c.bg}"/>
+       <g fill="${c.mid}"><rect x="-3" y="-3" width="6" height="6" transform="rotate(45 0 0)"/><rect x="33" y="-3" width="6" height="6" transform="rotate(45 36 0)"/><rect x="-3" y="33" width="6" height="6" transform="rotate(45 0 36)"/><rect x="33" y="33" width="6" height="6" transform="rotate(45 36 36)"/></g>`}),
+    lereng: (c) => ({w:40, h:40, rot:-35, body:
+      `<rect width="40" height="40" fill="${c.bg}"/>
+       <rect y="0" width="40" height="9" fill="${c.fg}"/>
+       <path d="M0 13H40" stroke="${c.ac}" stroke-width="1.6"/>
+       <g fill="${c.fg}"><circle cx="5" cy="22" r="2.2"/><circle cx="15" cy="22" r="2.2"/><circle cx="25" cy="22" r="2.2"/><circle cx="35" cy="22" r="2.2"/></g>
+       <path d="M0 31H40" stroke="${c.ac}" stroke-width="1.6"/>
+       <rect y="34" width="40" height="3.5" fill="${c.mid}"/>`})
+  };
+
+  let uid = 0;
+  const patternDef = (motif, pal, scale = 1, drift = 0) => {
+    const id = 'p' + (++uid);
+    const m = MOTIF[motif](C[pal]);
+    const anim = drift && !RM ? `<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="${m.w} 0" dur="${drift}s" repeatCount="indefinite" additive="sum"/>` : '';
+    return {id, def:`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${m.w}" height="${m.h}" patternTransform="rotate(${m.rot}) scale(${scale})">${m.body}${anim}</pattern>`};
+  };
+
+  // ---------- product shapes (viewBox 300 x 360) ----------
+  const shade = id => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>`;
+  const SHAPES = {
+    kain: (f, s) => `
+      <rect x="0" y="0" width="300" height="360" fill="#EDE4D3"/>
+      <rect x="46" y="62" width="220" height="264" rx="3" fill="#2A1E16" opacity=".12"/>
+      <rect x="40" y="56" width="220" height="264" rx="3" fill="url(#${f})"/>
+      <rect x="40" y="56" width="220" height="264" rx="3" fill="url(#${s})"/>
+      <rect x="40" y="140" width="220" height="16" fill="#000" opacity=".1"/>
+      <rect x="40" y="156" width="220" height="5" fill="#fff" opacity=".18"/>
+      <rect x="40" y="232" width="220" height="14" fill="#000" opacity=".1"/>
+      <rect x="40" y="246" width="220" height="5" fill="#fff" opacity=".15"/>
+      <path d="M260 56 V320" stroke="#000" stroke-opacity=".18" stroke-width="3"/>`,
+    kemeja: (f, s) => {
+      const body = 'M108 52 L132 42 Q150 62 168 42 L192 52 L246 80 L266 156 L232 166 L222 126 L222 318 Q150 326 78 318 L78 126 L68 166 L34 156 L54 80 Z';
+      return `<rect width="300" height="360" fill="#EDE4D3"/>
+      <path d="${body}" fill="url(#${f})"/><path d="${body}" fill="url(#${s})"/>
+      <path d="M132 42 Q150 62 168 42 L160 72 L150 64 L140 72 Z" fill="#F4EDE0"/>
+      <path d="M132 42 L140 72 L150 64 L160 72 L168 42" fill="none" stroke="#2A1E16" stroke-opacity=".35" stroke-width="1.5"/>
+      <path d="M150 66 V318" stroke="#2A1E16" stroke-opacity=".3" stroke-width="1.5"/>
+      <g fill="#F4EDE0" stroke="#2A1E16" stroke-opacity=".3"><circle cx="156" cy="100" r="3"/><circle cx="156" cy="150" r="3"/><circle cx="156" cy="200" r="3"/><circle cx="156" cy="250" r="3"/></g>
+      <path d="M222 126 L246 80 M78 126 L54 80" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
+      <path d="M108 52 L132 42 M192 52 L168 42" stroke="#000" stroke-opacity=".2" stroke-width="2"/>`;
+    },
+    selendang: (f, s) => {
+      const a = 'M96 30 L150 30 Q170 150 140 250 Q128 300 138 340 L84 340 Q74 296 88 246 Q114 150 96 30 Z';
+      const b = 'M150 30 L206 30 Q190 140 212 230 Q224 286 212 330 L160 330 Q170 284 160 232 Q138 140 150 30 Z';
+      const fringe = (x0, x1, y) => { let s=''; for (let x=x0+3; x<x1; x+=5) s += `<path d="M${x} ${y} v12" stroke="#2A1E16" stroke-opacity=".45" stroke-width="1.4"/>`; return s; };
+      return `<rect width="300" height="360" fill="#EDE4D3"/>
+      <rect x="70" y="22" width="160" height="10" rx="5" fill="#6E5A44"/>
+      <path d="${b}" fill="url(#${f})"/><path d="${b}" fill="#000" opacity=".16"/>
+      <path d="${a}" fill="url(#${f})"/><path d="${a}" fill="url(#${s})"/>
+      ${fringe(84,138,340)}${fringe(160,212,330)}`;
+    },
+    tas: (f, s) => `<rect width="300" height="360" fill="#EDE4D3"/>
+      <path d="M110 140 V112 Q110 72 150 72 Q190 72 190 112 V140" fill="none" stroke="#5B3A1F" stroke-width="9" stroke-linecap="round"/>
+      <path d="M66 136 H234 L248 316 Q248 326 238 326 H62 Q52 326 52 316 Z" fill="url(#${f})"/>
+      <path d="M66 136 H234 L248 316 Q248 326 238 326 H62 Q52 326 52 316 Z" fill="url(#${s})"/>
+      <rect x="62" y="136" width="176" height="14" fill="#5B3A1F" opacity=".85"/>`,
+    masker: (f, s) => `<rect width="300" height="360" fill="#EDE4D3"/>
+      <path d="M70 160 Q40 150 36 180 Q40 214 74 206 M230 160 Q260 150 264 180 Q260 214 226 206" fill="none" stroke="#6E5A44" stroke-width="4"/>
+      <path d="M70 148 Q150 118 230 148 L230 214 Q150 262 70 214 Z" fill="url(#${f})"/>
+      <path d="M70 148 Q150 118 230 148 L230 214 Q150 262 70 214 Z" fill="url(#${s})"/>
+      <path d="M72 170 Q150 150 228 170 M72 194 Q150 182 228 194" stroke="#000" stroke-opacity=".14" stroke-width="2" fill="none"/>`,
+    ikat: (f, s) => `<rect width="300" height="360" fill="#EDE4D3"/>
+      <path d="M40 120 L260 120 L150 290 Z" fill="url(#${f})"/>
+      <path d="M40 120 L260 120 L150 290 Z" fill="url(#${s})"/>
+      <path d="M40 120 L260 120" stroke="#000" stroke-opacity=".2" stroke-width="3"/>
+      <path d="M150 290 L120 320 M150 290 L176 324" stroke="#6E5A44" stroke-width="3" stroke-linecap="round"/>`
+  };
+
+  const art = (p, cls = '', scale = 1) => {
+    const pd = patternDef(p.motif, p.pal, scale);
+    const sid = 's' + (++uid);
+    return `<svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.nama}, motif ${p.motifNama}" ${cls}><defs>${pd.def}${shade(sid)}</defs>${SHAPES[p.shape](pd.id, sid)}</svg>`;
+  };
+
+  // ---------- data ----------
+  const P = [
+    {id:'k1', nama:'Kain Parang Sogan', kat:'Kain', shape:'kain', motif:'parang', motifNama:'Parang', pal:'sogan', teknik:'Tulis', ukuran:'2,5 × 1,1 m', harga:1450000, pop:9, makna:'Parang menggambarkan ombak yang tak pernah berhenti: semangat yang terus bergerak.'},
+    {id:'k2', nama:'Kain Kawung Nila', kat:'Kain', shape:'kain', motif:'kawung', motifNama:'Kawung', pal:'nila', teknik:'Tulis', ukuran:'2,5 × 1,1 m', harga:1250000, pop:8, makna:'Kawung berasal dari buah aren yang tersusun rapi, lambang hati yang bersih dan adil.'},
+    {id:'k3', nama:'Kain Truntum Malam', kat:'Kain', shape:'kain', motif:'truntum', motifNama:'Truntum', pal:'malam', teknik:'Kombinasi', ukuran:'2,25 × 1,05 m', harga:890000, pop:7, makna:'Truntum berarti cinta yang tumbuh kembali, bintang kecil di langit malam.'},
+    {id:'m1', nama:'Kemeja Parang Rusak', kat:'Kemeja', shape:'kemeja', motif:'parang', motifNama:'Parang Rusak', pal:'kopi', teknik:'Cap', ukuran:'S–XL, katun primisima', harga:485000, pop:12, makna:'Garis miring parang rusak melambangkan perjuangan melawan hal yang tidak baik.', sizes:true},
+    {id:'m2', nama:'Kemeja Ceplok Kopi', kat:'Kemeja', shape:'kemeja', motif:'ceplok', motifNama:'Ceplok', pal:'bata', teknik:'Cap', ukuran:'S–XL, katun primisima', harga:425000, pop:10, makna:'Ceplok tersusun simetris seperti bunga dari empat penjuru, lambang keseimbangan.', sizes:true},
+    {id:'m3', nama:'Kemeja Lereng Indigo', kat:'Kemeja', shape:'kemeja', motif:'lereng', motifNama:'Lereng', pal:'indigo', teknik:'Kombinasi', ukuran:'S–XL, katun primisima', harga:545000, pop:11, makna:'Lereng berarti lereng gunung: harapan untuk terus naik dengan sabar.', sizes:true},
+    {id:'s1', nama:'Selendang Mega Mendung', kat:'Selendang', shape:'selendang', motif:'megamendung', motifNama:'Mega Mendung', pal:'mega', teknik:'Tulis', ukuran:'2 × 0,5 m, sutra', harga:675000, pop:9, makna:'Awan berlapis dari pesisir Cirebon, lambang hati yang sejuk dan sabar.'},
+    {id:'s2', nama:'Selendang Truntum Rose', kat:'Selendang', shape:'selendang', motif:'truntum', motifNama:'Truntum', pal:'rose', teknik:'Cap', ukuran:'2 × 0,5 m, rayon', harga:295000, pop:6, makna:'Truntum dipakai orang tua pengantin sebagai tanda kasih yang menuntun.'},
+    {id:'s3', nama:'Selendang Kawung Pasir', kat:'Selendang', shape:'selendang', motif:'kawung', motifNama:'Kawung', pal:'pasir', teknik:'Cap', ukuran:'2 × 0,5 m, rayon', harga:265000, pop:5, makna:'Kawung yang teratur mengingatkan pada tatanan hidup yang tertib.'},
+    {id:'a1', nama:'Tas Jinjing Ceplok', kat:'Aksesori', shape:'tas', motif:'ceplok', motifNama:'Ceplok', pal:'nila', teknik:'Cap', ukuran:'38 × 40 cm, kanvas', harga:189000, pop:8, makna:'Ceplok nila untuk dibawa ke pasar, kantor, atau kampus.'},
+    {id:'a2', nama:'Masker Kain Parang', kat:'Aksesori', shape:'masker', motif:'parang', motifNama:'Parang', pal:'sogan', teknik:'Cap', ukuran:'Dewasa, 3 lapis', harga:85000, pop:4, makna:'Sisa kain parang yang dijahit ulang, tanpa ada yang terbuang.'},
+    {id:'a3', nama:'Ikat Kepala Lereng', kat:'Aksesori', shape:'ikat', motif:'lereng', motifNama:'Lereng', pal:'kopi', teknik:'Tulis', ukuran:'100 × 100 cm', harga:155000, pop:6, makna:'Udeng bermotif lereng, dilipat segitiga untuk acara adat.'}
+  ];
+  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+
+  // ---------- hero stack ----------
+  const heroSvg = (motif, pal, cls, scale) => { const pd = patternDef(motif, pal, scale, 40); const sid = 's' + (++uid);
+    return `<svg class="${cls}" viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kain motif ${motif}"><defs>${pd.def}${shade(sid)}</defs><rect width="300" height="360" fill="url(#${pd.id})"/><rect width="300" height="360" fill="url(#${sid})"/></svg>`; };
+  $('#stack').innerHTML = heroSvg('parang','sogan','p1',1.4) + heroSvg('megamendung','mega','p2',1.2) + heroSvg('kawung','nila','p3',1.1)
+    + `<div class="tagc"><b>Parang Sogan</b>Batik tulis · 6 minggu</div>`;
+
+  // ---------- stories ----------
+  const storyArt = (motif, pal) => { const pd = patternDef(motif, pal, 1.3); return `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pola ${motif}"><defs>${pd.def}</defs><rect width="400" height="220" fill="url(#${pd.id})"/></svg>`; };
+  $('#stories').innerHTML = [
+    ['parang','sogan','Parang','Ombak yang tak pernah putus. Dulu hanya boleh dipakai keluarga keraton; kini lambang semangat untuk tidak menyerah.'],
+    ['kawung','nila','Kawung','Irisan buah aren yang tersusun empat arah, lambang kesucian hati dan pemimpin yang adil.'],
+    ['truntum','malam','Truntum','Bunga kecil di langit malam. Diciptakan seorang permaisuri sebagai tanda cinta yang bersemi kembali.']
+  ].map(([m,p,t,d]) => `<article class="story">${storyArt(m,p)}<div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+
+  // ---------- collection ----------
+  const CATS = ['Semua','Kain','Kemeja','Selendang','Aksesori'];
+  let cat = 'Semua', sort = 'pop';
+  const chips = $('#chips');
+  chips.innerHTML = CATS.map(c => `<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}<span>${c==='Semua'?P.length:P.filter(p=>p.kat===c).length}</span></button>`).join('');
+  const grid = $('#grid');
+  const plusIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const renderGrid = (animate) => {
+    let list = P.filter(p => cat === 'Semua' || p.kat === cat);
+    list = list.slice().sort((a,b) => sort === 'asc' ? a.harga-b.harga : sort === 'desc' ? b.harga-a.harga : b.pop-a.pop);
+    grid.innerHTML = list.map((p,i) => `<article class="card${animate?' enter':''}" style="--i:${i}">
+      <div class="ph">${art(p)}${p.teknik==='Tulis'?'<span class="tagt">Batik tulis</span>':''}<button class="qv" data-qv="${p.id}" aria-label="Lihat cepat ${p.nama}">Lihat cepat</button></div>
+      <div class="meta"><div><h3><a href="#" data-qv="${p.id}" style="text-decoration:none">${p.nama}</a></h3><small>${p.teknik} · ${p.motifNama}</small><div class="price">${rp(p.harga)}</div></div>
+      <button class="add" data-add="${p.id}" aria-label="Tambah ${p.nama} ke keranjang">${plusIcon}</button></div></article>`).join('');
+  };
+  renderGrid(false);
+  const reGrid = () => {
+    if (RM) { renderGrid(false); return; }
+    grid.classList.add('fade');
+    setTimeout(() => { renderGrid(true); grid.classList.remove('fade'); }, 200);
+  };
+  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b || b.dataset.c === cat) return;
+    cat = b.dataset.c; chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); reGrid(); });
+  $('#sort').addEventListener('change', e => { sort = e.target.value; reGrid(); });
+
+  // ---------- cart ----------
+  const KEY = 'wastra-cart';
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY) || '[]').filter(i => byId[i.id]); } catch (e) { cart = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
+  const badge = $('#badge'), live = $('#live');
+  const count = () => cart.reduce((a,i) => a + i.q, 0);
+  const total = () => cart.reduce((a,i) => a + byId[i.id].harga * i.q, 0);
+  const updBadge = (bump) => {
+    badge.textContent = count();
+    if (bump && !RM) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+  };
+  const toastEl = $('#toast'); let tt;
+  const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2200); };
+  const addToCart = (id, q = 1, size = null) => {
+    const ex = cart.find(i => i.id === id && i.size === size);
+    ex ? ex.q += q : cart.push({id, q, size});
+    save(); updBadge(true); renderCart();
+    const p = byId[id];
+    toast('Ditambahkan: ' + p.nama + (size ? ' (' + size + ')' : '') + (q > 1 ? ' ×' + q : ''));
+    live.textContent = 'Keranjang berisi ' + count() + ' barang';
+  };
+  grid.addEventListener('click', e => {
+    const a = e.target.closest('[data-add]');
+    if (a) { const p = byId[a.dataset.add]; p.sizes ? openModal(p.id, a) : addToCart(p.id); return; }
+    const q = e.target.closest('[data-qv]');
+    if (q) { e.preventDefault(); openModal(q.dataset.qv, q); }
+  });
+
+  const dList = $('#dList'), dTotal = $('#dTotal'), co = $('#checkout');
+  const renderCart = () => {
+    if (!cart.length) {
+      dList.innerHTML = `<li class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg><br>Keranjang masih kosong.<br>Pilih kain favorit Anda dulu.</li>`;
+    } else {
+      dList.innerHTML = cart.map((i,ix) => { const p = byId[i.id]; return `<li class="ci">
+        <div class="th">${art(p)}</div>
+        <div><h3>${p.nama}</h3><small>${p.teknik}${i.size ? ' · Ukuran ' + i.size : ''} · ${rp(p.harga)}</small>
+          <div class="qty"><button data-dec="${ix}" aria-label="Kurangi ${p.nama}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><output>${i.q}</output><button data-inc="${ix}" aria-label="Tambah ${p.nama}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+        <div class="r"><span>${rp(p.harga * i.q)}</span><button class="rm" data-rm="${ix}">Hapus</button></div></li>`; }).join('');
+    }
+    const t = total();
+    dTotal.textContent = rp(t);
+    $('#dShip').textContent = t >= 500000 ? 'Selamat, gratis ongkir untuk Jawa–Bali.' : t ? 'Tambah ' + rp(500000 - t) + ' lagi untuk gratis ongkir Jawa–Bali.' : 'Ongkir dihitung penjual setelah pesanan diterima.';
+    co.disabled = !cart.length;
+  };
+  dList.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.inc) cart[+b.dataset.inc].q++;
+    else if (b.dataset.dec) { const i = cart[+b.dataset.dec]; i.q--; if (!i.q) cart.splice(+b.dataset.dec, 1); }
+    else if (b.dataset.rm) cart.splice(+b.dataset.rm, 1);
+    else return;
+    save(); updBadge(false); renderCart();
+    live.textContent = 'Keranjang berisi ' + count() + ' barang';
+    const again = dList.querySelector(`[data-${b.dataset.inc ? 'inc' : 'dec'}="${b.dataset.inc || b.dataset.dec}"]`);
+    (again || $('#dClose')).focus();
+  });
+  co.addEventListener('click', () => {
+    if (!cart.length) return;
+    const lines = cart.map((i,n) => { const p = byId[i.id]; return `${n+1}. ${p.nama}${i.size ? ' (ukuran ' + i.size + ')' : ''} ×${i.q} = ${rp(p.harga * i.q)}`; });
+    const msg = `Halo Wastra Laras, saya ingin memesan:\n\n${lines.join('\n')}\n\nTotal: ${rp(total())}\n\nNama:\nAlamat kirim:\n\nMohon info ongkir dan cara pembayarannya. Terima kasih.`;
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+  updBadge(false); renderCart();
+
+  // ---------- dialogs ----------
+  const ov = $('#ov'), modal = $('#modal'), drawer = $('#drawer');
+  let openEl = null, lastFocus = null;
+  const focusables = el => [...el.querySelectorAll('button:not([disabled]),a[href],select,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null || x === document.activeElement);
+  const openDialog = (el, from) => {
+    lastFocus = from || document.activeElement; openEl = el;
+    el.hidden = false; requestAnimationFrame(() => { el.classList.add('on'); ov.classList.add('on'); });
+    document.body.classList.add('lock');
+    setTimeout(() => (el.querySelector('.x') || focusables(el)[0]).focus(), 60);
+  };
+  const closeDialog = () => {
+    if (!openEl) return; const el = openEl; openEl = null;
+    el.classList.remove('on'); ov.classList.remove('on'); document.body.classList.remove('lock');
+    if (el === modal) setTimeout(() => { if (openEl !== modal) modal.hidden = true; }, RM ? 0 : 300);
+    lastFocus && lastFocus.focus && lastFocus.focus();
+  };
+  document.addEventListener('keydown', e => {
+    if (!openEl) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeDialog(); return; }
+    if (e.key === 'Tab') {
+      const f = focusables(openEl); if (!f.length) return;
+      const first = f[0], last = f[f.length-1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  ov.addEventListener('click', closeDialog);
+  $('#mClose').addEventListener('click', closeDialog);
+  $('#dClose').addEventListener('click', closeDialog);
+  $('#cartBtn').addEventListener('click', e => { toastEl.classList.remove('on'); openDialog(drawer, e.currentTarget); });
+
+  // modal
+  let cur = null, qty = 1, size = null;
+  const qVal = $('#qVal'), sizes = $('#mSizes');
+  const openModal = (id, from) => {
+    const p = byId[id]; cur = p; qty = 1; size = p.sizes ? 'M' : null;
+    $('#mImg').innerHTML = art(p); $('#mImg svg').setAttribute('preserveAspectRatio','xMidYMid meet');
+    $('#mCat').textContent = p.kat + ' · ' + p.motifNama;
+    $('#mTitle').textContent = p.nama;
+    $('#mPrice').textContent = rp(p.harga);
+    $('#mDesc').textContent = p.makna;
+    $('#mDl').innerHTML = `<dt>Teknik</dt><dd>Batik ${p.teknik.toLowerCase()}</dd><dt>Ukuran</dt><dd>${p.ukuran}</dd><dt>Pewarna</dt><dd>Alam (sogan, nila, tingi)</dd>`;
+    $('#mSizeWrap').style.display = p.sizes ? '' : 'none';
+    sizes.innerHTML = p.sizes ? ['S','M','L','XL'].map(s => `<button aria-pressed="${s===size}" data-s="${s}">${s}</button>`).join('') : '';
+    qVal.textContent = qty;
+    openDialog(modal, from);
+  };
+  sizes.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; size = b.dataset.s; sizes.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#qMinus').addEventListener('click', () => { qty = Math.max(1, qty-1); qVal.textContent = qty; });
+  $('#qPlus').addEventListener('click', () => { qty = Math.min(20, qty+1); qVal.textContent = qty; });
+  $('#mAdd').addEventListener('click', () => { const id = cur.id, q = qty, s = size; closeDialog(); addToCart(id, q, s); });
+})();
+</script>
+</body>
+</html>

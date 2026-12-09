@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantak — Demo Prompt Zul Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080A;--surface:#101216;--line:#1E2228;--text:#EDEBE6;--muted:#8C8A84;--g1:#F5D27A;--g2:#C8962E;--g3:#8A5E14;--up:#3DD68C;--down:#FF5C5C;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums}
+.gridbg{position:fixed;inset:0;pointer-events:none;opacity:.04;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(80% 70% at 70% 40%,#000,transparent);mask-image:radial-gradient(80% 70% at 70% 40%,#000,transparent)}
+header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,4vw,56px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.15rem;letter-spacing:-.02em}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:.9rem;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.hdr-r{display:flex;align-items:center;gap:18px;font-size:.9rem}
+.hdr-r .dl{padding:10px 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600}
+.hdr-r .dl:hover{background:var(--g1)}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"intro visual" "calc visual" "ctas visual";
+  column-gap:clamp(30px,5vw,80px);align-content:center;overflow-x:clip;min-height:calc(100svh - 132px);padding:34px clamp(20px,4vw,56px) 24px}
+.intro{grid-area:intro}.calc{grid-area:calc}.ctas{grid-area:ctas}.visual{grid-area:visual;align-self:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--g1);box-shadow:0 0 12px var(--g1)}
+h1{margin-top:18px;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.9rem,5.6vw,5.4rem);line-height:.98;letter-spacing:-.02em}
+h1 .l{display:block;overflow:hidden}
+h1 .l span{display:inline-block;animation:up .8s var(--ease) both}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--g1),var(--g2) 55%,var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+@keyframes up{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+.lede{margin-top:20px;max-width:32rem;color:var(--muted);line-height:1.65;font-size:1.02rem;animation:fade .9s .35s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.calc{margin-top:28px;padding:22px 0 0;border-top:1px solid var(--line);max-width:34rem;animation:fade .9s .5s var(--ease) both}
+.calc-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.calc-h h2{font-size:.9rem;font-weight:500;color:var(--muted)}
+.calc-h output{font-size:1.25rem;color:var(--text)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;margin:16px 0 6px;cursor:pointer;
+  background:linear-gradient(90deg,var(--g2),var(--g1) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF1C4,var(--g1) 40%,var(--g2));border:3px solid var(--bg);box-shadow:0 0 0 1px var(--g2),0 4px 14px rgba(245,210,122,.35)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--g1);border:3px solid var(--bg)}
+input[type=range]:focus-visible{outline:2px solid var(--g1);outline-offset:6px}
+.ticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted)}
+.tenor{display:flex;gap:6px;margin-top:16px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;width:max-content}
+.tenor label{position:relative}
+.tenor input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.tenor span{display:block;padding:8px 14px;border-radius:9px;font-size:.85rem;color:var(--muted);transition:background .25s,color .25s}
+.tenor input:checked+span{background:var(--text);color:var(--bg);font-weight:600}
+.tenor input:focus-visible+span{outline:2px solid var(--g1)}
+.result{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
+.result .tot{font-size:.85rem;color:var(--muted)}
+.result .tot b{display:block;color:var(--text);font-weight:500;font-size:1rem;margin-top:2px}
+.grams{font-family:"Instrument Serif",serif;font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;letter-spacing:-.01em}
+.grams small{font-family:Geist,sans-serif;font-size:.9rem;color:var(--g1);margin-left:6px;letter-spacing:0}
+.note{margin-top:10px;font-size:.74rem;color:#6E6C67}
+.ctas{display:flex;align-items:center;gap:26px;margin-top:26px;animation:fade .9s .65s var(--ease) both}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:12px;font-weight:600;
+  background:linear-gradient(180deg,var(--g1),var(--g2));color:#1B1203;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -10px rgba(245,210,122,.5);transition:transform .25s var(--ease),filter .25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn:focus-visible,.link:focus-visible{outline:2px solid var(--g1);outline-offset:4px}
+.link{font-size:.95rem;border-bottom:1px solid var(--muted);padding-bottom:3px}
+.link:hover{border-color:var(--g1);color:var(--g1)}
+/* coin */
+.coin-wrap{position:relative;height:clamp(300px,40vh,360px);display:grid;place-items:center;perspective:1100px}
+.coin-wrap::before{content:"";position:absolute;width:130%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(245,210,122,.16),rgba(200,150,46,.05) 40%,transparent 65%)}
+.orbit{position:absolute;width:min(118%,430px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(245,210,122,.12);transform:rotateX(74deg)}
+.orbit::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--g1);box-shadow:0 0 14px var(--g1);top:50%;left:-4px;animation:orb 9s linear infinite;offset-path:none}
+@keyframes orb{to{transform:rotate(360deg)}}
+.coin{--s:300px;position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:coinIn 1.4s var(--ease) both}
+@keyframes coinIn{from{scale:.8}to{scale:1}}
+.coin>div{position:absolute;inset:0;border-radius:50%}
+.layer{background:repeating-conic-gradient(from 0deg,#7A5110 0 1.2deg,#C8962E 1.2deg 2.4deg)}
+.face{backface-visibility:hidden;overflow:hidden}
+.face svg{width:100%;height:100%;display:block}
+.face .sheen{position:absolute;inset:0;border-radius:50%;mix-blend-mode:overlay;
+  background:linear-gradient(var(--sa,120deg),transparent 25%,rgba(255,255,255,.75) 46%,transparent 60%);opacity:.8}
+.face .ft{font:600 12.5px Geist,sans-serif;letter-spacing:.26em;fill:#6B460C}
+/* price panel */
+.price{margin-top:14px;background:linear-gradient(180deg,var(--surface),rgba(16,18,22,.6));border:1px solid var(--line);border-radius:18px;padding:18px 20px 14px;animation:fade .9s .8s var(--ease) both}
+.price-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.price-top p{font-size:.8rem;color:var(--muted)}
+.price-top .pnow{font-size:clamp(1.5rem,2.4vw,1.9rem);margin-top:4px;color:var(--text);transition:color .4s}
+.price-top .pnow.up{color:var(--up)}.price-top .pnow.down{color:var(--down)}
+.chip{font-size:.78rem;padding:5px 9px;border-radius:999px;background:rgba(61,214,140,.12);color:var(--up);white-space:nowrap}
+.chip.neg{background:rgba(255,92,92,.12);color:var(--down)}
+#chart{display:block;width:100%;height:110px;margin-top:10px;overflow:visible}
+.price-foot{display:flex;justify-content:space-between;font-size:.72rem;color:#6E6C67;margin-top:6px}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--up);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.trust{position:relative;z-index:2;display:flex;justify-content:center;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:10px;padding:18px clamp(14px,3vw,40px);border-left:1px solid var(--line)}
+.trust span:first-child{border-left:0}
+.trust svg{width:16px;height:16px;color:var(--g1)}
+.zl{position:fixed;right:12px;bottom:12px;z-index:50;font-size:11px;padding:7px 11px;border-radius:999px;background:rgba(7,8,10,.85);border:1px solid var(--line);color:var(--muted);backdrop-filter:blur(6px)}
+.zl:hover{color:var(--text)}
+@media (max-width:640px){.zl{position:static;display:block;width:max-content;max-width:calc(100% - 24px);margin:16px auto 20px;text-align:center}}
+@media (max-width:1000px){nav ul{display:none}}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"intro" "visual" "calc" "ctas";padding-top:24px}
+  .visual{margin-top:10px}
+}
+@media (max-width:640px){
+  header{padding:14px 18px}
+  .hdr-r .masuk{display:none}
+  .hero{padding:22px 18px 20px}
+  h1{font-size:clamp(2.6rem,12vw,3rem)}
+  .coin{--s:220px}
+  .coin-wrap{height:270px}
+  .ctas{flex-direction:column;align-items:stretch;gap:16px;text-align:center}
+  .link{align-self:center}
+  #hilo{display:none}
+  .trust{flex-direction:column;align-items:flex-start;padding:6px 18px 60px}
+  .trust span{border-left:0;padding:10px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+<div class="gridbg"></div>
+<header>
+  <a class="logo" href="#" aria-label="Lantak, beranda"><svg viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5D27A"/><stop offset="1" stop-color="#8A5E14"/></linearGradient></defs><path d="M5 17h16l-2.5-5h-11Z" fill="url(#lg)"/><path d="M8.5 11h9L15.5 7h-5Z" fill="url(#lg)" opacity=".8"/><path d="M3 22h20" stroke="#F5D27A" stroke-width="1.5" stroke-linecap="round"/></svg>Lantak</a>
+  <nav aria-label="Utama"><ul><li><a href="#">Cara Kerja</a></li><li><a href="#">Biaya</a></li><li><a href="#">Keamanan</a></li><li><a href="#">Bantuan</a></li></ul></nav>
+  <div class="hdr-r"><a class="masuk" href="#">Masuk</a><a class="dl" href="#">Unduh Aplikasi</a></div>
+</header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <p class="eyebrow"><i></i>Emas 999,9 · tersimpan di brankas mitra</p>
+    <h1><span class="l"><span>Menabung <em>emas,</em></span></span><span class="l"><span style="animation-delay:.12s">mulai sepuluh ribu.</span></span></h1>
+    <p class="lede">Sisihkan sedikit tiap hari, Lantak membelikan emas murni untukmu secara otomatis. Bisa dicetak jadi kepingan fisik kapan saja.</p>
+  </div>
+  <form class="calc" onsubmit="return false" aria-labelledby="calcH">
+    <div class="calc-h"><h2 id="calcH">Kalau aku menabung…</h2><output class="mono" id="dailyOut" for="daily">Rp50.000 / hari</output></div>
+    <input type="range" id="daily" min="10000" max="1000000" step="5000" value="50000" aria-label="Setoran per hari">
+    <div class="ticks mono" aria-hidden="true"><span>Rp10rb</span><span>Rp1jt / hari</span></div>
+    <div class="tenor" role="radiogroup" aria-label="Jangka waktu">
+      <label><input type="radio" name="tenor" value="1" checked><span>1 tahun</span></label>
+      <label><input type="radio" name="tenor" value="3"><span>3 tahun</span></label>
+      <label><input type="radio" name="tenor" value="5"><span>5 tahun</span></label>
+    </div>
+    <div class="result" aria-live="polite">
+      <p class="tot">Total setoran<b class="mono" id="total">Rp18.250.000</b></p>
+      <p class="grams"><span id="grams">≈ 12,92</span><small>gram emas</small></p>
+    </div>
+    <p class="note">Perkiraan memakai harga saat ini, belum menghitung naik-turun harga emas.</p>
+  </form>
+  <div class="ctas"><a class="btn" href="#">Mulai Menabung <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="#">Lihat Cara Kerja</a></div>
+  <div class="visual">
+    <div class="coin-wrap" id="coinWrap" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="coin" id="coin"></div>
+    </div>
+    <div class="price" role="group" aria-label="Harga emas simulasi">
+      <div class="price-top">
+        <div><p>Harga beli / gram</p><p class="pnow mono" id="pnow">Rp1.412.000</p></div>
+        <span class="chip mono" id="chip">+0,00% hari ini</span>
+      </div>
+      <svg id="chart" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5D27A" stop-opacity=".28"/><stop offset="1" stop-color="#F5D27A" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="#1E2228" stroke-width="1"><line x1="0" y1="27" x2="400" y2="27"/><line x1="0" y1="55" x2="400" y2="55"/><line x1="0" y1="83" x2="400" y2="83"/></g>
+        <path id="areaP" fill="url(#area)"/>
+        <path id="lineP" fill="none" stroke="#F5D27A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+      </svg>
+      <div class="price-foot"><span class="live"><i></i>Data simulasi untuk demo</span><span class="mono" id="hilo">T 0 · R 0</span></div>
+    </div>
+  </div>
+</section>
+<div class="trust">
+  <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 11h12l-2-4H4Z"/><path d="M5 7 6.5 4h3L11 7"/></svg>Emas fisik 999,9</span>
+  <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5.5 8h5"/></svg>Bisa dicetak mulai 1 gram</span>
+  <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>Jual kapan saja 24/7</span>
+</div>
+</main>
+<a class="zl" href="https://zullabs.co.id/prompt/" target="_blank" rel="noopener">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rp=new Intl.NumberFormat('id-ID'); const g2=new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+// ---------- coin ----------
+const coin=document.getElementById('coin');
+const faceSVG=(back)=>`<svg viewBox="0 0 300 300"><defs>
+<radialGradient id="cf${back?1:0}" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#FFF0BE"/><stop offset=".35" stop-color="#F5D27A"/><stop offset=".75" stop-color="#C8962E"/><stop offset="1" stop-color="#8A5E14"/></radialGradient>
+<path id="tp${back?1:0}" d="M150 150m-112 0a112 112 0 1 1 224 0a112 112 0 1 1-224 0"/></defs>
+<circle cx="150" cy="150" r="150" fill="url(#cf${back?1:0})"/>
+<circle cx="150" cy="150" r="141" fill="none" stroke="#8A5E14" stroke-width="3" opacity=".55"/>
+<circle cx="150" cy="150" r="136" fill="none" stroke="#FFF3CF" stroke-width="1.5" opacity=".6"/>
+<circle cx="150" cy="150" r="98" fill="none" stroke="#8A5E14" stroke-width="1.5" opacity=".5"/>
+${back?
+`<g opacity=".35" stroke="#8A5E14">${Array.from({length:48},(_,i)=>`<line x1="150" y1="58" x2="150" y2="70" transform="rotate(${i*7.5} 150 150)"/>`).join('')}</g>
+<text x="150" y="146" text-anchor="middle" font-family="Instrument Serif,serif" font-size="46" fill="#6B460C" font-style="italic">Lantak</text>
+<text x="150" y="178" text-anchor="middle" class="ft">999,9 · AU</text>`:
+`<text class="ft"><textPath href="#tp0">LANTAK · EMAS MURNI 999,9 · 1 GRAM · LANTAK ·</textPath></text>
+<g transform="translate(150 150)"><path d="M-46 30h92l-12-24h-68Z" fill="#B07F20" stroke="#6B460C" stroke-width="2"/><path d="M-34 4h68l-12-24h-44Z" fill="#D9AE4E" stroke="#6B460C" stroke-width="2"/><path d="M-22-22h44l-10-20h-24Z" fill="#F0CD72" stroke="#6B460C" stroke-width="2"/><path d="M-40 26h80" stroke="#FFF3CF" stroke-width="1.5" opacity=".7"/></g>
+<text x="150" y="214" text-anchor="middle" font-family="Instrument Serif,serif" font-size="30" fill="#6B460C">1 g</text>`}
+</svg><div class="sheen"></div>`;
+const N=16, T=18; let html='';
+for(let i=0;i<N;i++){ const z=-T/2+ (i+.5)*T/N; html+=`<div class="layer" style="transform:translateZ(${z.toFixed(2)}px) scale(.985)"></div>`; }
+html+=`<div class="face front" style="transform:translateZ(${T/2}px)">${faceSVG(false)}</div>`;
+html+=`<div class="face back" style="transform:rotateY(180deg) translateZ(${T/2}px)">${faceSVG(true)}</div>`;
+coin.innerHTML=html;
+const sheens=coin.querySelectorAll('.sheen'); const frontF=coin.querySelector('.front'), backF=coin.querySelector('.back');
+const m={x:0,y:0,tx:0,ty:0}; let spin=reduce?-24:180, rx=0, ry=0;
+addEventListener('pointermove',e=>{ m.tx=(e.clientX/innerWidth-.5)*2; m.ty=(e.clientY/innerHeight-.5)*2; });
+// ---------- price ----------
+const P=[]; let base=1412000; for(let i=0;i<60;i++){ base*=1+(Math.random()-.5)*0.0024; P.push(base); }
+const open=P[0]; let price=P[P.length-1]; let tickAt=performance.now(); const TICK=1200;
+const lineP=document.getElementById('lineP'), areaP=document.getElementById('areaP'), pnow=document.getElementById('pnow'), chip=document.getElementById('chip'), hilo=document.getElementById('hilo');
+let mn=Math.min(...P), mx=Math.max(...P);
+function drawChart(prog){
+  const W=400,H=110,n=P.length, step=W/(n-2);
+  const tmn=Math.min(...P), tmx=Math.max(...P); mn+=(tmn-mn)*.08; mx+=(tmx-mx)*.08;
+  const pad=(mx-mn)*.18||1; const lo=mn-pad, hi=mx+pad;
+  let d=''; const off=prog*step;
+  for(let i=0;i<n;i++){ const x=i*step-off; const y=H-(P[i]-lo)/(hi-lo)*H; d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); }
+  lineP.setAttribute('d',d); areaP.setAttribute('d',d+`L${((n-1)*step-off).toFixed(1)} ${H}L${-off} ${H}Z`);
+  const lx=(n-1)*step-off, ly=H-(P[n-1]-lo)/(hi-lo)*H; return [lx,ly];
+}
+// pulsing last point drawn in SVG
+const svgNS='http://www.w3.org/2000/svg'; const chart=document.getElementById('chart');
+const halo=document.createElementNS(svgNS,'ellipse'); halo.setAttribute('fill','#F5D27A'); halo.setAttribute('opacity','.25'); chart.appendChild(halo);
+const dot=document.createElementNS(svgNS,'ellipse'); dot.setAttribute('fill','#F5D27A'); chart.appendChild(dot);
+function setPriceText(dir){
+  pnow.textContent='Rp'+rp.format(Math.round(price/100)*100);
+  const ch=(price-open)/open*100; chip.textContent=(ch>=0?'+':'')+ch.toFixed(2).replace('.',',')+'% hari ini'; chip.classList.toggle('neg',ch<0);
+  hilo.textContent='T '+rp.format(Math.round(Math.max(...P)/100)*100)+' · R '+rp.format(Math.round(Math.min(...P)/100)*100);
+  if(dir){ pnow.classList.remove('up','down'); pnow.classList.add(dir); clearTimeout(setPriceText.t); setPriceText.t=setTimeout(()=>pnow.classList.remove('up','down'),400); }
+}
+function tick(){ const nv=price*(1+(Math.random()-.48)*0.0024); const dir=nv>=price?'up':'down'; P.push(nv); P.shift(); price=nv; setPriceText(dir); updateCalc(false); }
+// ---------- calculator ----------
+const daily=document.getElementById('daily'), dailyOut=document.getElementById('dailyOut'), total=document.getElementById('total'), gramsEl=document.getElementById('grams');
+let shownG=0, targetG=0, animFrom=0, animT0=0;
+function updateCalc(anim=true){
+  const v=+daily.value; const yrs=+document.querySelector('input[name=tenor]:checked').value; const days=365*yrs;
+  const p=(v-10000)/(1000000-10000)*100; daily.style.setProperty('--p',p+'%');
+  dailyOut.textContent='Rp'+rp.format(v)+' / hari'; daily.setAttribute('aria-valuetext','Rp'+rp.format(v)+' per hari');
+  total.textContent='Rp'+rp.format(v*days);
+  targetG=v*days/price; animFrom=shownG; animT0=performance.now();
+  if(reduce||!anim&&Math.abs(targetG-shownG)/targetG<0.01){ if(reduce){shownG=targetG; renderG();} }
+}
+function renderG(){ gramsEl.textContent='≈ '+g2.format(shownG); }
+daily.addEventListener('input',()=>updateCalc());
+document.querySelectorAll('input[name=tenor]').forEach(r=>r.addEventListener('change',()=>updateCalc()));
+// ---------- loop ----------
+let last=performance.now(), running=true;
+function frame(now){
+  if(!running) return;
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  // coin
+  m.x+=(m.tx-m.x)*.07; m.y+=(m.ty-m.y)*.07;
+  if(!reduce) spin+=12*dt;
+  ry=spin+m.x*40; rx=-m.y*25+Math.sin(now/1600)*4;
+  coin.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  const sa=(110+((ry%360)+360)%360*0.5)%360; sheens.forEach(s=>s.style.setProperty('--sa',sa.toFixed(0)+'deg'));
+  // show only the face pointing at the viewer (more reliable than backface-visibility alone)
+  const facing=Math.cos(ry*Math.PI/180)*Math.cos(rx*Math.PI/180)>=0;
+  if(facing!==frame.f){ frame.f=facing; frontF.style.visibility=facing?'visible':'hidden'; backF.style.visibility=facing?'hidden':'visible'; }
+  // chart
+  let prog=0;
+  if(!reduce){ if(now-tickAt>=TICK){ tickAt=now; tick(); } prog=Math.min(1,(now-tickAt)/TICK); prog=1-Math.pow(1-prog,3); }
+  const [lx,ly]=drawChart(reduce?0:prog);
+  // dots are drawn in viewBox units; compensate non-uniform scale so they stay round
+  const r=chart.getBoundingClientRect(); const sx=400/r.width, sy=110/r.height;
+  dot.setAttribute('cx',lx); dot.setAttribute('cy',ly); dot.setAttribute('rx',3.5*sx); dot.setAttribute('ry',3.5*sy);
+  const pulse=reduce?0:(now%1200)/1200; halo.setAttribute('cx',lx); halo.setAttribute('cy',ly); halo.setAttribute('rx',(4+pulse*10)*sx); halo.setAttribute('ry',(4+pulse*10)*sy); halo.setAttribute('opacity',(.35*(1-pulse)).toFixed(2));
+  // grams count
+  const k=Math.min(1,(now-animT0)/400); shownG=animFrom+(targetG-animFrom)*(1-Math.pow(1-k,3)); renderG();
+  if(!reduce) requestAnimationFrame(frame);
+}
+setPriceText(); updateCalc(); if(reduce){ shownG=targetG; }
+requestAnimationFrame(frame);
+if(reduce){ addEventListener('pointermove',()=>requestAnimationFrame(frame)); addEventListener('resize',()=>requestAnimationFrame(frame)); daily.addEventListener("input",()=>requestAnimationFrame(frame)); document.querySelectorAll("input[name=tenor]").forEach(r=>r.addEventListener("change",()=>requestAnimationFrame(frame))); }
+document.addEventListener('visibilitychange',()=>{ if(reduce) return; running=!document.hidden; if(running){ last=performance.now(); requestAnimationFrame(frame);} });
+})();
+</script>
+</body>
+</html>

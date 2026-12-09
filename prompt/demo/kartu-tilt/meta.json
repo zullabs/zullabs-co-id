@@ -1,0 +1,11 @@
+{
+  "slug": "kartu-tilt",
+  "judul": "Kartu Tilt 3D",
+  "tipe": "komponen",
+  "industri": "Umum",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Tiga kartu 3D yang miring mengikuti kursor atau jari, dengan kilau cahaya dan lapisan berkedalaman.",
+  "efek": ["tilt 3D", "glare mengikuti pointer", "lapisan translateZ", "fallback keyboard & sentuh"],
+  "baru": true
+}

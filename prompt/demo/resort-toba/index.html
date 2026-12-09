@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sopo Tao — Demo Prompt Zul Labs</title>
+<meta name="description" content="Sopo Tao, resort butik 24 kamar di tepi danau. Bangun bersama kabut, tidur bersama bintang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12303B; --water:#2F6F7E; --hill:#3E5B4A; --mist:#EEF1EC; --paper:#F7F2E8;
+  --dawn:#E9A56B; --dusk:#C8574A; --text:#16252B; --muted:#4B5E63; --line:rgba(18,48,59,.16);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sky1:#7F93B5; --sky2:#E9B89A; --sky3:#F8DCC0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--text);background:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:Fraunces,Georgia,serif}
+em{font-style:italic;font-family:Fraunces,Georgia,serif;font-weight:400}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+
+/* ---------- SCENE ---------- */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 48%,var(--sky3) 66%)}
+.scene svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+@media (min-aspect-ratio:1/1){.scene svg{top:8vh}.mist{margin-top:8vh}}
+.mist{position:absolute;left:0;width:300%;height:120px;pointer-events:none;will-change:transform}
+.mist span{position:absolute;inset:0;background:
+  radial-gradient(40% 50% at 12% 50%,rgba(255,255,255,.75),transparent 70%),
+  radial-gradient(30% 40% at 38% 60%,rgba(255,255,255,.6),transparent 70%),
+  radial-gradient(45% 50% at 62% 45%,rgba(255,255,255,.7),transparent 70%),
+  radial-gradient(30% 45% at 88% 55%,rgba(255,255,255,.6),transparent 70%);
+  filter:blur(6px);animation:mist 45s linear infinite}
+.mist.b span{animation-duration:70s;animation-direction:reverse;opacity:.75}
+@keyframes mist{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+.shimmer line{animation:shim 4s ease-in-out infinite}
+@keyframes shim{0%,100%{opacity:.15}50%{opacity:.75}}
+.boat{animation:boat 48s ease-in-out infinite alternate}
+@keyframes boat{from{transform:translateX(-140px)}to{transform:translateX(160px)}}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .4s,box-shadow .4s}
+.nav.solid{background:rgba(247,242,232,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-size:1.45rem;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.logo svg{width:30px;height:18px}
+.links{display:flex;gap:34px;align-items:center;list-style:none}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink);position:relative;padding:4px 0}
+.ul::after,.links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.ul:hover::after,.links a:hover::after,.ul:focus-visible::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 .95rem Manrope,sans-serif;padding:14px 22px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;transition:background .3s,color .3s,transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:16px;height:16px}
+.menu-btn{display:none;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;font:600 .9rem Manrope;color:var(--ink);cursor:pointer}
+:focus-visible{outline:2.5px solid var(--dawn);outline-offset:3px}
+
+/* ---------- HERO ---------- */
+main{position:relative;z-index:2}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-start;padding-top:clamp(120px,19vh,190px)}
+.hero-in{will-change:transform,opacity}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+.hero h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(3.2rem,8.4vw,7.5rem);line-height:.94;letter-spacing:-.035em;color:var(--ink);margin:18px 0 22px;max-width:11ch;font-variation-settings:"opsz" 144}
+.hero h1 em{color:#7A3B2E}
+.hero p.lead{font-size:clamp(1.05rem,1.4vw,1.25rem);max-width:34ch;color:#1E3A44;font-weight:500}
+.hero .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:.78rem;letter-spacing:.12em;color:var(--ink);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.85}
+.scroll-hint i{width:1.5px;height:38px;background:linear-gradient(var(--ink),transparent);animation:hint 2.2s var(--ease) infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- SHEETS ---------- */
+.sheet{background:var(--paper);position:relative;border-radius:36px 36px 0 0;padding:clamp(80px,11vw,150px) 0}
+.sheet.close{border-radius:0 0 36px 36px}
+.sheet.solo{border-radius:36px}
+.kicker{font-size:.82rem;font-weight:700;letter-spacing:.1em;color:var(--water);display:flex;gap:12px;align-items:center}
+.kicker b{font-family:Fraunces,serif;font-weight:400;font-size:1rem;color:var(--dusk);letter-spacing:0}
+h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(2.3rem,5vw,4.4rem);line-height:1;letter-spacing:-.03em;color:var(--ink);margin-top:16px}
+.intro-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.intro-grid .big{grid-column:1/9;font-family:Fraunces,serif;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.22;letter-spacing:-.015em;color:var(--ink);font-weight:300}
+.intro-grid .big em{color:var(--water)}
+.intro-grid .side{grid-column:9/13;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;border-top:1px solid var(--line)}
+.stat{padding:28px 0 0;border-right:1px solid var(--line);padding-left:24px}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-family:Fraunces,serif;font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);letter-spacing:-.03em;color:var(--ink);line-height:1}
+.stat span{color:var(--muted);font-size:.95rem}
+
+/* rooms */
+.rooms-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:110px 0 44px;flex-wrap:wrap}
+.rooms-head p{max-width:38ch;color:var(--muted)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.room{padding:28px 28px 34px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;position:relative;transition:background .4s}
+.room:last-child{border-right:0}
+.room:hover{background:#F1EADC}
+.room .no{font-family:Fraunces,serif;font-size:.95rem;color:var(--dusk)}
+.room .art{height:170px;border-radius:18px;overflow:hidden;position:relative}
+.room .art svg{width:100%;height:100%;display:block}
+.room h3{font-family:Fraunces,serif;font-weight:400;font-size:1.75rem;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.room ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.room li{font-size:.82rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.room .price{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px}
+.room .price strong{font-family:Fraunces,serif;font-weight:500;font-size:1.45rem;color:var(--ink)}
+.room .price small{color:var(--muted)}
+
+/* experiences (window) */
+.window{padding:clamp(110px,14vw,190px) 0;color:var(--paper);position:relative}
+.window::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,48,59,0) 0%,rgba(18,48,59,.55) 22%,rgba(18,48,59,.6) 78%,rgba(18,48,59,0) 100%)}
+.window>*{position:relative}
+.window .kicker{color:#F3D3AE}
+.window h2{color:var(--paper)}
+.day{margin-top:60px;display:grid;gap:0}
+.slot{display:grid;grid-template-columns:140px 1fr 1.1fr;gap:30px;padding:30px 0;border-top:1px solid rgba(247,242,232,.25);align-items:baseline}
+.slot:last-child{border-bottom:1px solid rgba(247,242,232,.25)}
+.slot time{font-family:Fraunces,serif;font-size:2rem;font-weight:300;letter-spacing:-.02em;color:#F6C89B}
+.slot h3{font-family:Fraunces,serif;font-weight:400;font-size:clamp(1.5rem,2.4vw,2.1rem);letter-spacing:-.02em;line-height:1.1}
+.slot p{color:rgba(247,242,232,.82);max-width:46ch}
+
+/* packages */
+.pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.pk{border:1px solid var(--ink);border-radius:28px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+.pk.alt{background:var(--ink);color:var(--paper)}
+.pk .tag{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--water)}
+.pk.alt .tag{color:#F3C79C}
+.pk h3{font-family:Fraunces,serif;font-weight:400;font-size:clamp(2rem,3.4vw,3rem);letter-spacing:-.03em;line-height:1}
+.pk ol{list-style:none;display:grid;gap:12px;counter-reset:i}
+.pk li{display:grid;grid-template-columns:28px 1fr;gap:10px;counter-increment:i;font-size:.98rem}
+.pk li::before{content:counter(i,decimal-leading-zero);font-family:Fraunces,serif;color:var(--dusk);font-size:.9rem;padding-top:2px}
+.pk.alt li::before{color:#F3C79C}
+.pk .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
+.pk .foot strong{font-family:Fraunces,serif;font-weight:400;font-size:2.4rem;letter-spacing:-.03em;line-height:1}
+.pk .foot small{display:block;opacity:.75;font-size:.85rem}
+.pk.alt .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.pk .wave{position:absolute;right:-20px;top:-20px;width:190px;opacity:.12}
+
+/* reservation */
+.resv{padding:clamp(110px,13vw,170px) 0 clamp(80px,10vw,130px)}
+.resv-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,5vw,80px);align-items:start}
+.resv-copy{color:var(--paper);position:sticky;top:120px}
+.resv-copy h2{color:var(--paper)}
+.resv-copy p{margin-top:20px;max-width:36ch;color:rgba(247,242,232,.9);text-shadow:0 1px 12px rgba(18,48,59,.5)}
+.resv-copy .contact{margin-top:34px;display:grid;gap:10px;font-weight:600}
+.resv-copy .contact span{display:flex;gap:12px;align-items:center}
+.resv-copy svg{width:18px;height:18px;flex:none}
+form{background:var(--paper);border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 30px 80px -30px rgba(10,20,30,.6)}
+form h3{grid-column:1/-1;font-family:Fraunces,serif;font-weight:400;font-size:1.7rem;color:var(--ink);letter-spacing:-.02em}
+.field{position:relative}
+.field.full{grid-column:1/-1}
+.field input,.field select,.field textarea{width:100%;font:500 1rem Manrope,sans-serif;color:var(--text);background:#fff;border:1.5px solid rgba(18,48,59,.22);border-radius:14px;padding:24px 16px 9px;outline:none;transition:border-color .25s,box-shadow .25s;appearance:none;-webkit-appearance:none}
+.field textarea{min-height:96px;resize:vertical}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2312303B' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px}
+.field label{position:absolute;left:17px;top:17px;font-size:.98rem;color:var(--muted);pointer-events:none;transition:transform .25s var(--ease),font-size .25s,color .25s;transform-origin:left}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--water);box-shadow:0 0 0 4px rgba(47,111,126,.15)}
+.field.on label,.field input:not(:placeholder-shown)+label,.field textarea:not(:placeholder-shown)+label,.field input:focus+label,.field textarea:focus+label{transform:translateY(-10px);font-size:.74rem;color:var(--water);font-weight:600}
+.field .err{display:block;font-size:.8rem;color:#A33A2E;min-height:0;margin-top:4px;font-weight:600}
+.field.bad input,.field.bad select{border-color:#A33A2E}
+form .submit{grid-column:1/-1;justify-content:center;padding:17px;font-size:1rem;margin-top:6px}
+form .submit svg path{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .5s var(--ease) .1s}
+form .submit.done{background:var(--water);border-color:var(--water)}
+form .submit.done svg path{stroke-dashoffset:0}
+.ok-msg{grid-column:1/-1;font-size:.92rem;color:var(--water);font-weight:600;min-height:1.2em}
+
+footer{background:var(--ink);color:rgba(247,242,232,.8);padding:70px 0 90px;position:relative;z-index:2}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer .logo{color:var(--paper)}
+footer h4{font-size:.8rem;letter-spacing:.1em;color:#F3C79C;margin-bottom:12px;font-weight:700}
+footer p{font-size:.95rem}
+footer .fine{margin-top:50px;padding-top:24px;border-top:1px solid rgba(247,242,232,.15);font-size:.85rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.ribbon{position:fixed;right:14px;bottom:14px;z-index:50;font:600 .74rem Manrope,sans-serif;background:rgba(18,48,59,.9);color:var(--paper);padding:8px 13px;border-radius:999px;text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.ribbon:hover{background:var(--dusk)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* mobile drawer */
+.drawer{position:fixed;inset:72px 12px auto 12px;background:var(--paper);border-radius:22px;padding:18px;z-index:29;display:none;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.drawer.open{display:grid;gap:4px}
+.drawer a{text-decoration:none;font-family:Fraunces,serif;font-size:1.5rem;padding:10px 8px;color:var(--ink);border-bottom:1px solid var(--line)}
+.drawer a:last-child{border:0}
+
+@media (max-width:980px){
+  .rooms{grid-template-columns:1fr}
+  .room{border-right:0;border-bottom:1px solid var(--line)}
+  .resv-grid{grid-template-columns:1fr}
+  .resv-copy{position:static}
+  .intro-grid .big,.intro-grid .side{grid-column:1/-1}
+  .slot{grid-template-columns:110px 1fr}
+  .slot p{grid-column:2}
+}
+@media (max-width:760px){
+  .links{display:none}
+  .menu-btn{display:inline-block}
+  .nav .btn{display:none}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 36px)}
+  .hero{padding-top:110px}
+  .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .sheet{border-radius:26px 26px 0 0}
+  .sheet.solo{border-radius:26px}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0;padding-left:0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .pk-grid{grid-template-columns:1fr}
+  .slot{grid-template-columns:1fr;gap:8px}
+  .slot p{grid-column:1}
+  form{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .room{padding:24px 0 30px}
+  .ribbon{font-size:.68rem;padding:7px 11px;right:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mist span,.shimmer line,.boat,.scroll-hint i{animation:none!important}
+  .rv{opacity:1;transform:none;transition:none}
+  .btn,.ul::after,.links a::after{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SCENE ============ -->
+<div class="scene" id="scene" aria-hidden="true">
+  <svg id="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <radialGradient id="sunGlow">
+        <stop offset="0" stop-color="#FFF3DC" stop-opacity=".95"/>
+        <stop offset=".35" stop-color="#FFD9A8" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#FFD9A8" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lakeG" x1="0" y1="0" x2="0" y2="1">
+        <stop id="lk1" offset="0" stop-color="#C9D8D6"/>
+        <stop id="lk2" offset=".35" stop-color="#6FA3AE"/>
+        <stop id="lk3" offset="1" stop-color="#2F6F7E"/>
+      </linearGradient>
+    </defs>
+    <g id="stars"></g>
+    <g id="sun">
+      <circle r="190" fill="url(#sunGlow)"/>
+      <circle id="sunDisc" r="46" fill="#FFE2B8"/>
+    </g>
+    <g id="L-far">
+      <path id="farP" fill="#93A8AC" d="M0 470 C90 440 160 410 250 418 C330 425 380 455 470 448 C560 440 610 392 700 386 C790 380 850 420 930 430 C1010 440 1060 410 1150 398 C1240 386 1320 420 1440 440 L1440 1600 L0 1600 Z"/>
+    </g>
+    <g id="L-mid">
+      <path id="midP" fill="#6E8A80" d="M0 520 C70 500 120 470 200 476 C290 482 330 520 420 530 C480 537 540 528 600 535 L860 545 C940 530 1000 500 1080 488 C1170 475 1250 500 1330 512 C1380 520 1410 515 1440 510 L1440 1600 L0 1600 Z"/>
+    </g>
+    <g id="L-lake">
+      <rect id="lakeR" x="-200" y="552" width="1840" height="1100" fill="url(#lakeG)"/>
+      <g id="sunRef" opacity=".6">
+        <rect x="-26" y="560" width="52" height="3" rx="1.5" fill="#FFE7C4"/>
+        <rect x="-40" y="574" width="80" height="2.5" rx="1.2" fill="#FFE7C4" opacity=".8"/>
+        <rect x="-22" y="590" width="44" height="2.5" rx="1.2" fill="#FFE7C4" opacity=".7"/>
+        <rect x="-56" y="610" width="112" height="2" rx="1" fill="#FFE7C4" opacity=".55"/>
+        <rect x="-30" y="634" width="60" height="2" rx="1" fill="#FFE7C4" opacity=".45"/>
+        <rect x="-70" y="664" width="140" height="2" rx="1" fill="#FFE7C4" opacity=".3"/>
+      </g>
+      <g class="shimmer" stroke="#fff" stroke-linecap="round" stroke-width="2" id="shim"></g>
+    </g>
+    <g id="L-island">
+      <path id="islRef" fill="#2E4F55" opacity=".28" d="M330 586 C420 596 480 616 560 622 C650 628 720 632 800 630 C900 627 980 614 1060 600 C1110 592 1150 588 1190 586 Z"/>
+      <path id="islP" fill="#4C6A66" d="M330 586 C380 578 420 566 470 548 C520 530 560 520 620 516 C670 513 700 505 740 500 C790 494 830 500 880 506 C940 513 990 524 1040 540 C1090 556 1140 574 1190 586 Z"/>
+      <g class="boat"><path id="boatP" fill="#1F3A40" d="M690 612 L748 612 C744 618 736 621 718 621 C702 621 694 618 690 612 Z M716 612 L716 596 L726 608 Z"/></g>
+    </g>
+    <g id="mistHold"></g>
+    <g id="L-near">
+      <path id="nearP" fill="#2F4A3C" d="M0 800 C160 790 330 800 480 812 C540 816 580 818 620 820 L820 820 C940 802 1040 772 1130 722 C1230 668 1330 642 1440 632 L1440 1700 L0 1700 Z"/>
+      <g id="trees"></g>
+    </g>
+  </svg>
+  <div class="mist" id="mistA" style="top:56%"><span></span></div>
+  <div class="mist b" id="mistB" style="top:62%"><span></span></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Sopo Tao, ke atas">
+      <svg viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6c3-3 6-3 9 0s6 3 9 0 6-3 8 0"/><path d="M2 13c3-3 6-3 9 0s6 3 9 0 6-3 8 0" opacity=".5"/></svg>
+      Sopo Tao
+    </a>
+    <ul class="links">
+      <li><a href="#kamar">Kamar</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#paket">Paket</a></li>
+      <li><a href="#reservasi">Reservasi</a></li>
+    </ul>
+    <a class="btn" href="#reservasi">Pesan</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Menu seluler">
+  <a href="#kamar">Kamar</a><a href="#pengalaman">Pengalaman</a><a href="#paket">Paket</a><a href="#reservasi">Reservasi</a>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-in" id="heroIn">
+      <span class="eyebrow">Resort butik · 905 mdpl · tepi danau</span>
+      <h1 id="h1">Bangun bersama <em>kabut</em>, tidur bersama bintang.</h1>
+      <p class="lead">Dua puluh empat kamar kayu menghadap pulau di tengah danau. Tidak ada yang perlu dikejar di sini.</p>
+      <div class="cta">
+        <a class="btn" href="#kamar">Lihat kamar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="#reservasi">Cek tanggal</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">GULIR PELAN<i></i></div>
+  </section>
+
+  <!-- INTRO + ROOMS -->
+  <section class="sheet" id="kamar" aria-labelledby="h-intro" style="padding-bottom:60px">
+    <div class="wrap">
+      <div class="kicker rv"><b>01</b> Tentang tempat ini</div>
+      <div class="intro-grid" style="margin-top:28px">
+        <p class="big rv" id="h-intro">Danau ini terbentuk dari letusan yang sangat tua. Sekarang ia hanya <em>diam</em>, memantulkan langit sepanjang hari — dan kami membangun rumah kecil untuk menontonnya.</p>
+        <p class="side rv">Sopo Tao berdiri di lereng landai, tiga menit jalan kaki ke air. Setiap kamar dibangun dari kayu lokal oleh tukang dari desa sebelah, dengan jendela yang sengaja dibuat lebih lebar dari biasanya.</p>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><strong>905</strong><span>meter di atas laut — sejuk sepanjang tahun</span></div>
+        <div class="stat rv"><strong>24</strong><span>kamar, tidak lebih, supaya tetap sunyi</span></div>
+        <div class="stat rv"><strong>7&prime;</strong><span>menit naik solu ke dermaga desa</span></div>
+      </div>
+
+      <div class="rooms-head">
+        <div>
+          <div class="kicker rv"><b>02</b> Kamar</div>
+          <h2 class="rv">Tiga cara <em>menginap</em></h2>
+        </div>
+        <p class="rv">Semua kamar mendapat sarapan untuk dua orang, teh andaliman sore hari, dan selimut wol tebal. Tanpa televisi — jendelanya sudah cukup.</p>
+      </div>
+
+      <div class="rooms">
+        <article class="room rv">
+          <span class="no">No. 01</span>
+          <div class="art" data-art="0"></div>
+          <h3>Kamar Tepi Air</h3>
+          <ul><li>28 m²</li><li>2 tamu</li><li>Teras di atas air</li><li>Ranjang queen</li></ul>
+          <div class="price"><small>per malam</small><strong>Rp1.450.000</strong></div>
+        </article>
+        <article class="room rv">
+          <span class="no">No. 02</span>
+          <div class="art" data-art="1"></div>
+          <h3>Sopo Keluarga</h3>
+          <ul><li>46 m²</li><li>4 tamu</li><li>Loteng tidur anak</li><li>Dapur kecil</li></ul>
+          <div class="price"><small>per malam</small><strong>Rp2.300.000</strong></div>
+        </article>
+        <article class="room rv">
+          <span class="no">No. 03</span>
+          <div class="art" data-art="2"></div>
+          <h3>Rumah Panggung Bulan Madu</h3>
+          <ul><li>38 m²</li><li>2 tamu</li><li>Bak rendam kayu</li><li>Sarapan diantar</li></ul>
+          <div class="price"><small>per malam</small><strong>Rp2.950.000</strong></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="sheet close" style="padding:0;height:36px" aria-hidden="true"></div>
+
+  <!-- EXPERIENCES -->
+  <section class="window" id="pengalaman" aria-labelledby="h-exp">
+    <div class="wrap">
+      <div class="kicker rv"><b style="color:#F6C89B">03</b> Pengalaman</div>
+      <h2 class="rv" id="h-exp">Satu hari, <em>dari fajar</em> sampai lampu dermaga.</h2>
+      <div class="day">
+        <div class="slot rv"><time>05.40</time><h3>Dayung solu fajar</h3><p>Perahu kayu ramping untuk dua orang. Pemandu kami mendayung pelan ke tengah selagi kabut masih menempel di permukaan air.</p></div>
+        <div class="slot rv"><time>09.30</time><h3>Jalan ke kebun kopi</h3><p>Dua jam menanjak santai ke kebun arabika milik warga desa, lalu menyangrai sendiri di wajan tanah liat.</p></div>
+        <div class="slot rv"><time>14.00</time><h3>Menenun bersama perajin</h3><p>Duduk di kolong rumah, belajar memasang benang lungsin, dan pulang membawa selembar kain kecil buatan tangan sendiri.</p></div>
+        <div class="slot rv"><time>18.45</time><h3>Ikan bakar di dermaga</h3><p>Ikan danau hasil tangkapan pagi, sambal andaliman, dan nasi hangat — disajikan di ujung dermaga saat langit mulai jingga.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="sheet solo" id="paket" aria-labelledby="h-pk">
+    <div class="wrap">
+      <div class="kicker rv"><b>04</b> Paket menginap</div>
+      <h2 class="rv" id="h-pk">Datang sebentar, atau <em>tinggal lebih lama</em>.</h2>
+      <div class="pk-grid">
+        <article class="pk rv">
+          <svg class="wave" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6c3-3 6-3 9 0s6 3 9 0 6-3 8 0M2 13c3-3 6-3 9 0s6 3 9 0 6-3 8 0"/></svg>
+          <span class="tag">2 MALAM · JUMAT–MINGGU</span>
+          <h3>Akhir Pekan Kabut</h3>
+          <ol><li>Kamar Tepi Air dua malam</li><li>Dayung solu fajar untuk dua orang</li><li>Makan malam ikan bakar di dermaga</li><li>Jemputan dari pelabuhan penyeberangan</li></ol>
+          <div class="foot"><div><small>mulai dari</small><strong>Rp3.400.000</strong></div><a class="btn ghost" href="#reservasi" data-pick="Akhir Pekan Kabut">Pilih paket</a></div>
+        </article>
+        <article class="pk alt rv">
+          <svg class="wave" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6c3-3 6-3 9 0s6 3 9 0 6-3 8 0M2 13c3-3 6-3 9 0s6 3 9 0 6-3 8 0"/></svg>
+          <span class="tag">6 MALAM · KAPAN SAJA</span>
+          <h3>Seminggu Pelan</h3>
+          <ol><li>Rumah Panggung atau Sopo Keluarga</li><li>Semua pengalaman harian, sekali masing-masing</li><li>Sarapan dan makan malam setiap hari</li><li>Satu sesi pijat minyak kemiri</li><li>Antar-jemput bandara terdekat</li></ol>
+          <div class="foot"><div><small>mulai dari</small><strong>Rp15.900.000</strong></div><a class="btn" href="#reservasi" data-pick="Seminggu Pelan">Pilih paket</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="resv" id="reservasi" aria-labelledby="h-rs">
+    <div class="wrap resv-grid">
+      <div class="resv-copy rv">
+        <div class="kicker" style="color:#F3D3AE"><b style="color:#F6C89B">05</b> Reservasi</div>
+        <h2 id="h-rs">Pesan malam <em>yang tenang</em>.</h2>
+        <p>Kirim tanggal yang kamu inginkan. Tim kami membalas lewat WhatsApp dalam dua jam, pukul 07.00–21.00.</p>
+        <div class="contact">
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 3h3l1.5 4-2 1.2a9 9 0 0 0 5.3 5.3L13 11.5l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5C8.6 17 3 11.4 2.5 4.6A1.5 1.5 0 0 1 4 3Z"/></svg>0811-6000-2424</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg>Jl. Lingkar Danau Km 12, Desa Tao Lestari</span>
+        </div>
+      </div>
+      <form id="form" novalidate class="rv">
+        <h3>Formulir reservasi</h3>
+        <div class="field full"><input id="f-nama" placeholder=" " name="nama" autocomplete="name" required><label for="f-nama">Nama lengkap</label><span class="err" aria-live="polite"></span></div>
+        <div class="field full"><input id="f-wa" placeholder=" " name="wa" inputmode="tel" autocomplete="tel" required><label for="f-wa">Nomor WhatsApp</label><span class="err" aria-live="polite"></span></div>
+        <div class="field on"><input id="f-in" name="in" type="date" required><label for="f-in">Tanggal datang</label><span class="err" aria-live="polite"></span></div>
+        <div class="field on"><input id="f-out" name="out" type="date" required><label for="f-out">Tanggal pulang</label><span class="err" aria-live="polite"></span></div>
+        <div class="field on"><select id="f-tipe" name="tipe"><option>Kamar Tepi Air</option><option>Sopo Keluarga</option><option>Rumah Panggung Bulan Madu</option><option>Akhir Pekan Kabut</option><option>Seminggu Pelan</option></select><label for="f-tipe">Kamar / paket</label></div>
+        <div class="field on"><select id="f-tamu" name="tamu"><option>1 tamu</option><option selected>2 tamu</option><option>3 tamu</option><option>4 tamu</option></select><label for="f-tamu">Jumlah tamu</label></div>
+        <div class="field full"><textarea id="f-cat" placeholder=" " name="cat"></textarea><label for="f-cat">Catatan (opsional)</label></div>
+        <button class="btn submit" type="submit" id="submit"><span>Kirim permintaan</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button>
+        <p class="ok-msg" id="okMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><a class="logo" href="#top"><svg viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6c3-3 6-3 9 0s6 3 9 0 6-3 8 0"/><path d="M2 13c3-3 6-3 9 0s6 3 9 0 6-3 8 0" opacity=".5"/></svg>Sopo Tao</a><p style="margin-top:14px;max-width:34ch">Resort butik di tepi danau. Merek fiktif untuk keperluan demo.</p></div>
+      <div><h4>KUNJUNGI</h4><p>Jl. Lingkar Danau Km 12<br>Desa Tao Lestari</p></div>
+      <div><h4>HUBUNGI</h4><p>0811-6000-2424<br>halo@sopotao.example</p></div>
+    </div>
+    <div class="fine"><span>© 2026 Sopo Tao</span><span>Check-in 14.00 · Check-out 12.00</span></div>
+  </div>
+</footer>
+
+<a class="ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+
+/* ---- seeded random ---- */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ---- stars ---- */
+const stars=$('#stars');
+for(let i=0;i<70;i++){stars.appendChild(el('circle',{cx:(rnd()*1640-100).toFixed(1),cy:(rnd()*380-240).toFixed(1),r:(rnd()*1.4+.4).toFixed(2),fill:'#FFF7E8',opacity:(rnd()*.6+.4).toFixed(2)}))}
+
+/* ---- shimmer lines ---- */
+const shim=$('#shim');
+for(let i=0;i<34;i++){const y=575+rnd()*230,x=rnd()*1500-30,w=10+rnd()*40;
+  const l=el('line',{x1:x.toFixed(0),y1:y.toFixed(0),x2:(x+w).toFixed(0),y2:y.toFixed(0),opacity:.3});
+  l.style.animationDelay=(-rnd()*4).toFixed(2)+'s';l.style.animationDuration=(3+rnd()*3).toFixed(2)+'s';shim.appendChild(l)}
+
+/* ---- trees on near ridge ---- */
+const nearP=$('#nearP'),trees=$('#trees');
+const len=nearP.getTotalLength(),pts=[];
+for(let s=0;s<len;s+=4){const p=nearP.getPointAtLength(s);if(p.y<900&&p.x>=0&&p.x<=1440)pts.push(p)}
+const yAt=x=>{let b=pts[0];for(const p of pts){if(Math.abs(p.x-x)<Math.abs(b.x-x))b=p}return b.y};
+const treeG=[];
+for(let x=-10;x<1460;x+=9+rnd()*16){
+  if(x>540&&x<900)continue;
+  if(x<520&&rnd()>.45)continue;
+  const y=yAt(Math.min(1440,Math.max(0,x)))+4,h=(x<540?14+rnd()*20:26+rnd()*44),w=h*.32;
+  let d;
+  if(rnd()>.35){d=`M${x} ${y-h} L${x+w} ${y} L${x-w} ${y} Z`}
+  else{const r=h*.32;d=`M${x-r} ${y} a${r} ${r*1.2} 0 1 1 ${r*2} 0 Z`}
+  const t=el('path',{d,fill:'#2F4A3C'});trees.appendChild(t);treeG.push(t)}
+
+/* ---- room illustrations (original saddle-roof house geometry) ---- */
+const arts=[
+  {sky:['#F6D7BC','#EBC3A3'],water:'#7FA9B1',house:'#3E5B4A',roof:'#7A3B2E',x:0},
+  {sky:['#CFE3EA','#E9EFE6'],water:'#5F98A6',house:'#2F4A3C',roof:'#12303B',x:1},
+  {sky:['#3A3B63','#C8775A'],water:'#40507A',house:'#1E2F33',roof:'#C8574A',x:2},
+];
+document.querySelectorAll('.art').forEach(box=>{
+  const a=arts[+box.dataset.art];
+  const id='ag'+a.x;
+  const twin=a.x===1;
+  const house=(ox,s)=>`<g transform="translate(${ox} ${a.x===0?22:18}) scale(${s})">
+    <path d="M6 20 Q60 54 114 20 L104 60 L16 60 Z" fill="${a.roof}"/>
+    <path d="M22 60 H98 V86 H22 Z" fill="${a.house}"/>
+    <path d="M22 66 L34 76 L46 66 L58 76 L70 66 L82 76 L94 66" fill="none" stroke="${a.sky[1]}" stroke-width="1.6" opacity=".7"/>
+    <path d="M30 86 V112 M52 86 V112 M68 86 V112 M90 86 V112" stroke="${a.house}" stroke-width="4"/>
+  </g>`;
+  box.innerHTML=`<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi kamar">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.sky[0]}"/><stop offset="1" stop-color="${a.sky[1]}"/></linearGradient></defs>
+    <rect width="360" height="170" fill="url(#${id})"/>
+    ${a.x===2?'<circle cx="290" cy="40" r="3" fill="#fff"/><circle cx="250" cy="22" r="1.5" fill="#fff"/><circle cx="320" cy="62" r="1.5" fill="#fff"/><circle cx="60" cy="28" r="2" fill="#fff"/>':''}
+    <circle cx="${a.x===2?300:280}" cy="${a.x===2?58:64}" r="${a.x===2?14:22}" fill="${a.x===2?'#F6E7C8':'#FFE7C2'}" opacity=".9"/>
+    <path d="M0 100 C60 88 120 84 180 92 C240 100 300 86 360 90 V170 H0Z" fill="${a.house}" opacity=".35"/>
+    <rect y="118" width="360" height="52" fill="${a.water}"/>
+    <path d="M30 136 h40 M200 148 h60 M120 160 h30 M280 130 h44" stroke="#fff" stroke-width="1.5" opacity=".45" stroke-linecap="round"/>
+    ${twin?house(70,.9)+house(180,.9):house(118,1)}
+  </svg>`;
+});
+
+/* ---- color helpers ---- */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const css=c=>`rgb(${c.map(v=>Math.round(v)).join(',')})`;
+const ramp=(keys,p)=>{ // keys: array of hex, evenly spaced
+  const n=keys.length-1,f=Math.min(n-1e-6,Math.max(0,p*n)),i=Math.floor(f),t=f-i;
+  const e=t*t*(3-2*t);return mix(hex(keys[i]),hex(keys[i+1]),e)};
+const SKY={
+  top:['#7F93B5','#6FA7CC','#5F8FBA','#2A2B52'],
+  mid:['#E9B89A','#B6D8E6','#EFC98C','#8E4A6B'],
+  bot:['#F8DCC0','#EAF3F0','#F8E3B4','#E58A5B']};
+const FAR=['#9AAAB4','#8FA9AD','#9AA48E','#5B4E6A'];
+const MID=['#76888A','#6E8A80','#73806A','#3E3A55'];
+const ISL=['#566F70','#4C6A66','#4E6252','#2C2A42'];
+const NEAR=['#30463E','#2F4A3C','#33442F','#191A2C'];
+const LK1=['#EED2BC','#D7E8EA','#F2DDB0','#D9845E'];
+const LK2=['#8BA9B8','#6FA3AE','#6E9AA6','#5A4A70'];
+const LK3=['#2F5F70','#2F6F7E','#2D5F6C','#1E2440'];
+
+const scene=$('#scene'),svg=$('#land');
+const L={far:$('#L-far'),mid:$('#L-mid'),lake:$('#L-lake'),isl:$('#L-island'),near:$('#L-near')};
+const F={far:.08,mid:.12,isl:.15,lake:.22,near:.35};
+const sun=$('#sun'),sunDisc=$('#sunDisc'),sunRef=$('#sunRef');
+const mistA=$('#mistA'),mistB=$('#mistB');
+const heroIn=$('#heroIn'),nav=$('#nav');
+const P={far:$('#farP'),mid:$('#midP'),isl:$('#islP'),near:$('#nearP')};
+const lk=[$('#lk1'),$('#lk2'),$('#lk3')];
+
+let target=0,cur=0,tp=0,cp=0,vh=innerHeight,scale=1;
+function measure(){vh=innerHeight;const w=innerWidth;scale=Math.max(w/1440,vh/900)}
+function read(){
+  const y=scrollY,max=document.documentElement.scrollHeight-vh;
+  target=Math.min(y,vh*1.3);tp=max>0?Math.min(1,y/max):0;
+}
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+function paint(){
+  const k=RM?1:.12;
+  cur+=(target-cur)*k;cp+=(tp-cp)*k;
+  if(Math.abs(target-cur)<.05)cur=target;
+  const u=cur/scale; // px -> svg units
+  for(const n in F){if(L[n])L[n].setAttribute('transform',`translate(0 ${(-u*F[n]).toFixed(2)})`)}
+  // mist follows lake
+  const my=-cur*F.lake;
+  mistA.style.transform=`translate3d(0,${my.toFixed(1)}px,0)`;
+  mistB.style.transform=`translate3d(0,${(my*1.1).toFixed(1)}px,0)`;
+  const mo=(1-ss(.35,.9,cp))*.95+.05;mistA.style.opacity=mo;mistB.style.opacity=mo*.85;
+  // sky
+  const p=cp;
+  scene.style.setProperty('--sky1',css(ramp(SKY.top,p)));
+  scene.style.setProperty('--sky2',css(ramp(SKY.mid,p)));
+  scene.style.setProperty('--sky3',css(ramp(SKY.bot,p)));
+  P.far.setAttribute('fill',css(ramp(FAR,p)));
+  P.mid.setAttribute('fill',css(ramp(MID,p)));
+  P.isl.setAttribute('fill',css(ramp(ISL,p)));
+  const nc=css(ramp(NEAR,p));P.near.setAttribute('fill',nc);for(const t of treeG)t.setAttribute('fill',nc);
+  lk[0].setAttribute('stop-color',css(ramp(LK1,p)));
+  lk[1].setAttribute('stop-color',css(ramp(LK2,p)));
+  lk[2].setAttribute('stop-color',css(ramp(LK3,p)));
+  // sun arc: rises right, peaks, sets left behind far hills
+  const sx=1080-p*760, sy=440-Math.sin(Math.min(1,p*1.05)*Math.PI)*300+ss(.8,1,p)*90;
+  sun.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+  sunDisc.setAttribute('fill',css(ramp(['#FFD8B0','#FFF1D6','#FFD58A','#F26B3A'],p)));
+  sunRef.setAttribute('transform',`translate(${sx.toFixed(1)} 0)`);
+  sunRef.setAttribute('opacity',(.35+.45*(1-Math.sin(p*Math.PI))).toFixed(2));
+  stars.setAttribute('opacity',ss(.72,.97,p).toFixed(3));
+  // hero content
+  const h=Math.min(1,scrollY/(vh*.8));
+  heroIn.style.transform=`translate3d(0,${(scrollY*.25).toFixed(1)}px,0)`;
+  heroIn.style.opacity=(1-h).toFixed(3);
+  requestAnimationFrame(paint);
+}
+measure();read();cur=target;cp=tp;
+addEventListener('scroll',()=>{read();nav.classList.toggle('solid',scrollY>vh*.7)},{passive:true});
+addEventListener('resize',()=>{measure();read()});
+requestAnimationFrame(paint);
+
+/* ---- reveal ---- */
+const rvs=document.querySelectorAll('.rv');
+if(RM||!('IntersectionObserver' in window)){rvs.forEach(e=>e.classList.add('in'))}
+else{
+  const io=new IntersectionObserver(es=>{
+    const vis=es.filter(e=>e.isIntersecting);
+    vis.forEach((e,i)=>{e.target.style.transitionDelay=(i*80)+'ms';e.target.classList.add('in');io.unobserve(e.target)});
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  rvs.forEach(e=>io.observe(e));
+}
+
+/* ---- mobile menu ---- */
+const mb=$('#menuBtn'),dr=$('#drawer');
+mb.addEventListener('click',()=>{const o=dr.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Tutup':'Menu'});
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{dr.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu'}));
+
+/* ---- form ---- */
+const form=$('#form');
+form.querySelectorAll('.field input,.field textarea').forEach(i=>{
+  const f=i.closest('.field');const upd=()=>{if(i.type!=='date')f.classList.toggle('on',!!i.value)};
+  i.addEventListener('input',upd);i.addEventListener('blur',upd);
+});
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+const iso=today.toISOString().slice(0,10);$('#f-in').min=iso;$('#f-out').min=iso;
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{$('#f-tipe').value=b.dataset.pick}));
+const setErr=(id,msg)=>{const f=$(id).closest('.field');f.classList.toggle('bad',!!msg);f.querySelector('.err').textContent=msg||''};
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  const nama=$('#f-nama').value.trim(),wa=$('#f-wa').value.replace(/\D/g,''),din=$('#f-in').value,dout=$('#f-out').value;
+  setErr('#f-nama',nama.length<3?'Tulis nama lengkap kamu.':'');if(nama.length<3)ok=false;
+  const waBad=!/^(08|628)\d{8,12}$/.test(wa);setErr('#f-wa',waBad?'Nomor WhatsApp belum benar, contoh 0812xxxxxxx.':'');if(waBad)ok=false;
+  setErr('#f-in',!din?'Pilih tanggal datang.':'');if(!din)ok=false;
+  let outMsg='';if(!dout)outMsg='Pilih tanggal pulang.';else if(din&&dout<=din)outMsg='Tanggal pulang harus setelah tanggal datang.';
+  setErr('#f-out',outMsg);if(outMsg)ok=false;
+  if(!ok){form.querySelector('.bad input,.bad select')?.focus();return}
+  const n=Math.round((new Date(dout)-new Date(din))/864e5);
+  const btn=$('#submit');btn.classList.add('done');btn.querySelector('span').textContent='Terkirim';
+  $('#okMsg').textContent=`Terima kasih, ${nama.split(' ')[0]}. Permintaan ${n} malam untuk ${$('#f-tipe').value} sudah kami terima.`;
+});
+})();
+</script>
+</body>
+</html>

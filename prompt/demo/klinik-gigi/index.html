@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senyum Teduh — Demo Prompt Zul Labs</title>
+<meta name="description" content="Demo landing page klinik gigi fiktif Senyum Teduh: slider sebelum/sesudah, kartu perawatan, jadwal dokter, booking online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5FBF8; --surface:#FFFFFF; --ink:#0E3B36; --ink2:#4D6E69;
+  --mint:#5FCDAE; --mint-d:#1F8A72; --mint-p:#DDF3EB; --coral:#F4A68E;
+  --line:rgba(14,59,54,.1); --r:24px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.02em}
+em{font-style:italic;color:var(--mint-d)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 "Plus Jakarta Sans",sans-serif;padding:16px 24px;border-radius:999px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-pri{background:var(--ink);color:#fff}
+.btn-pri:hover{background:var(--mint-d)}
+.btn-ghost{border-color:var(--line);background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--surface)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mint-d);letter-spacing:.02em}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--mint);border-radius:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(245,251,248,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Fraunces",serif;font-size:21px;font-weight:600}
+.logo small{display:block;font:500 11px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink2);letter-spacing:.04em;margin-top:3px}
+.nav-links{display:flex;gap:34px;list-style:none;font-size:15px;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--ink2);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+nav .btn{padding:12px 20px;font-size:14px}
+
+/* hero */
+.hero{padding:64px 0 110px}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,74px);margin:20px 0 22px}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:470px}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.trust{display:flex;gap:36px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.trust b{display:block;font-family:"Fraunces",serif;font-size:30px;font-weight:500;line-height:1}
+.trust span{display:block;line-height:1.4;margin-top:6px;font-size:13px;color:var(--ink2)}
+
+.ba{position:relative;aspect-ratio:1/1;border-radius:32px;background:var(--mint-p);overflow:hidden;isolation:isolate;box-shadow:0 40px 80px -40px rgba(14,59,54,.35)}
+.ba::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.9),transparent 45%),radial-gradient(circle at 20% 90%,rgba(95,205,174,.35),transparent 50%);z-index:-1}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .divider{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none;box-shadow:0 0 0 1px rgba(14,59,54,.06)}
+.ba .knob{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(14,59,54,.25);transition:transform .25s var(--ease)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.ba:hover .knob{transform:scale(1.08)}
+.ba input:focus-visible ~ .divider .knob{outline:3px solid var(--mint);outline-offset:4px}
+.ba .tag{position:absolute;bottom:22px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.88);z-index:2;pointer-events:none}
+.ba .tag.l{left:22px}.ba .tag.r{right:22px;background:var(--ink);color:#fff}
+.ba .note{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);z-index:2;pointer-events:none}
+.spark{transform-origin:center;transform-box:fill-box;animation:spark 2.4s ease-in-out infinite}
+.spark:nth-of-type(2){animation-delay:.8s}.spark:nth-of-type(3){animation-delay:1.6s}
+@keyframes spark{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.head h2{font-size:clamp(34px,4.2vw,54px);margin-top:14px;max-width:620px}
+.head p{color:var(--ink2);max-width:360px}
+
+/* treatments */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{position:relative;padding:36px 32px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;transition:background .3s}
+.card::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.card:hover{background:var(--surface)}
+.card:hover::after{transform:scaleX(1)}
+.card .ic{width:52px;height:52px;border-radius:16px;background:var(--mint-p);display:grid;place-items:center;color:var(--mint-d);transition:transform .3s var(--ease)}
+.card:hover .ic{transform:translateX(4px)}
+.card h3{font-size:24px;margin:26px 0 10px}
+.card p{color:var(--ink2);font-size:15px;min-height:48px}
+.card .meta{display:flex;justify-content:space-between;margin-top:26px;font-size:14px}
+.card .meta span{color:var(--ink2)}
+.card .meta b{font-weight:600}
+
+/* doctors */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+.doc{display:flex;gap:18px;align-items:center;padding:22px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.mono{width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces",serif;font-size:24px;color:var(--ink)}
+.doc h3{font-size:20px}
+.doc p{font-size:14px;color:var(--ink2)}
+.table-wrap{border-radius:var(--r);background:var(--surface);border:1px solid var(--line);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:15px}
+th,td{white-space:nowrap;padding:18px 16px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--ink2)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{font-weight:600;white-space:nowrap}
+td.off{color:#9DB3AF}
+.today{background:var(--mint-p)}
+thead th.today{color:var(--mint-d)}
+thead th.today::after{content:" · hari ini";font-weight:500}
+.swipe{display:none;font-size:13px;color:var(--ink2);margin-top:12px}
+
+/* booking */
+.book{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+.book>*,.hero .wrap>*,fieldset,.row2>*{min-width:0}
+form{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:40px}
+fieldset{border:0;margin-bottom:30px}
+legend,label.lb{display:block;font-weight:600;font-size:14px;margin-bottom:12px}
+select,input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);transition:border-color .2s,background .2s}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--mint-d);background:#fff}
+textarea{resize:vertical;min-height:90px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.chip{flex:none;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:66px;padding:12px 10px;border-radius:16px;border:1px solid var(--line);background:var(--bg);font-size:12px;color:var(--ink2);transition:background .2s,color .2s,border-color .2s}
+.chip span b{font-size:20px;color:var(--ink);font-weight:600;line-height:1.2;transition:color .2s}
+.chip.time span{min-width:auto;padding:12px 18px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip input:checked + span{background:var(--mint-d);border-color:var(--mint-d);color:#E6FFF6}
+.chip input:checked + span b{color:#fff}
+.chip input:focus-visible + span{outline:3px solid var(--mint);outline-offset:2px}
+.chip input:disabled + span{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.err{color:#B2462E;font-size:13px;margin-top:6px;min-height:18px}
+.summary{position:sticky;top:100px;background:var(--ink);color:#E2F2EE;border-radius:28px;padding:36px;overflow:hidden}
+.summary::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:40px solid rgba(95,205,174,.16)}
+.summary h3{font-size:28px;color:#fff;margin-bottom:22px}
+.summary dl{display:grid;gap:16px}
+.summary dt{font-size:12.5px;color:#8DB7AE}
+.summary dd{font-size:16px;font-weight:600;color:#fff}
+.summary .total{flex-wrap:wrap;gap:4px 12px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:baseline}
+.summary .total b{font-family:"Fraunces",serif;font-size:28px;font-weight:500;color:var(--mint)}
+.confirm{display:none;margin-top:24px;padding:20px;border-radius:18px;background:var(--mint);color:var(--ink);position:relative;z-index:1}
+.confirm.show{display:block;animation:pop .5s var(--ease)}
+.confirm b{font-family:"Fraunces",serif;font-size:26px;display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+
+footer{background:var(--surface);border-top:1px solid var(--line);padding:64px 0 90px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;font-size:14.5px;color:var(--ink2)}
+.foot h4{font-size:13px;color:var(--ink);margin-bottom:12px}
+.foot p{margin-bottom:4px}
+
+.zl-ribbon{position:fixed;right:14px;bottom:14px;z-index:50;font:500 12px/1 "Plus Jakarta Sans",sans-serif;background:rgba(14,59,54,.92);color:#E2F2EE;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(14,59,54,.25)}
+.zl-ribbon:hover{background:var(--mint-d)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:48px}
+  .grid{grid-template-columns:1fr 1fr}
+  .docs{grid-template-columns:1fr}
+  .book{grid-template-columns:1fr}
+  .summary{position:static}
+  .head{flex-direction:column;align-items:start;gap:16px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:36px 0 70px}
+  .hero p.lead{font-size:16.5px}
+  .trust{gap:22px}
+  .trust b{font-size:24px}
+  section{padding:76px 0}
+  .grid{grid-template-columns:1fr}
+  .card{padding:30px 24px}
+  form{padding:26px 20px}
+  .summary{padding:28px 24px}
+  .row2{grid-template-columns:1fr}
+  .swipe{display:block}
+  .foot{grid-template-columns:1fr}
+  .ba .note{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .spark{animation:none;opacity:.9}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <nav class="wrap" aria-label="Navigasi utama">
+    <a class="logo" href="#top" aria-label="Senyum Teduh, beranda">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="11" fill="#0E3B36"/><path d="M11 10.5c2.2-1.6 4.1-.6 6 0 1.9-.6 3.8-1.6 6 0 2.3 1.8 1.6 5.4.6 8l-1.3 5.6c-.3 1.3-2 1.3-2.3 0l-1-4.1c-.4-1.4-2.4-1.4-2.8 0l-1 4.1c-.3 1.3-2 1.3-2.3 0l-1.3-5.6c-1-2.6-1.7-6.2.6-8z" fill="#5FCDAE"/></svg>
+      <span>Senyum Teduh<small>Klinik Gigi Keluarga</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#perawatan">Perawatan</a></li>
+      <li><a href="#dokter">Dokter</a></li>
+      <li><a href="#dokter-jadwal">Jadwal</a></li>
+      <li><a href="#booking">Booking</a></li>
+    </ul>
+    <a class="btn btn-pri" href="#booking">Buat janji</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Klinik gigi keluarga · Jl. Kenanga No. 12</span>
+      <h1 id="h-hero" class="rv" style="--d:80ms">Perawatan gigi yang <em>tidak</em> membuat Anda tegang.</h1>
+      <p class="lead rv" style="--d:160ms">Dokter yang sabar menjelaskan, ruang praktik yang tenang, dan rincian biaya yang Anda ketahui sebelum kursi mulai bergerak.</p>
+      <div class="cta rv" style="--d:240ms">
+        <a class="btn btn-pri" href="#booking">Pilih jadwal kunjungan
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="#perawatan">Lihat perawatan</a>
+      </div>
+      <div class="trust rv" style="--d:320ms">
+        <div><b>12 tahun</b><span>melayani keluarga</span></div>
+        <div><b>4,9/5</b><span>dari 1.800+ ulasan</span></div>
+        <div><b>Rp0</b><span>biaya tersembunyi</span></div>
+      </div>
+    </div>
+
+    <div class="ba rv" id="ba" style="--d:200ms;--pos:50%">
+      <div class="note"><span>Ilustrasi hasil pemutihan + perapian</span><span>Geser ↔</span></div>
+      <svg class="before" viewBox="0 0 520 520" aria-hidden="true"><g id="mouthBefore"></g></svg>
+      <svg class="after" viewBox="0 0 520 520" aria-hidden="true"><g id="mouthAfter"></g>
+        <g fill="#fff">
+          <path class="spark" d="M300 222l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="spark" d="M376 236l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+          <path class="spark" d="M222 214l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>
+      </svg>
+      <span class="tag l">Sebelum</span><span class="tag r">Sesudah</span>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Geser untuk membandingkan senyum sebelum dan sesudah perawatan">
+      <div class="divider"><div class="knob" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" stroke="#0E3B36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="perawatan" aria-labelledby="h-per">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Perawatan</span><h2 id="h-per" class="rv">Enam layanan, satu cara: <em>jelaskan dulu</em>, rawat kemudian.</h2></div>
+      <p class="rv">Setiap tindakan diawali konsultasi singkat. Anda melihat foto intraoral, mendengar pilihan, lalu memutuskan sendiri.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="dokter" aria-labelledby="h-dok" style="background:linear-gradient(var(--bg),#EAF6F1)">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Dokter & jadwal</span><h2 id="h-dok" class="rv">Dokter yang sama, setiap kali Anda <em>kembali</em>.</h2></div>
+      <p class="rv">Kami menjaga agar pasien ditangani dokter yang sama dari kunjungan pertama hingga kontrol berikutnya.</p>
+    </div>
+    <div class="docs">
+      <div class="doc rv"><div class="mono" style="background:#DDF3EB">L</div><div><h3>drg. Laras</h3><p>Dokter gigi umum · estetika</p></div></div>
+      <div class="doc rv" style="--d:80ms"><div class="mono" style="background:#FCE3DA">B</div><div><h3>drg. Bima, Sp.Ort</h3><p>Ortodonti · kawat & aligner</p></div></div>
+      <div class="doc rv" style="--d:160ms"><div class="mono" style="background:#E5EEF9">N</div><div><h3>drg. Nadia, Sp.KGA</h3><p>Kedokteran gigi anak</p></div></div>
+    </div>
+    <div class="table-wrap rv" id="dokter-jadwal">
+      <table>
+        <caption class="sr">Jadwal praktik dokter Senyum Teduh, Senin sampai Sabtu</caption>
+        <thead><tr><th scope="col">Dokter</th><th scope="col" data-day="1">Senin</th><th scope="col" data-day="2">Selasa</th><th scope="col" data-day="3">Rabu</th><th scope="col" data-day="4">Kamis</th><th scope="col" data-day="5">Jumat</th><th scope="col" data-day="6">Sabtu</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">drg. Laras</th><td>09.00–15.00</td><td>09.00–15.00</td><td class="off">—</td><td>09.00–15.00</td><td>13.00–20.00</td><td>08.00–12.00</td></tr>
+          <tr><th scope="row">drg. Bima, Sp.Ort</th><td class="off">—</td><td>15.00–20.00</td><td>15.00–20.00</td><td class="off">—</td><td>15.00–20.00</td><td>09.00–14.00</td></tr>
+          <tr><th scope="row">drg. Nadia, Sp.KGA</th><td>14.00–19.00</td><td class="off">—</td><td>09.00–14.00</td><td>14.00–19.00</td><td class="off">—</td><td>09.00–13.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe" aria-hidden="true">Geser tabel →</p>
+  </div>
+</section>
+
+<section id="booking" aria-labelledby="h-book">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Booking online</span><h2 id="h-book" class="rv">Pilih hari, pilih jam, <em>selesai</em>.</h2></div>
+      <p class="rv">Admin kami mengonfirmasi lewat WhatsApp maksimal 30 menit di jam kerja. Klinik tutup setiap Minggu.</p>
+    </div>
+    <div class="book">
+      <form id="form" novalidate class="rv">
+        <fieldset>
+          <label class="lb" for="svc">Perawatan</label>
+          <select id="svc" name="svc"></select>
+        </fieldset>
+        <fieldset>
+          <legend>Tanggal kunjungan</legend>
+          <div class="chips" id="dates" role="radiogroup" aria-label="Pilih tanggal"></div>
+          <div class="err" id="eDate" aria-live="polite"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Jam</legend>
+          <div class="chips" id="times" role="radiogroup" aria-label="Pilih jam"></div>
+          <div class="err" id="eTime" aria-live="polite"></div>
+        </fieldset>
+        <fieldset class="row2">
+          <div><label class="lb" for="nm">Nama lengkap</label><input type="text" id="nm" autocomplete="name" placeholder="Nama Anda"><div class="err" id="eNm" aria-live="polite"></div></div>
+          <div><label class="lb" for="wa">Nomor WhatsApp</label><input type="tel" id="wa" autocomplete="tel" placeholder="08xx xxxx xxxx"><div class="err" id="eWa" aria-live="polite"></div></div>
+        </fieldset>
+        <fieldset style="margin-bottom:24px">
+          <label class="lb" for="nt">Catatan untuk dokter <span style="font-weight:400;color:var(--ink2)">(opsional)</span></label>
+          <textarea id="nt" placeholder="Mis. gigi geraham kiri ngilu saat minum dingin"></textarea>
+        </fieldset>
+        <button class="btn btn-pri" type="submit">Kirim permintaan janji</button>
+      </form>
+
+      <aside class="summary rv" style="--d:120ms" aria-live="polite">
+        <h3>Ringkasan janji</h3>
+        <dl>
+          <div><dt>Perawatan</dt><dd id="sSvc">—</dd></div>
+          <div><dt>Tanggal</dt><dd id="sDate">Belum dipilih</dd></div>
+          <div><dt>Jam</dt><dd id="sTime">Belum dipilih</dd></div>
+        </dl>
+        <div class="total"><span>Estimasi mulai</span><b id="sPrice">—</b></div>
+        <div class="confirm" id="confirm" role="status"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="#top" style="margin-bottom:14px">Senyum Teduh</a><p>Klinik gigi keluarga dengan dokter tetap dan biaya yang dijelaskan di awal.</p></div>
+    <div><h4>Alamat</h4><p>Jl. Kenanga No. 12</p><p>Kota Contoh 20000</p></div>
+    <div><h4>Jam buka</h4><p>Senin–Jumat 08.00–20.00</p><p>Sabtu 08.00–14.00</p><p>Minggu tutup</p></div>
+    <div><h4>Kontak</h4><p>(000) 123-4567</p><p>halo@senyumteduh.contoh</p></div>
+  </div>
+</footer>
+
+<a class="zl-ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+
+  /* ---------- Smile illustration ---------- */
+  function drawMouth(g, after){
+    const id = after ? 'a' : 'b';
+    const defs = el('defs', {}, g);
+    const cp = el('clipPath', {id:'inner-'+id}, defs);
+    el('path', {d:'M96 250 Q260 196 424 250 Q260 380 96 250Z'}, cp);
+    const lg = el('linearGradient', {id:'tooth-'+id, x1:0, y1:0, x2:0, y2:1}, defs);
+    el('stop', {offset:0, 'stop-color': after ? '#FFFFFF' : '#F1E3B4'}, lg);
+    el('stop', {offset:1, 'stop-color': after ? '#E7F3EF' : '#D9C287'}, lg);
+    // face skin shape
+    el('circle', {cx:260, cy:272, r:220, fill: after ? '#F8DCCB' : '#F3D3C1'}, g);
+    el('ellipse', {cx:150, cy:330, rx:44, ry:22, fill:'#F2B9A6', opacity:.45}, g);
+    el('ellipse', {cx:370, cy:330, rx:44, ry:22, fill:'#F2B9A6', opacity:.45}, g);
+    // lips
+    el('path', {d:'M64 248 Q140 196 210 212 Q260 222 310 212 Q380 196 456 248 Q380 410 260 410 Q140 410 64 248Z', fill:'#D9776F'}, g);
+    el('path', {d:'M96 250 Q260 196 424 250 Q260 380 96 250Z', fill:'#5A1F2B'}, g);
+    const inner = el('g', {'clip-path':'url(#inner-'+id+')'}, g);
+    // gums
+    el('path', {d:'M90 220 Q260 200 430 220 L430 252 Q260 222 90 252Z', fill:'#E98E93'}, inner);
+    el("ellipse", {cx:260, cy:340, rx:110, ry:26, fill:'#C9555F'}, inner); // tongue
+    // upper teeth
+    const xs = [-150,-112,-74,-38,0,38,74,112,150];
+    const widths = [34,36,38,40,44,40,38,36,34];
+    let cursor = 260 - widths.reduce((a,b)=>a+b,0)/2;
+    widths.forEach((w,i)=>{
+      let x = cursor, y = 228 + Math.abs(i-4)*3.2, h = 52 - Math.abs(i-4)*4, rot = 0;
+      cursor += w;
+      if (!after){
+        if (i===5){ x += 6; }             // gap
+        if (i===3){ rot = -6; y += 3; }    // crooked
+        if (i===6){ rot = 4; }
+      }
+      const t = el('rect', {x:x+1.5, y:y, width:w-3, height:h, rx:9, fill:'url(#tooth-'+id+')', stroke: after ? '#D3E7E1' : '#C7AE6F', 'stroke-width':1.2,
+        transform: rot ? `rotate(${rot} ${x+w/2} ${y+h/2})` : ''}, inner);
+      if (!after && (i===2||i===6)) el('ellipse', {cx:x+w/2, cy:y+h-12, rx:6, ry:4, fill:'#B89A54', opacity:.55}, inner);
+      if (after) el('rect', {x:x+w*0.28, y:y+8, width:w*0.18, height:h*0.42, rx:3, fill:'#fff', opacity:.85}, inner);
+    });
+    // lower teeth
+    let c2 = 260 - 7*34/2;
+    for (let i=0;i<7;i++){
+      const y = 286 - Math.abs(i-3)*5;
+      el('rect', {x:c2+1.5, y:y, width:31, height:34, rx:8, fill:'url(#tooth-'+id+')', stroke: after ? '#D3E7E1' : '#C7AE6F', 'stroke-width':1.2,
+        transform: (!after && i===2) ? `rotate(5 ${c2+16} ${y+17})` : ''}, inner);
+      c2 += 34;
+    }
+    // lip shine
+    el('path', {d:'M150 228 Q200 210 236 218', stroke:'#fff', 'stroke-width':6, 'stroke-linecap':'round', fill:'none', opacity:.35}, g);
+    el('path', {d:'M200 392 Q260 402 320 392', stroke:'#fff', 'stroke-width':6, 'stroke-linecap':'round', fill:'none', opacity:.25}, g);
+  }
+  drawMouth(document.getElementById('mouthBefore'), false);
+  drawMouth(document.getElementById('mouthAfter'), true);
+
+  const ba = document.getElementById('ba'), range = document.getElementById('baRange');
+  const knob = ba.querySelector('.knob'), divider = ba.querySelector('.divider');
+  const setPos = v => { ba.style.setProperty('--pos', v + '%'); };
+  range.addEventListener('input', () => { cancelHint = true; setPos(range.value); });
+  let cancelHint = false;
+  if (!reduce){
+    const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; // cubic-bezier(.65,0,.35,1)-like
+    setTimeout(() => {
+      const t0 = performance.now(), D = 1600;
+      (function step(now){
+        if (cancelHint) return;
+        const p = Math.min(1, (now - t0) / D);
+        const k = p < .5 ? ease(p*2) : ease((1-p)*2); // 0→1→0
+        const v = 50 - 20*k;
+        setPos(v); range.value = v;
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }, 900);
+  }
+
+  /* ---------- Treatments ---------- */
+  const svcs = [
+    {n:'Pemeriksaan & Pembersihan', d:'Cek menyeluruh, foto intraoral, dan scaling karang gigi.', t:'45 menit', p:250000,
+     i:'<path d="M8 20c0-6 3-9 8-9s8 3 8 9-2 10-4 10-2-4-4-4-2 4-4 4-4-4-4-10z"/><path d="M22 6l2-2M25 10h3M10 6L8 4"/>'},
+    {n:'Tambal Estetik', d:'Resin komposit sewarna gigi, nyaris tak terlihat.', t:'30–60 menit', p:350000,
+     i:'<path d="M8 18c0-6 3-9 8-9s8 3 8 9-2 10-4 10-2-4-4-4-2 4-4 4-4-4-4-10z"/><circle cx="16" cy="17" r="3"/>'},
+    {n:'Pemutihan', d:'Bleaching di klinik dengan pelindung gusi, hasil 2–4 tingkat.', t:'90 menit', p:1800000,
+     i:'<path d="M8 18c0-6 3-9 8-9s8 3 8 9-2 10-4 10-2-4-4-4-2 4-4 4-4-4-4-10z"/><path d="M26 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>'},
+    {n:'Kawat & Aligner', d:'Konsultasi ortodonti, simulasi 3D, dan pilihan cicilan.', t:'60 menit', p:450000,
+     i:'<path d="M4 16h24"/><rect x="6" y="11" width="5" height="10" rx="2"/><rect x="13.5" y="11" width="5" height="10" rx="2"/><rect x="21" y="11" width="5" height="10" rx="2"/>'},
+    {n:'Perawatan Saluran Akar', d:'Menyelamatkan gigi yang sakit agar tidak perlu dicabut.', t:'2–3 kunjungan', p:900000,
+     i:'<path d="M8 12c0-4 3-6 8-6s8 2 8 6-1 6-2 10l-2 6M10 22l2 6M16 14v12"/>'},
+    {n:'Gigi Anak', d:'Ruang ramah anak, fluoride, dan penutupan celah gigi.', t:'30 menit', p:200000,
+     i:'<circle cx="16" cy="16" r="11"/><path d="M11 18c1.5 2 3 3 5 3s3.5-1 5-3M12 13h.01M20 13h.01"/>'}
+  ];
+  const rp = n => 'Rp' + n.toLocaleString('id-ID');
+  const grid = document.getElementById('grid');
+  svcs.forEach((s,k)=>{
+    const c = document.createElement('article');
+    c.className = 'card rv'; c.style.setProperty('--d', (k%3)*80 + 'ms');
+    c.innerHTML = `<div class="ic"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.i}</svg></div>
+      <h3>${s.n}</h3><p>${s.d}</p><div class="meta"><span>${s.t}</span><b>mulai ${rp(s.p)}</b></div>`;
+    grid.appendChild(c);
+  });
+
+  /* ---------- Highlight today ---------- */
+  const today = new Date().getDay();
+  if (today >= 1 && today <= 6){
+    document.querySelectorAll('#dokter-jadwal tr').forEach(tr=>{
+      const cell = tr.children[today]; if (cell) cell.classList.add('today');
+    });
+  }
+
+  /* ---------- Booking ---------- */
+  const svcSel = document.getElementById('svc');
+  svcs.forEach((s,i)=>{ const o = new Option(s.n, i); svcSel.add(o); });
+  const days = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  const daysFull = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const dates = document.getElementById('dates');
+  const base = new Date(); base.setHours(0,0,0,0);
+  for (let i=1;i<=10;i++){
+    const d = new Date(base); d.setDate(base.getDate()+i);
+    const sun = d.getDay() === 0;
+    const lab = document.createElement('label'); lab.className = 'chip';
+    lab.innerHTML = `<input type="radio" name="date" value="${d.toISOString()}" ${sun?'disabled':''} aria-label="${daysFull[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}${sun?' (tutup)':''}"><span>${days[d.getDay()]}<b>${d.getDate()}</b>${months[d.getMonth()]}</span>`;
+    dates.appendChild(lab);
+  }
+  const times = document.getElementById('times');
+  ['09.00','10.30','13.00','14.30','16.00','18.30'].forEach(t=>{
+    const lab = document.createElement('label'); lab.className = 'chip time';
+    lab.innerHTML = `<input type="radio" name="time" value="${t}"><span>${t}</span>`;
+    times.appendChild(lab);
+  });
+
+  const $ = id => document.getElementById(id);
+  function update(){
+    const s = svcs[svcSel.value];
+    $('sSvc').textContent = s.n; $('sPrice').textContent = rp(s.p);
+    const d = document.querySelector('input[name=date]:checked');
+    if (d){ const x = new Date(d.value); $('sDate').textContent = `${daysFull[x.getDay()]}, ${x.getDate()} ${months[x.getMonth()]} ${x.getFullYear()}`; $('eDate').textContent=''; }
+    const t = document.querySelector('input[name=time]:checked');
+    if (t){ $('sTime').textContent = t.value + ' WIB'; $('eTime').textContent=''; }
+  }
+  $('form').addEventListener('change', update); update();
+
+  $('form').addEventListener('submit', e=>{
+    e.preventDefault();
+    let ok = true;
+    const req = (cond, id, msg) => { $(id).textContent = cond ? '' : msg; if(!cond) ok = false; };
+    req(document.querySelector('input[name=date]:checked'), 'eDate', 'Pilih salah satu tanggal.');
+    req(document.querySelector('input[name=time]:checked'), 'eTime', 'Pilih jam kunjungan.');
+    req($('nm').value.trim().length >= 2, 'eNm', 'Isi nama Anda.');
+    req(/^0\d{8,13}$/.test($('wa').value.replace(/[\s-]/g,'')), 'eWa', 'Nomor WhatsApp diawali 0, 10–14 digit.');
+    if (!ok) return;
+    const code = 'ST-' + String(Math.floor(1000 + Math.random()*9000)).padStart(4,'0');
+    const c = $('confirm');
+    c.innerHTML = `<span>Permintaan terkirim · nomor antrean</span><b>${code}</b><span>Kami akan menghubungi ${$('nm').value.trim().split(' ')[0]} lewat WhatsApp.</span>`;
+    c.classList.remove('show'); void c.offsetWidth; c.classList.add('show');
+  });
+
+  /* ---------- Reveal & header ---------- */
+  const rvs = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) rvs.forEach(n=>n.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }), {threshold:.12});
+    rvs.forEach(n=>io.observe(n));
+  }
+  const hd = document.querySelector('header');
+  addEventListener('scroll', ()=>hd.classList.toggle('scrolled', scrollY>10), {passive:true});
+})();
+</script>
+</body>
+</html>

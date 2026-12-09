@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busa Kilat — Demo Prompt Zul Labs</title>
+<meta name="description" content="Demo landing page laundry fiktif Busa Kilat: gelembung sabun interaktif, kalkulator harga, cara kerja beranimasi, pelacak pesanan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F7FC; --surface:#fff; --ink:#0F213A; --ink2:#53627A;
+  --blue:#1E6FE8; --blue-p:#DCEBFF; --lemon:#FFD84D; --green:#22B07D;
+  --line:rgba(30,111,232,.12); --r:28px; --ease:cubic-bezier(.2,.75,.25,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 "DM Sans",sans-serif;padding:16px 24px;border-radius:999px;border:0;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-pri{background:var(--blue);color:#fff}
+.btn-pri:hover{background:#155BC4}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.kicker{font-weight:700;font-size:14px;color:var(--blue);display:inline-flex;gap:8px;align-items:center}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 3px #fff3c4}
+
+header{position:absolute;top:0;left:0;right:0;z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.nav-links{display:flex;gap:30px;list-style:none;font-weight:500;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink2)}
+.nav-links a:hover{color:var(--ink)}
+nav .btn{padding:12px 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:760px;padding:150px 0 90px;overflow:hidden;background:radial-gradient(1200px 600px at 80% 10%,#E4F0FF,transparent 60%),var(--bg);cursor:crosshair}
+#bubbles{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;pointer-events:none}
+.hero .wrap a,.hero .wrap button{pointer-events:auto}
+.hero h1{font-size:clamp(50px,7.4vw,104px);margin:22px 0 24px}
+.hero h1 span{color:var(--blue)}
+.hero p{font-size:19px;color:var(--ink2);max-width:480px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.sticker{position:absolute;left:min(56%,640px);top:120px;transform:rotate(-8deg);background:var(--lemon);color:var(--ink);font:800 17px/1.1 "Bricolage Grotesque",sans-serif;padding:18px 20px;border-radius:20px;box-shadow:0 14px 30px -12px rgba(15,33,58,.35);z-index:2;text-align:center}
+.sticker small{display:block;font:600 12px "DM Sans",sans-serif;margin-top:4px}
+.counter{margin-top:40px;display:inline-flex;gap:10px;align-items:center;font-size:14px;color:var(--ink2);background:rgba(255,255,255,.75);backdrop-filter:blur(6px);padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.counter b{color:var(--ink);font-variant-numeric:tabular-nums;min-width:2ch}
+.machine{justify-self:center;width:min(100%,400px)}
+.drum{transform-origin:200px 262px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.water{animation:slosh 3s ease-in-out infinite;transform-origin:200px 262px}
+@keyframes slosh{50%{transform:rotate(-8deg)}}
+
+section{padding:110px 0}
+.head{max-width:720px;margin-bottom:54px}
+.head h2{font-size:clamp(38px,5vw,64px);margin:14px 0 16px}
+.head p{color:var(--ink2);font-size:17px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border-radius:var(--r);padding:34px;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs{position:relative;display:inline-flex;background:var(--bg);border-radius:999px;padding:5px;margin-bottom:30px}
+.tabs button{position:relative;z-index:1;border:0;background:none;font:700 15px "DM Sans",sans-serif;padding:11px 24px;border-radius:999px;cursor:pointer;color:var(--ink2);transition:color .3s}
+.tabs button[aria-selected=true]{color:#fff}
+.tabs .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--ink);transition:transform .3s var(--ease),width .3s var(--ease)}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-bottom:14px}
+.lbl output{font:800 34px/1 "Bricolage Grotesque",sans-serif;color:var(--blue)}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:10px;border-radius:99px;background:linear-gradient(var(--blue),var(--blue)) 0/var(--p,20%) 100% no-repeat,var(--blue-p);outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--blue);box-shadow:0 4px 14px rgba(30,111,232,.35);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--blue);cursor:grab}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin:10px 2px 28px}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.svc{position:relative;cursor:pointer}
+.svc input{position:absolute;opacity:0}
+.svc span{display:block;padding:18px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s;height:100%}
+.svc b{display:block;font-size:15px}
+.svc em{font-style:normal;font-size:13px;color:var(--ink2)}
+.svc input:checked + span{box-shadow:inset 0 0 0 2px var(--blue);background:#F5F9FF}
+.svc input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+.items{list-style:none;display:grid;gap:4px;margin-bottom:26px}
+.items li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line)}
+.items li div:first-child b{display:block}
+.items li div:first-child span{font-size:13px;color:var(--ink2)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:38px;height:38px;border-radius:50%;border:0;background:var(--blue-p);color:var(--blue);font:700 20px/1 "DM Sans";cursor:pointer;transition:background .2s}
+.step button:hover{background:#C8DEFF}
+.step output{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.toggle{display:flex;align-items:center;gap:14px;cursor:pointer;font-weight:600;padding:16px 18px;border-radius:20px;background:#FFFBEA;box-shadow:inset 0 0 0 1px #F6E3A0}
+.toggle input{position:absolute;opacity:0}
+.sw{flex:none;width:50px;height:28px;border-radius:99px;background:#D6DCE6;position:relative;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.toggle input:checked + .sw{background:var(--ink)}
+.toggle input:checked + .sw::after{transform:translateX(22px)}
+.toggle input:focus-visible + .sw{outline:3px solid var(--blue);outline-offset:3px}
+.toggle small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+.total{position:sticky;top:24px;background:var(--ink);color:#C9D6EA;border-radius:var(--r);padding:34px;overflow:hidden}
+.total::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.25),rgba(30,111,232,.15) 60%,transparent 70%)}
+.total h3{color:#fff;font-size:24px;margin-bottom:22px;letter-spacing:-.02em}
+.rows{display:grid;gap:12px;font-size:15px;min-height:96px}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows div span:last-child{color:#fff;font-weight:600;white-space:nowrap}
+.grand{margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.grand span{font-size:14px}
+.grand b{display:block;font:800 clamp(40px,4.6vw,56px)/1 "Bricolage Grotesque",sans-serif;color:var(--lemon);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:6px}
+.hint{font-size:13px;margin-top:14px;color:#9FB0CB}
+.total .btn{margin-top:24px;width:100%;justify-content:center;background:var(--lemon);color:var(--ink)}
+.mbar{display:none}
+
+/* steps */
+.how{background:#fff;border-radius:48px;margin:0 16px;position:relative}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.steps svg.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.st{position:relative;z-index:1;text-align:left}
+.dot{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;background:var(--bg);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);transition:background .4s,color .4s,transform .4s var(--ease);margin-bottom:24px}
+.st.on .dot{background:var(--blue);color:#fff;transform:translateY(-4px) rotate(-4deg);box-shadow:0 14px 30px -10px rgba(30,111,232,.55)}
+.st .n{font:700 13px "DM Sans";color:var(--blue)}
+.st h3{font-size:24px;margin:6px 0 8px;letter-spacing:-.02em;line-height:1.1}
+.st p{color:var(--ink2);font-size:15px}
+
+/* tracker */
+.track{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
+.track form{display:flex;gap:10px;margin-top:26px}
+.track input[type=text]{flex:1;min-width:0;font:600 17px "DM Sans";padding:16px 20px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff;color:var(--ink);letter-spacing:.04em}
+.track input[type=text]:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue)}
+.result{min-height:420px}
+.result .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--blue-p);color:var(--blue)}
+.tl{list-style:none;position:relative}
+.tl li{position:relative;display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:start;padding-bottom:22px;opacity:.35;transition:opacity .4s}
+.tl li.show{opacity:1}
+.tl li::before{content:"";position:absolute;left:19px;top:34px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li.done::before{background:var(--green)}
+.tl .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink2);position:relative}
+.tl li.done .ic{background:var(--green);color:#fff}
+.tl li.now .ic{background:var(--blue);color:#fff}
+.tl li.now .ic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--blue);animation:ping 1.6s var(--ease) infinite}
+@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
+.tl b{display:block;margin-top:8px}
+.tl span{font-size:14px;color:var(--ink2)}
+.tl time{font-size:13px;color:var(--ink2);margin-top:10px;font-variant-numeric:tabular-nums}
+.sk{height:56px;border-radius:16px;margin-bottom:14px;background:linear-gradient(90deg,#EEF3FA 0,#F8FBFF 50%,#EEF3FA 100%) 0/200% 100%;animation:sh 1s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.eta{margin-top:8px;padding:18px 20px;border-radius:20px;background:#ECFAF4;color:#0E6A4A;font-weight:600}
+
+footer{padding:70px 0 100px;border-top:1px solid var(--line);margin-top:40px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;color:var(--ink2);font-size:15px}
+.foot h4{color:var(--ink);font-size:14px;margin-bottom:10px}
+
+.zl-ribbon{position:fixed;right:14px;bottom:14px;z-index:60;font:600 12px/1 "DM Sans",sans-serif;background:rgba(15,33,58,.92);color:#E4ECF8;padding:9px 13px;border-radius:999px;text-decoration:none}
+.zl-ribbon:hover{background:var(--blue)}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .machine{width:min(70%,300px);justify-self:start}
+  .sticker{left:auto;right:28px;top:110px}
+  .calc,.track{grid-template-columns:1fr}
+  .total{position:static}
+  .steps{grid-template-columns:1fr 1fr;row-gap:50px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:118px 0 60px;min-height:0}
+  .hero p{font-size:16.5px}
+  .sticker{top:auto;bottom:142px;right:18px;font-size:14px;padding:13px 14px}
+  .counter{white-space:nowrap;font-size:13px}
+  .counter .hint-x{display:none}
+  .machine{display:none}
+  section{padding:76px 0}
+  .panel,.total{padding:24px 20px}
+  .svcs{grid-template-columns:1fr}
+  .how{margin:0;border-radius:32px}
+  .steps{grid-template-columns:1fr;row-gap:36px;padding-left:4px}
+  .st{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start}
+  .dot{width:64px;height:64px;border-radius:20px;margin:0}
+  .result{min-height:0}
+  .tl li{grid-template-columns:40px 1fr}
+  .tl time{grid-column:2;margin-top:-4px}
+  .foot{grid-template-columns:1fr}
+  .mbar{position:fixed;left:12px;right:12px;bottom:52px;z-index:55;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 20px;border-radius:22px;background:var(--ink);color:#fff;box-shadow:0 16px 40px -12px rgba(15,33,58,.5);transform:translateY(160%);transition:transform .35s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar span{font-size:12px;color:#9FB0CB;display:block}
+  .mbar b{font:800 22px/1.1 "Bricolage Grotesque";color:var(--lemon)}
+  .mbar .btn{padding:12px 16px;background:var(--lemon);color:var(--ink);font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .drum,.water,.tl li.now .ic::after,.sk{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Navigasi utama">
+    <a class="logo" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1E6FE8"/><circle cx="13" cy="19" r="6.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="12.5" r="4" fill="none" stroke="#FFD84D" stroke-width="2.2"/><circle cx="23" cy="22" r="2.4" fill="#fff"/></svg>
+      Busa Kilat
+    </a>
+    <ul class="nav-links"><li><a href="#harga">Harga</a></li><li><a href="#cara">Cara Kerja</a></li><li><a href="#lacak">Lacak</a></li></ul>
+    <a class="btn btn-dark" href="#harga">Pesan jemput</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <canvas id="bubbles" aria-hidden="true"></canvas>
+  <div class="sticker" aria-hidden="true">Gratis jemput<small>untuk ≥ 5 kg</small></div>
+  <div class="wrap">
+    <div>
+      <span class="kicker rv"><i></i>Laundry antar-jemput · buka setiap hari</span>
+      <h1 id="h1" class="rv" style="--d:80ms">Cucian beres, Anda tinggal <span>santai.</span></h1>
+      <p class="rv" style="--d:160ms">Kami jemput di depan pintu, cuci dengan deterjen lembut, lipat rapi, dan antar kembali dalam 2 hari — atau 6 jam kalau sedang buru-buru.</p>
+      <div class="cta rv" style="--d:240ms">
+        <a class="btn btn-pri" href="#harga">Hitung biaya cucian</a>
+        <a class="btn btn-line" href="#lacak">Lacak pesanan</a>
+      </div>
+      <div class="counter rv" style="--d:320ms" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="#1E6FE8" stroke-width="1.6"/><path d="M6 6.5a3 3 0 0 1 3-1.6" stroke="#1E6FE8" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Gelembung dipecahkan: <b id="popCount">0</b> <span class="hint-x" style="opacity:.7">· klik gelembungnya</span>
+      </div>
+    </div>
+    <svg class="machine rv" style="--d:200ms" viewBox="0 0 400 470" role="img" aria-label="Ilustrasi mesin cuci yang sedang berputar">
+      <defs>
+        <clipPath id="door"><circle cx="200" cy="262" r="112"/></clipPath>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E9F1FB"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="452" rx="160" ry="14" fill="#0F213A" opacity=".08"/>
+      <rect x="30" y="20" width="340" height="425" rx="40" fill="url(#body)" stroke="#CFE0F7" stroke-width="2"/>
+      <rect x="30" y="20" width="340" height="88" rx="40" fill="#fff"/>
+      <path d="M30 108h340" stroke="#CFE0F7" stroke-width="2"/>
+      <rect x="62" y="50" width="120" height="28" rx="14" fill="#DCEBFF"/>
+      <rect x="62" y="50" width="78" height="28" rx="14" fill="#1E6FE8"/>
+      <text x="78" y="69" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#fff">42 mnt</text>
+      <circle cx="300" cy="64" r="22" fill="#FFD84D"/><circle cx="300" cy="64" r="8" fill="#0F213A"/>
+      <circle cx="248" cy="64" r="8" fill="#DCEBFF"/>
+      <circle cx="200" cy="262" r="134" fill="#DCE7F5"/>
+      <circle cx="200" cy="262" r="122" fill="#fff" stroke="#B9CDEA" stroke-width="3"/>
+      <g clip-path="url(#door)">
+        <rect x="80" y="140" width="240" height="250" fill="#E8F2FF"/>
+        <g class="water"><path d="M60 280 Q130 255 200 280 T340 280 V420 H60Z" fill="#8DBBFF" opacity=".55"/></g>
+        <g class="drum">
+          <path d="M140 210c20-24 64-26 78-6 8 14-12 30-40 32-24 2-50-8-38-26z" fill="#FFD84D"/>
+          <path d="M230 300c26-8 56 6 52 26-4 18-40 22-58 10s-14-30 6-36z" fill="#FF8A7A"/>
+          <path d="M150 300c10-20 40-22 48-4 6 14-14 28-32 26s-22-10-16-22z" fill="#1E6FE8"/>
+          <circle cx="250" cy="210" r="14" fill="#fff" stroke="#9EC2F5" stroke-width="2"/>
+          <circle cx="170" cy="250" r="8" fill="#fff" stroke="#9EC2F5" stroke-width="2"/>
+          <circle cx="232" cy="250" r="5" fill="#fff" stroke="#9EC2F5" stroke-width="1.5"/>
+        </g>
+        <path d="M118 210a96 96 0 0 1 60-60" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".8"/>
+      </g>
+      <circle cx="200" cy="262" r="112" fill="none" stroke="#0F213A" stroke-opacity=".08" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
+
+<section id="harga" aria-labelledby="h-harga">
+  <div class="wrap">
+    <div class="head"><span class="kicker rv"><i></i>Kalkulator harga</span><h2 id="h-harga" class="rv">Tahu biayanya sebelum karung diangkat.</h2><p class="rv">Geser berat atau tambahkan barang. Harga sudah termasuk deterjen, pewangi, dan plastik lipat.</p></div>
+    <div class="calc">
+      <div class="panel rv">
+        <div class="tabs" role="tablist" aria-label="Jenis perhitungan">
+          <span class="pill" aria-hidden="true"></span>
+          <button role="tab" id="t-kilo" aria-selected="true" aria-controls="p-kilo">Kiloan</button>
+          <button role="tab" id="t-satu" aria-selected="false" aria-controls="p-satu" tabindex="-1">Satuan</button>
+        </div>
+        <div id="p-kilo" role="tabpanel" aria-labelledby="t-kilo">
+          <label class="lbl" for="kg">Berat cucian <output id="kgOut">4 kg</output></label>
+          <input type="range" id="kg" min="1" max="20" value="4" step="1">
+          <div class="ticks" aria-hidden="true"><span>1 kg</span><span>5 kg · gratis jemput</span><span>10 kg</span><span>20 kg</span></div>
+          <div class="svcs" role="radiogroup" aria-label="Jenis layanan">
+            <label class="svc"><input type="radio" name="svc" value="7000" data-n="Cuci Lipat"><span><b>Cuci Lipat</b><em>Rp7.000/kg</em></span></label>
+            <label class="svc"><input type="radio" name="svc" value="9000" data-n="Cuci Setrika" checked><span><b>Cuci Setrika</b><em>Rp9.000/kg</em></span></label>
+            <label class="svc"><input type="radio" name="svc" value="6000" data-n="Setrika Saja"><span><b>Setrika Saja</b><em>Rp6.000/kg</em></span></label>
+          </div>
+        </div>
+        <div id="p-satu" role="tabpanel" aria-labelledby="t-satu" hidden>
+          <ul class="items" id="items"></ul>
+        </div>
+        <label class="toggle"><input type="checkbox" id="express"><span class="sw"></span><span>Kilat 6 jam <small>Selesai di hari yang sama · biaya +50%</small></span></label>
+      </div>
+      <aside class="total rv" style="--d:100ms" id="totalBox">
+        <h3>Perkiraan biaya</h3>
+        <div class="rows" id="rows"></div>
+        <div class="grand"><span>Total dibayar saat antar</span><b id="grand" aria-live="polite">Rp0</b></div>
+        <p class="hint" id="hint"></p>
+        <a class="btn" href="#lacak">Pesan jemput sekarang</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="cara" aria-labelledby="h-cara">
+  <div class="wrap">
+    <div class="head"><span class="kicker rv"><i></i>Cara kerja</span><h2 id="h-cara" class="rv">Empat langkah, nol antre di kios.</h2></div>
+    <div class="steps" id="steps">
+      <svg class="route" id="route" aria-hidden="true">
+        <path id="routeBg" fill="none" stroke="#DCEBFF" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <path id="routeFg" fill="none" stroke="#1E6FE8" stroke-width="3" stroke-linecap="round"/>
+        <g id="van"><rect x="-17" y="-12" width="22" height="17" rx="4" fill="#FFD84D" stroke="#0F213A" stroke-width="2"/><path d="M5 -6h7l5 6v5H5z" fill="#fff" stroke="#0F213A" stroke-width="2" stroke-linejoin="round"/><circle cx="-9" cy="7" r="3.5" fill="#0F213A"/><circle cx="10" cy="7" r="3.5" fill="#0F213A"/></g>
+      </svg>
+      <div class="st"><div class="dot"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="22" height="20" rx="4"/><path d="M6 14h22M12 5v6M22 5v6M12 20h4"/></svg></div><div><span class="n">01</span><h3>Jadwalkan jemput</h3><p>Pilih jam lewat WhatsApp. Kurir datang dengan karung bernomor.</p></div></div>
+      <div class="st"><div class="dot"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="22" height="26" rx="4"/><circle cx="17" cy="19" r="7"/><path d="M11 9h3"/></svg></div><div><span class="n">02</span><h3>Kami cuci & keringkan</h3><p>Satu mesin untuk satu pelanggan. Pakaian tidak dicampur.</p></div></div>
+      <div class="st"><div class="dot"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24h24l-3-9c-1-3-3-4-6-4H12"/><path d="M5 24c0-4 3-7 8-7h14"/></svg></div><div><span class="n">03</span><h3>Setrika & lipat wangi</h3><p>Dilipat rapi, dikemas per jenis, diberi pewangi pilihan.</p></div></div>
+      <div class="st"><div class="dot"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h17v14H3zM20 15h6l5 5v4H20"/><circle cx="9" cy="26" r="3"/><circle cx="25" cy="26" r="3"/></svg></div><div><span class="n">04</span><h3>Diantar ke pintu</h3><p>Bayar saat barang tiba. Tunai, QRIS, atau transfer.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="lacak" aria-labelledby="h-lacak">
+  <div class="wrap track">
+    <div>
+      <span class="kicker rv"><i></i>Lacak pesanan</span>
+      <h2 id="h-lacak" class="rv" style="font-size:clamp(38px,5vw,64px);margin:14px 0 16px">Cucian Anda sedang di mana?</h2>
+      <p class="rv" style="color:var(--ink2)">Masukkan kode pada nota. Contoh sudah kami isi — tekan Lacak untuk mencoba.</p>
+      <form id="trackForm" class="rv" role="search">
+        <label for="code" class="sr" style="position:absolute;left:-9999px">Kode pesanan</label>
+        <input type="text" id="code" value="BK-2412" autocomplete="off" spellcheck="false">
+        <button class="btn btn-pri" type="submit">Lacak</button>
+      </form>
+    </div>
+    <div class="panel result rv" style="--d:100ms" id="result" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="#top" style="margin-bottom:12px">Busa Kilat</a><p>Laundry antar-jemput untuk rumah, kos, dan kantor kecil.</p></div>
+    <div><h4>Area layanan</h4><p>Radius 7 km dari Jl. Melati No. 8, Kota Contoh</p></div>
+    <div><h4>Jam operasional</h4><p>Setiap hari 07.00–21.00</p><p>Jemput terakhir 19.00</p></div>
+    <div><h4>Kontak</h4><p>0800-000-111</p><p>halo@busakilat.contoh</p></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-hidden="true"><div><span>Perkiraan total</span><b id="mgrand">Rp0</b></div><a class="btn" href="#lacak" tabindex="-1">Pesan jemput</a></div>
+<a class="zl-ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+
+  /* ===== Bubbles ===== */
+  const hero = $('hero'), cv = $('bubbles'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, bubbles = [], sparks = [], pops = 0, running = true, last = performance.now();
+  function rand(a,b){ return a + Math.random()*(b-a); }
+  function mk(fromBottom){
+    const r = rand(10, W < 640 ? 34 : 52);
+    return { x: rand(r, W - r), y: fromBottom ? H + r + rand(0, 120) : rand(r, H - r), r,
+      vy: rand(14, 34) * (60 / (r + 30)), ph: rand(0, Math.PI*2), wob: rand(.6, 1.4), hue: rand(0, 360) };
+  }
+  function resize(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = W < 640 ? 18 : Math.round(Math.min(40, Math.max(26, W / 40)));
+    bubbles = Array.from({length:n}, () => mk(false));
+    if (reduce) draw(0);
+  }
+  // Pre-render each bubble once to an offscreen sprite (cheap drawImage per frame)
+  function sprite(b){
+    const S = Math.ceil((b.r + 2) * 2 * dpr), c = document.createElement('canvas');
+    c.width = c.height = S; const g2 = c.getContext('2d');
+    g2.scale(dpr, dpr); const r = b.r, o = r + 2;
+    const g = g2.createRadialGradient(o - r*.3, o - r*.35, r*.1, o, o, r);
+    g.addColorStop(0, 'rgba(255,255,255,0.55)');
+    g.addColorStop(.62, 'rgba(220,235,255,0.10)');
+    g.addColorStop(.86, `hsla(${b.hue},90%,75%,0.28)`);
+    g.addColorStop(.94, `hsla(${(b.hue+120)%360},90%,70%,0.40)`);
+    g.addColorStop(1, 'rgba(30,111,232,0.22)');
+    g2.beginPath(); g2.arc(o, o, r, 0, Math.PI*2); g2.fillStyle = g; g2.fill();
+    g2.lineWidth = 1; g2.strokeStyle = 'rgba(30,111,232,0.18)'; g2.stroke();
+    g2.beginPath(); g2.ellipse(o - r*.38, o - r*.42, r*.22, r*.11, -0.7, 0, Math.PI*2);
+    g2.fillStyle = 'rgba(255,255,255,0.9)'; g2.fill();
+    return c;
+  }
+  function drawBubble(b){
+    if (!b.img) b.img = sprite(b);
+    const o = b.r + 2; ctx.drawImage(b.img, b.x - o, b.y - o, o*2, o*2);
+  }
+  function draw(dt){
+    ctx.clearRect(0,0,W,H);
+    const t = performance.now() / 1000;
+    for (let i = 0; i < bubbles.length; i++){
+      const b = bubbles[i];
+      if (!reduce){
+        b.y -= b.vy * dt;
+        b.x += Math.sin(t * b.wob + b.ph) * 12 * dt;
+        if (b.y < -b.r - 10) bubbles[i] = mk(true);
+      }
+      drawBubble(b);
+    }
+    for (let i = sparks.length - 1; i >= 0; i--){
+      const s = sparks[i]; s.life += dt;
+      const k = s.life / .4; if (k >= 1){ sparks.splice(i,1); continue; }
+      const e = 1 - Math.pow(1 - k, 3);
+      const x = s.x + Math.cos(s.a) * s.d * e, y = s.y + Math.sin(s.a) * s.d * e;
+      ctx.beginPath(); ctx.arc(x, y, s.s * (1 - k), 0, Math.PI*2);
+      ctx.fillStyle = s.c; ctx.fill();
+    }
+  }
+  function loop(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    draw(dt);
+    if (running && !reduce) raf = requestAnimationFrame(loop); else raf = 0;
+  }
+  let raf = 0;
+  function start(){ if (!raf && !reduce){ last = performance.now(); raf = requestAnimationFrame(loop); } }
+  function pop(x, y){
+    for (let i = bubbles.length - 1; i >= 0; i--){
+      const b = bubbles[i];
+      if ((x-b.x)**2 + (y-b.y)**2 <= (b.r + 6)**2){
+        const n = 8 + Math.floor(Math.random()*5);
+        if (!reduce) for (let k = 0; k < n; k++) sparks.push({x:b.x, y:b.y, a: (k/n)*Math.PI*2 + rand(-.2,.2), d: b.r*rand(.9,1.6), s: rand(2,4.5), life:0,
+          c: k % 3 ? 'rgba(30,111,232,.75)' : 'rgba(255,216,77,.95)'});
+        bubbles[i] = mk(true);
+        pops++; $('popCount').textContent = pops;
+        if (reduce){ draw(0); } else start();
+        return true;
+      }
+    }
+    return false;
+  }
+  hero.addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button')) return;
+    const r = hero.getBoundingClientRect();
+    pop(e.clientX - r.left, e.clientY - r.top);
+  });
+  addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
+  resize();
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { running = es[0].isIntersecting; if (running) start(); }).observe(hero);
+  start();
+
+  /* ===== Calculator ===== */
+  const ITEMS = [['Bed cover','per lembar',35000],['Selimut','per lembar',20000],['Jas / Blazer','per potong',25000],['Sepatu','per pasang',30000],['Boneka','ukuran sedang',15000]];
+  const qty = ITEMS.map((_,i) => i === 0 ? 1 : 0);
+  const ul = $('items');
+  ITEMS.forEach(([n,u,p], i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<div><b>${n}</b><span>${rp(p)} · ${u}</span></div>
+      <div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Kurangi ${n}">−</button><output id="q${i}" aria-live="polite">${qty[i]}</output><button type="button" data-i="${i}" data-d="1" aria-label="Tambah ${n}">+</button></div>`;
+    ul.appendChild(li);
+  });
+  ul.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i; qty[i] = Math.max(0, Math.min(20, qty[i] + +b.dataset.d));
+    $('q'+i).textContent = qty[i]; calc();
+  });
+  let mode = 'kilo';
+  const tabs = [$('t-kilo'), $('t-satu')], pill = document.querySelector('.tabs .pill');
+  function placePill(){ const t = tabs[mode === 'kilo' ? 0 : 1]; pill.style.width = t.offsetWidth + 'px'; pill.style.transform = `translateX(${t.offsetLeft - 5}px)`; }
+  function setTab(m, focus){
+    mode = m;
+    tabs.forEach(t => { const on = (t.id === 't-kilo') === (m === 'kilo'); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    $('p-kilo').hidden = m !== 'kilo'; $('p-satu').hidden = m === 'kilo';
+    placePill(); calc();
+  }
+  tabs.forEach(t => {
+    t.addEventListener('click', () => setTab(t.id === 't-kilo' ? 'kilo' : 'satu'));
+    t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); setTab(mode === 'kilo' ? 'satu' : 'kilo', true); } });
+  });
+  addEventListener('resize', placePill);
+  document.fonts && document.fonts.ready.then(placePill);
+
+  let shown = 0, anim;
+  function animateTo(v){
+    cancelAnimationFrame(anim);
+    if (reduce){ shown = v; $('grand').textContent = $('mgrand').textContent = rp(v); return; }
+    const from = shown, t0 = performance.now();
+    (function f(now){
+      const k = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3);
+      shown = from + (v - from) * e;
+      $('grand').textContent = $('mgrand').textContent = rp(Math.round(shown / 100) * 100);
+      if (k < 1) anim = requestAnimationFrame(f); else { shown = v; $('grand').textContent = $('mgrand').textContent = rp(v); }
+    })(t0);
+  }
+  function calc(){
+    const rows = []; let sub = 0, kgEq = 0;
+    if (mode === 'kilo'){
+      const kg = +$('kg').value, s = document.querySelector('input[name=svc]:checked');
+      $('kgOut').textContent = kg + ' kg';
+      $('kg').style.setProperty('--p', ((kg - 1) / 19 * 100) + '%');
+      sub = kg * +s.value; kgEq = kg;
+      rows.push([`${s.dataset.n} · ${kg} kg × ${rp(+s.value)}`, rp(sub)]);
+    } else {
+      ITEMS.forEach(([n,,p], i) => { if (qty[i]){ rows.push([`${n} × ${qty[i]}`, rp(p*qty[i])]); sub += p*qty[i]; } });
+      kgEq = qty.reduce((a,q,i) => a + q * [3,2,1.5,1,.8][i], 0);
+      if (!rows.length) rows.push(['Belum ada barang', '—']);
+    }
+    let total = sub;
+    if ($('express').checked && sub){ rows.push(['Kilat 6 jam (+50%)', rp(sub*.5)]); total += sub*.5; }
+    const free = kgEq >= 5;
+    const ship = sub ? (free ? 0 : 10000) : 0;
+    rows.push(['Antar-jemput', sub ? (free ? 'Gratis' : rp(ship)) : '—']);
+    total += ship;
+    $('rows').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+    $('hint').textContent = !sub ? 'Tambahkan barang untuk melihat total.' : free ? 'Antar-jemput gratis untuk pesanan ini.' : `Tambah sekitar ${Math.ceil(5 - kgEq)} kg lagi untuk antar-jemput gratis.`;
+    animateTo(total);
+  }
+  ['kg','express'].forEach(id => $(id).addEventListener('input', calc));
+  document.querySelectorAll('input[name=svc]').forEach(r => r.addEventListener('change', calc));
+  placePill(); calc();
+
+  // mobile total bar
+  const mbar = $('mbar');
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => mbar.classList.toggle('show', es[0].isIntersecting), {threshold:.15}).observe($('harga'));
+
+  /* ===== Route ===== */
+  const steps = $('steps'), stEls = [...steps.querySelectorAll('.st')];
+  let marks = [], routeLen = 0, played = false, vanOff = 54;
+  function buildRoute(){
+    const box = steps.getBoundingClientRect();
+    const pts = stEls.map(s => { const d = s.querySelector('.dot').getBoundingClientRect(); return [d.left - box.left + d.width/2, d.top - box.top + d.height/2]; });
+    vanOff = stEls[0].querySelector('.dot').offsetHeight / 2 + 14;
+    const vertical = pts.length > 1 && Math.abs(pts[1][0] - pts[0][0]) < 10;
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    const segs = [d];
+    for (let i = 1; i < pts.length; i++){
+      const [x0,y0] = pts[i-1], [x1,y1] = pts[i];
+      let c;
+      if (vertical){ const bend = (i % 2 ? 1 : -1) * 18; c = ` C${x0+bend} ${y0+(y1-y0)*.4} ${x1+bend} ${y0+(y1-y0)*.6} ${x1} ${y1}`; }
+      else if (Math.abs(y1 - y0) < 10){ const lift = (i % 2 ? -46 : 46); c = ` C${x0+(x1-x0)*.35} ${y0+lift} ${x0+(x1-x0)*.65} ${y1+lift} ${x1} ${y1}`; }
+      else { c = ` C${x0} ${y0+(y1-y0)*.6} ${x1} ${y1-(y1-y0)*.6} ${x1} ${y1}`; }
+      d += c; segs.push(d);
+    }
+    $('routeBg').setAttribute('d', d); $('routeFg').setAttribute('d', d);
+    const tmp = document.createElementNS('http://www.w3.org/2000/svg','path');
+    $('route').appendChild(tmp);
+    marks = segs.map(s => { tmp.setAttribute('d', s); return tmp.getTotalLength(); });
+    tmp.remove();
+    routeLen = $('routeFg').getTotalLength();
+    $('routeFg').style.strokeDasharray = routeLen;
+    setProgress(played ? 1 : 0);
+  }
+  function setProgress(k){
+    const fg = $('routeFg');
+    fg.style.strokeDashoffset = routeLen * (1 - k);
+    const L = routeLen * k, p = fg.getPointAtLength(L), p2 = fg.getPointAtLength(Math.min(routeLen, L + 1));
+    const flip = p2.x < p.x - .2 ? -1 : 1;
+    $('van').setAttribute('transform', `translate(${p.x} ${p.y - vanOff}) scale(${flip} 1)`);
+    stEls.forEach((s, i) => s.classList.toggle('on', L >= marks[i] - 2));
+  }
+  function playRoute(){
+    if (played) return; played = true;
+    if (reduce){ setProgress(1); return; }
+    const t0 = performance.now(), D = 1600;
+    (function f(now){
+      const k = Math.min(1, (now - t0) / D), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
+      setProgress(e); if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+  buildRoute();
+  addEventListener('resize', () => { clearTimeout(buildRoute.t); buildRoute.t = setTimeout(buildRoute, 150); });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ playRoute(); o.disconnect(); } }, {threshold:.45}).observe(steps);
+  else playRoute();
+
+  /* ===== Tracker ===== */
+  const STAT = [
+    ['Dijemput','Kurir Andi mengambil 1 karung (4,2 kg)','08.12','M5 10h12v9H5zM17 13h4l2 3v3h-6'],
+    ['Dicuci','Mesin 07 · deterjen lembut, air dingin','10.05','M6 3h12v18H6zM12 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0'],
+    ['Dikeringkan','Pengering suhu rendah 40 menit','11.20','M12 3v4M5 8l3 2M19 8l-3 2M7 15a5 5 0 0 0 10 0'],
+    ['Disetrika','Dilipat & dikemas per jenis pakaian','—','M3 17h18l-2-6c-1-2-2-3-4-3H9M3 17c0-3 2-5 6-5h10'],
+    ['Diantar','Estimasi tiba di alamat Anda','16.30','M3 8h11v10H3zM14 11h4l3 3v4h-7']
+  ];
+  function track(code){
+    const res = $('result');
+    res.innerHTML = `<div class="top"><b>Memuat ${code}…</b></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk" style="width:70%"></div>`;
+    const nowIdx = 3;
+    setTimeout(() => {
+      res.innerHTML = `<div class="top"><div><span style="font-size:13px;color:var(--ink2)">Kode pesanan</span><h3 style="font-size:30px;letter-spacing:-.02em">${code}</h3></div><span class="badge">Cuci Setrika · 4,2 kg</span></div>
+        <ol class="tl">${STAT.map((s,i) => `<li class="${i < nowIdx ? 'done' : i === nowIdx ? 'now' : ''}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${i < nowIdx ? '<path d="M5 12l5 5 9-10"/>' : `<path d="${s[3]}"/>`}</svg></span><div><b>${s[0]}${i === nowIdx ? ' · sedang berjalan' : ''}</b><span>${s[1]}</span></div><time>${i === nowIdx ? 'sekarang' : s[2]}</time></li>`).join('')}</ol>
+        <div class="eta">Perkiraan tiba hari ini pukul 16.30 — kurir akan menelepon 15 menit sebelumnya.</div>`;
+      const lis = res.querySelectorAll('.tl li');
+      lis.forEach((li, i) => { if (reduce) li.classList.add('show'); else setTimeout(() => li.classList.add('show'), 120 * i); });
+    }, reduce ? 0 : 600);
+  }
+  $('trackForm').addEventListener('submit', e => { e.preventDefault(); track(($('code').value.trim() || 'BK-2412').toUpperCase()); });
+  track('BK-2412');
+
+  /* ===== Reveal ===== */
+  // Hero copy is visible immediately; the bubbles carry the motion above the fold
+  hero.querySelectorAll('.rv').forEach(n => n.classList.remove('rv'));
+  const rvs = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) rvs.forEach(n => n.classList.add('in'));
+  else { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12}); rvs.forEach(n => io.observe(n)); }
+})();
+</script>
+</body>
+</html>

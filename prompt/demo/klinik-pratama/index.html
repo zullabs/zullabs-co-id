@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klinik Pratama Kenari — Demo Prompt Zul Labs</title>
+<meta name="description" content="Klinik Pratama Kenari: cari dokter, ambil nomor antrean online, layanan BPJS dan umum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F3EE; --paper-2:#ECE8DF; --white:#FFFFFF; --ink:#15202B; --muted:#56616B;
+  --green:#1F6F5C; --green-d:#134A3D; --green-l:#DCEBE3; --saffron:#F0B43C; --saffron-l:#FBEBC6;
+  --coral:#D9583B; --line:rgba(21,32,43,.12); --line-2:rgba(21,32,43,.2);
+  --ease:cubic-bezier(.2,.7,.1,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --r:22px; --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--green)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
+h2.title{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,5.2vw,72px);line-height:1;letter-spacing:-.02em;margin:18px 0 0}
+h2.title em{font-style:italic;color:var(--green)}
+.lead{color:var(--muted);font-size:17px;max-width:520px;margin-top:18px}
+section{position:relative}
+.sec{padding:120px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-pri{background:var(--green);color:#fff;box-shadow:0 10px 24px -12px rgba(31,111,92,.8)}
+.btn-pri:hover{background:var(--green-d);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--white)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(245,243,238,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.logo small{display:block;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:-2px}
+.logo-mark{width:38px;height:38px}
+.nav-links{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:600}
+.nav-links a{text-decoration:none;position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{height:44px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{padding:64px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,7.4vw,108px);line-height:.95;letter-spacing:-.03em;margin-top:22px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero h1 em{color:var(--green)}
+.loaded .hero h1 .ln>span{transform:none}
+.hero h1 .ln:nth-child(2)>span{transition-delay:.09s}
+.hero h1 .ln:nth-child(3)>span{transition-delay:.18s}
+.hero p.sub{font-size:18px;color:var(--muted);max-width:500px;margin-top:26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.fade-up{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.loaded .fade-up{opacity:1;transform:none}
+.trust{display:flex;gap:36px;margin-top:52px;padding-top:28px;border-top:1px solid var(--line)}
+.trust b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1;letter-spacing:-.02em}
+.trust span{font-size:13px;color:var(--muted)}
+
+/* queue board */
+.board{position:relative;background:var(--ink);color:#EAF1ED;border-radius:30px;padding:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(21,32,43,.6)}
+.board::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 90% -10%,rgba(31,111,92,.55),transparent 70%);pointer-events:none}
+.board-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#A8B6B0}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#BFE6D4}
+.live i{width:8px;height:8px;border-radius:50%;background:#46D19B;box-shadow:0 0 0 0 rgba(70,209,155,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(70,209,155,0)}100%{box-shadow:0 0 0 0 rgba(70,209,155,0)}}
+.now{position:relative;margin-top:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.now-lbl{font-size:13px;color:#A8B6B0}
+.now-poli{font-weight:700;font-size:16px;margin-top:2px}
+.flip{display:flex;gap:6px;perspective:400px}
+.flip span{display:grid;place-items:center;width:54px;height:76px;border-radius:12px;background:#1F2C38;font-family:"Instrument Serif",serif;font-size:58px;line-height:1;color:#fff;box-shadow:inset 0 -38px 0 rgba(0,0,0,.14)}
+.flip span.go{animation:flip .55s var(--ease-io)}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.ecg{position:relative;margin:24px -28px 0;height:86px}
+.ecg path{fill:none;stroke:#46D19B;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ecg .trace{stroke-dasharray:900;stroke-dashoffset:900;animation:trace 3.2s linear infinite}
+.ecg .ghost{stroke:rgba(70,209,155,.15)}
+@keyframes trace{to{stroke-dashoffset:0}}
+.queue-list{position:relative;margin-top:16px;display:grid;gap:2px;border-radius:16px;overflow:hidden}
+.q-row{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:13px 16px;background:#1C2834;font-size:14px}
+.q-row b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;line-height:1;color:#fff}
+.q-row .w{color:#A8B6B0;font-size:13px;min-width:64px;text-align:right}
+.chip-st{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(70,209,155,.14);color:#7FE0B8}
+.chip-st.busy{background:rgba(240,180,60,.16);color:#F4C76A}
+.board-note{position:relative;margin-top:16px;font-size:12px;color:#7F8E88}
+
+/* poli marquee */
+.poli-band{border-block:1px solid var(--line);background:var(--white);overflow:hidden}
+.poli-track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.poli-band:hover .poli-track{animation-play-state:paused}
+.poli-track div{display:flex;align-items:center;gap:14px;padding:22px 36px;font-family:"Instrument Serif",serif;font-size:30px;white-space:nowrap}
+.poli-track svg{width:22px;height:22px;color:var(--green)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* doctor finder */
+.finder-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.filters{margin-top:48px;display:flex;flex-direction:column;gap:14px}
+.f-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.f-lbl{font-size:13px;font-weight:700;color:var(--muted);width:56px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-2);font-size:14px;font-weight:600;transition:all .25s var(--ease)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.day{width:52px;padding:0}
+.chip.day small{display:block;font-size:10px;font-weight:600;opacity:.6;line-height:1;margin-top:-1px}
+.result-meta{margin-top:30px;font-size:14px;color:var(--muted)}
+.docs{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.doc{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;transition:transform .5s var(--ease),opacity .4s,border-color .3s,box-shadow .4s}
+.doc:hover{border-color:var(--line-2);box-shadow:0 24px 40px -28px rgba(21,32,43,.35);transform:translateY(-4px)}
+.doc.out{opacity:0;transform:scale(.96)}
+.avatar{width:100%;aspect-ratio:1.25;border-radius:16px;overflow:hidden}
+.avatar svg{width:100%;height:100%}
+.doc .avatar svg .float{transition:transform .8s var(--ease)}
+.doc:hover .avatar svg .float{transform:translateY(-6px) rotate(8deg)}
+.doc h3{font-size:17px;font-weight:800;margin-top:16px;letter-spacing:-.01em;line-height:1.3}
+.doc .spec{font-size:13px;color:var(--green);font-weight:700;margin-top:2px}
+.doc .sched{display:flex;gap:4px;margin-top:14px}
+.doc .sched i{flex:1;height:26px;border-radius:7px;background:var(--paper);font-style:normal;font-size:10.5px;font-weight:700;display:grid;place-items:center;color:#9AA2A8}
+.doc .sched i.on{background:var(--green-l);color:var(--green-d)}
+.doc .sched i.today{outline:1.5px solid var(--ink);outline-offset:-1.5px}
+.doc .hours{font-size:13px;color:var(--muted);margin-top:10px}
+.doc .status{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;margin-top:6px}
+.doc .status i{width:7px;height:7px;border-radius:50%;background:#B4BAC0}
+.doc .status.yes{color:var(--green)}
+.doc .status.yes i{background:#2FB27E}
+.doc button.pick{margin-top:16px;height:42px;border-radius:12px;border:1.5px solid var(--line-2);font-weight:700;font-size:14px;transition:all .25s}
+.doc button.pick:hover{background:var(--green);border-color:var(--green);color:#fff}
+.empty{grid-column:1/-1;padding:48px;text-align:center;border:1.5px dashed var(--line-2);border-radius:var(--r);color:var(--muted)}
+
+/* booking */
+.booking{background:var(--paper-2)}
+.book-shell{margin-top:56px;display:grid;grid-template-columns:280px 1fr;background:var(--white);border-radius:30px;border:1px solid var(--line);overflow:hidden;min-height:560px}
+.stepper{background:var(--ink);color:#C9D3CF;padding:34px 28px;list-style:none;display:flex;flex-direction:column;gap:6px;position:relative}
+.stepper li{display:flex;align-items:center;gap:14px;padding:12px 0;font-weight:600;font-size:15px;transition:color .3s}
+.stepper .n{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:13px;font-weight:800;transition:all .4s var(--ease)}
+.stepper li.cur{color:#fff}
+.stepper li.cur .n{background:var(--saffron);border-color:var(--saffron);color:var(--ink);transform:scale(1.08)}
+.stepper li.done .n{background:var(--green);border-color:var(--green);color:#fff}
+.stepper li small{display:block;font-size:12px;font-weight:500;color:#8A9893;margin-top:1px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stepper .foot{margin-top:auto;font-size:12.5px;color:#8A9893;line-height:1.5;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+.panel{padding:40px 44px;display:flex;flex-direction:column;position:relative}
+.panel-body{flex:1;position:relative}
+.pane{display:none}
+.pane.show{display:block;animation:paneIn .55s var(--ease)}
+.pane.back{animation:paneBack .55s var(--ease)}
+@keyframes paneIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes paneBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.pane h3:focus,.ticket:focus{outline:none}
+.pane h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:38px;line-height:1.05;letter-spacing:-.02em}
+.pane .hint{color:var(--muted);font-size:15px;margin-top:6px}
+.opts{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);border-radius:18px;padding:18px;transition:all .25s var(--ease);background:var(--white)}
+.opt:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.opt[aria-checked="true"]{border-color:var(--green);background:#F3F9F6;box-shadow:inset 0 0 0 1px var(--green)}
+.opt[aria-checked="true"]::after{content:"";position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.opt .ic{width:40px;height:40px;border-radius:12px;background:var(--green-l);color:var(--green-d);display:grid;place-items:center}
+.opt .ic svg{width:22px;height:22px}
+.opt b{display:block;margin-top:12px;font-size:16px}
+.opt span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.opts.docs-opt{grid-template-columns:repeat(2,1fr)}
+.opt.d{display:flex;gap:14px;align-items:center}
+.opt.d .mini{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none}
+.opt.d b{margin-top:0}
+.days{display:flex;gap:8px;margin-top:28px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.dayb{flex:none;width:74px;border:1.5px solid var(--line);border-radius:16px;padding:12px 0;text-align:center;transition:all .25s}
+.dayb small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.dayb b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;line-height:1.1}
+.dayb:disabled{opacity:.35;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(21,32,43,.05) 6px 7px)}
+.dayb[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dayb[aria-pressed="true"] small{color:#B8C2BD}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
+.slot{height:44px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px;transition:all .2s}
+.slot:hover:not(:disabled){border-color:var(--green)}
+.slot:disabled{color:#B5BBC0;text-decoration:line-through;cursor:not-allowed;background:var(--paper)}
+.slot[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.slot-note{font-size:13px;color:var(--muted);margin-top:14px}
+.form{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700}
+.field input,.field textarea{height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);padding:0 16px;font-size:15px;transition:border-color .2s,background .2s}
+.field textarea{height:92px;padding:13px 16px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--green);background:#fff}
+.field.err input{border-color:var(--coral)}
+.field .msg{font-size:12px;color:var(--coral);min-height:0;display:none}
+.field.err .msg{display:block}
+.seg{display:flex;background:var(--paper);border-radius:14px;padding:4px;border:1.5px solid var(--line)}
+.seg button{flex:1;height:40px;border-radius:10px;font-weight:700;font-size:14px;transition:all .25s}
+.seg button[aria-pressed="true"]{background:var(--white);box-shadow:0 2px 8px rgba(21,32,43,.12)}
+.bpjs-f{display:none}
+.bpjs-f.show{display:flex}
+.panel-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.summary-mini{font-size:13px;color:var(--muted)}
+
+/* ticket */
+.ticket-wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.ticket{position:relative;background:var(--paper);border-radius:22px;padding:26px;border:1px solid var(--line);overflow:hidden;animation:print 1s var(--ease) both}
+@keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-16px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:26px;height:26px;border-radius:50%;background:var(--white);border:1px solid var(--line)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.t-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
+.t-num{font-family:"Instrument Serif",serif;font-size:112px;line-height:.9;letter-spacing:-.03em;margin-top:10px;color:var(--green-d)}
+.t-sub{font-size:13px;color:var(--muted)}
+.t-cut{border-top:2px dashed var(--line-2);margin:22px -26px 18px}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:13px}
+.t-grid small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.t-grid b{font-size:14px}
+.bars{margin-top:18px;height:40px;width:100%}
+.after h3 em{color:var(--green)}
+.after ul{list-style:none;margin-top:20px;display:grid;gap:12px}
+.after li{display:flex;gap:12px;font-size:15px}
+.after li svg{width:20px;height:20px;flex:none;color:var(--green);margin-top:2px}
+.after .row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+
+/* BPJS */
+.bpjs{background:var(--green-d);color:#E8F1EC;overflow:hidden}
+.bpjs .eyebrow{color:var(--saffron)}
+.bpjs h2.title em{color:var(--saffron)}
+.bpjs .lead{color:#B7CCC3}
+.bpjs-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.switch{display:inline-flex;margin-top:34px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.switch button{height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:14px;color:#CFE0D8;transition:all .35s var(--ease)}
+.switch button[aria-pressed="true"]{background:var(--saffron);color:var(--ink)}
+.flow{list-style:none;counter-reset:s;display:grid;gap:0}
+.flow li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:20px;padding:22px 0;border-top:1px solid rgba(255,255,255,.14)}
+.flow li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.flow li::before{content:"0" counter(s);font-family:"Instrument Serif",serif;font-size:44px;line-height:1;color:var(--saffron)}
+.flow b{display:block;font-size:17px;color:#fff}
+.flow span{font-size:14.5px;color:#B7CCC3}
+.tariff{display:grid;gap:0}
+.tariff div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16px}
+.tariff div:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.tariff b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;color:#fff;white-space:nowrap}
+.bpjs-pane{display:none}
+.bpjs-pane.show{display:block;animation:paneIn .6s var(--ease)}
+.cover{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cover span{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.08);font-size:13.5px;font-weight:600}
+.note-ex{margin-top:18px;font-size:12.5px;color:#8FB0A3}
+
+/* articles */
+.art-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;transition:all .25s}
+.arrows button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.arrows svg{width:20px;height:20px}
+.strip{margin-top:48px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(32px,calc((100vw - var(--wrap))/2 + 32px)) 20px;scrollbar-width:none;cursor:grab;scroll-padding-inline:max(32px,calc((100vw - var(--wrap))/2 + 32px))}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.art{flex:none;width:340px;scroll-snap-align:start;text-decoration:none;user-select:none}
+.art .cv{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;position:relative}
+.art .cv svg{width:100%;height:100%;transition:transform 1s var(--ease)}
+.art:hover .cv svg{transform:scale(1.05)}
+.art .tag{display:inline-block;margin-top:18px;font-size:12px;font-weight:800;color:var(--green);letter-spacing:.02em}
+.art h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:27px;line-height:1.1;letter-spacing:-.01em;margin-top:6px}
+.art p{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* footer */
+.foot{background:var(--ink);color:#C8D1CD;padding:96px 0 40px}
+.foot-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:56px}
+.foot h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;color:#fff;letter-spacing:-.02em}
+.foot h2 em{color:var(--saffron)}
+.foot h4{font-size:13px;color:#fff;font-weight:800;margin-bottom:14px}
+.hours div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
+.emerg{margin-top:28px;display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:rgba(217,88,59,.14);color:#F5C2B5;font-size:14px}
+.emerg b{color:#fff}
+.foot-bot{margin-top:72px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;font-size:13px;color:#7F8C87;gap:16px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+.zl-ribbon{position:fixed;right:14px;bottom:14px;z-index:60;font:600 12px/1 "Manrope",sans-serif;background:rgba(21,32,43,.92);color:#E8EFEC;padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(21,32,43,.25)}
+.zl-ribbon:hover{background:var(--green)}
+
+@media (max-width:1080px){
+  .docs{grid-template-columns:repeat(3,1fr)}
+  .nav-links{display:none}
+}
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+  .bpjs-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .book-shell{grid-template-columns:minmax(0,1fr)}
+  .stepper{flex-direction:row;justify-content:space-between;padding:20px 22px;gap:4px}
+  .stepper li{padding:0;flex-direction:column;gap:6px;font-size:11.5px;text-align:center;flex:1}
+  .stepper li small,.stepper .foot{display:none}
+  .ticket-wrap{grid-template-columns:minmax(0,1fr)}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .sec{padding:84px 0}
+  .hero{padding:36px 0 72px}
+  .hero p.sub{font-size:16px}
+  .trust{gap:22px}
+  .trust b{font-size:32px}
+  .board{padding:22px;border-radius:24px}
+  .ecg{margin:18px -22px 0}
+  .flip span{width:44px;height:62px;font-size:46px}
+  .docs{grid-template-columns:1fr 1fr;gap:10px}
+  .doc{padding:12px;border-radius:18px}
+  .doc h3{font-size:14.5px;margin-top:12px}
+  .doc .spec{font-size:12px}
+  .doc .sched i{font-size:9px;height:22px}
+  .doc .hours{font-size:12px}
+  .doc button.pick{height:38px;font-size:13px}
+  .f-lbl{width:100%}
+  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
+  .chip{flex:none}
+  .panel{padding:28px 20px}
+  .pane h3{font-size:30px}
+  .opts,.opts.docs-opt{grid-template-columns:1fr}
+  .opt{padding:14px}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .form{grid-template-columns:1fr}
+  .t-num{font-size:88px}
+  .strip{padding:0 20px 20px;scroll-padding-inline:20px}
+  .nav .btn{height:40px;padding:0 14px;font-size:13px}
+  .nav .btn svg{display:none}
+  .logo small{display:none}
+  .logo{font-size:15px}
+  .logo-mark{width:34px;height:34px}
+  .art{width:78vw}
+  .foot-top{grid-template-columns:1fr}
+  .zl-ribbon{font-size:11px;padding:8px 11px;right:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+  .ecg .trace{stroke-dashoffset:0}
+  .poli-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0010 0V3M11 14v2a4 4 0 008 0v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="19" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7 3c-3 0-4 3-3.5 6 .4 2.4 1.5 3.6 2 6.5.4 2.6 1 5.5 2.4 5.5 1.6 0 1.4-5 4.1-5s2.5 5 4.1 5c1.4 0 2-2.9 2.4-5.5.5-2.9 1.6-4.1 2-6.5C21 6 20 3 17 3c-2 0-3 1-5 1S9 3 7 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9h.01M14 9h.01M10.5 11.5c.8.6 2.2.6 3 0M5 21c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="10" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 7v6l-3 8M10 13l3 4v4M10 9l4 2M17 10v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3M7 15h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10.3l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Klinik Pratama Kenari, beranda">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1F6F5C"/><path d="M20 9v22M9 20h22" stroke="#F5F3EE" stroke-width="5" stroke-linecap="round"/><circle cx="29" cy="11" r="4" fill="#F0B43C"/></svg>
+      <span>Klinik Pratama Kenari<small>Faskes tingkat pertama</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#dokter">Dokter</a></li>
+      <li><a href="#booking">Antrean online</a></li>
+      <li><a href="#bpjs">BPJS &amp; tarif</a></li>
+      <li><a href="#artikel">Artikel</a></li>
+    </ul>
+    <a class="btn btn-pri nav-cta" href="#booking">Ambil antrean<svg><use href="#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow fade-up">Buka setiap hari · 07.00–21.00</span>
+      <h1 aria-label="Berobat dekat rumah, tanpa antre seharian.">
+        <span class="ln"><span>Berobat dekat</span></span>
+        <span class="ln"><span>rumah, <em>tanpa</em></span></span>
+        <span class="ln"><span>antre seharian.</span></span>
+      </h1>
+      <p class="sub fade-up" style="--d:.35s">Pilih dokter, pilih jam, lalu datang saat nomor Anda hampir dipanggil. Lima poli dalam satu atap, melayani pasien BPJS dan umum.</p>
+      <div class="ctas fade-up" style="--d:.45s">
+        <a class="btn btn-pri" href="#booking">Ambil nomor antrean<svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#dokter">Cari dokter</a>
+      </div>
+      <div class="trust fade-up" style="--d:.55s">
+        <div><b data-count="14">0</b><span>dokter &amp; tenaga gizi</span></div>
+        <div><b data-count="12">0</b><span>menit rata-rata tunggu</span></div>
+        <div><b data-count="5">0</b><span>poli dalam satu atap</span></div>
+      </div>
+    </div>
+
+    <aside class="board fade-up" style="--d:.3s" aria-label="Papan antrean langsung">
+      <div class="board-top"><span class="live"><i></i>Antrean langsung</span><span id="clock">--.--</span></div>
+      <div class="now">
+        <div><div class="now-lbl">Sedang dipanggil</div><div class="now-poli" id="nowPoli">Poli Umum</div></div>
+        <div class="flip" id="flip" aria-live="polite"><span>A</span><span>1</span><span>4</span></div>
+      </div>
+      <svg class="ecg" viewBox="0 0 600 86" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ghost" d="M0 50 H120 l12 -6 l10 6 H200 l10 22 l14 -62 l14 58 l10 -18 H330 l14 -8 l12 8 H450 l10 22 l14 -62 l14 58 l10 -18 H600"/>
+        <path class="trace" d="M0 50 H120 l12 -6 l10 6 H200 l10 22 l14 -62 l14 58 l10 -18 H330 l14 -8 l12 8 H450 l10 22 l14 -62 l14 58 l10 -18 H600"/>
+      </svg>
+      <div class="queue-list" id="qlist"></div>
+      <p class="board-note">Data antrean di atas adalah simulasi untuk demo.</p>
+    </aside>
+  </div>
+</section>
+
+<div class="poli-band" aria-hidden="true">
+  <div class="poli-track" id="poliTrack"></div>
+</div>
+
+<section class="sec" id="dokter">
+  <div class="wrap">
+    <div class="finder-head">
+      <div class="rv">
+        <span class="eyebrow">Cari dokter</span>
+        <h2 class="title">Dokter yang Anda butuhkan, <em>di hari yang Anda bisa.</em></h2>
+      </div>
+      <p class="lead rv" style="--d:.1s">Saring berdasarkan poli dan hari kunjungan. Kotak hijau berarti dokter berpraktik pada hari itu.</p>
+    </div>
+    <div class="filters rv" style="--d:.15s">
+      <div class="f-row"><span class="f-lbl" id="lblPoli">Poli</span><div class="chips" role="group" aria-labelledby="lblPoli" id="fPoli"></div></div>
+      <div class="f-row"><span class="f-lbl" id="lblHari">Hari</span><div class="chips" role="group" aria-labelledby="lblHari" id="fHari"></div></div>
+    </div>
+    <p class="result-meta" id="resMeta" aria-live="polite"></p>
+    <div class="docs" id="docs"></div>
+  </div>
+</section>
+
+<section class="sec booking" id="booking">
+  <div class="wrap">
+    <div class="finder-head">
+      <div class="rv">
+        <span class="eyebrow">Antrean online</span>
+        <h2 class="title">Lima langkah, <em>satu nomor antrean.</em></h2>
+      </div>
+      <p class="lead rv" style="--d:.1s">Nomor berlaku untuk jam yang Anda pilih. Datang 15 menit lebih awal untuk verifikasi di meja pendaftaran.</p>
+    </div>
+
+    <div class="book-shell rv" style="--d:.15s">
+      <ol class="stepper" id="stepper">
+        <li data-s="0"><span class="n">1</span><span>Poli<small data-sum="poli">Belum dipilih</small></span></li>
+        <li data-s="1"><span class="n">2</span><span>Dokter<small data-sum="dokter">Belum dipilih</small></span></li>
+        <li data-s="2"><span class="n">3</span><span>Jadwal<small data-sum="jadwal">Belum dipilih</small></span></li>
+        <li data-s="3"><span class="n">4</span><span>Data diri<small data-sum="data">Belum diisi</small></span></li>
+        <li data-s="4"><span class="n">5</span><span>Konfirmasi<small data-sum="konf">Nomor antrean</small></span></li>
+        <li class="foot" role="presentation">Data Anda hanya dipakai untuk pendaftaran di klinik. Demo ini tidak mengirim data ke mana pun.</li>
+      </ol>
+      <div class="panel">
+        <div class="panel-body">
+          <div class="pane show" data-p="0">
+            <h3>Mau berobat ke poli apa?</h3>
+            <p class="hint">Belum yakin? Pilih Poli Umum, dokter akan merujuk bila perlu.</p>
+            <div class="opts" role="radiogroup" aria-label="Pilih poli" id="optPoli"></div>
+          </div>
+          <div class="pane" data-p="1">
+            <h3>Pilih dokter</h3>
+            <p class="hint" id="hintDok">Dokter yang berpraktik di poli pilihan Anda.</p>
+            <div class="opts docs-opt" role="radiogroup" aria-label="Pilih dokter" id="optDok"></div>
+          </div>
+          <div class="pane" data-p="2">
+            <h3>Kapan Anda datang?</h3>
+            <p class="hint" id="hintJadwal">Tanggal yang redup berarti dokter tidak berpraktik.</p>
+            <div class="days" id="optDays" role="group" aria-label="Pilih tanggal"></div>
+            <div class="slots" id="optSlots" role="group" aria-label="Pilih jam"></div>
+            <p class="slot-note">Jam yang dicoret sudah penuh. Setiap slot menampung 4 pasien.</p>
+          </div>
+          <div class="pane" data-p="3">
+            <h3>Data pasien</h3>
+            <p class="hint">Sesuai KTP atau kartu identitas anak.</p>
+            <div class="form" id="form">
+              <div class="field"><label for="fNama">Nama lengkap</label><input id="fNama" autocomplete="name" placeholder="mis. Siti Rahmawati"><span class="msg">Nama wajib diisi.</span></div>
+              <div class="field"><label for="fHp">Nomor HP (WhatsApp)</label><input id="fHp" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx"><span class="msg">Nomor HP belum valid.</span></div>
+              <div class="field full"><label id="lblBayar">Cara bayar</label>
+                <div class="seg" role="group" aria-labelledby="lblBayar" id="segBayar"><button type="button" aria-pressed="true" data-v="BPJS">BPJS Kesehatan</button><button type="button" aria-pressed="false" data-v="Umum">Umum / mandiri</button></div>
+              </div>
+              <div class="field full bpjs-f show" id="fBpjsWrap"><label for="fBpjs">Nomor kartu JKN (13 digit)</label><input id="fBpjs" inputmode="numeric" maxlength="13" placeholder="000xxxxxxxxxx"><span class="msg">Nomor kartu harus 13 digit angka.</span></div>
+              <div class="field full"><label for="fKeluhan">Keluhan singkat <span style="font-weight:500;color:var(--muted)">(opsional)</span></label><textarea id="fKeluhan" placeholder="mis. Demam 2 hari, batuk berdahak"></textarea></div>
+            </div>
+          </div>
+          <div class="pane" data-p="4">
+            <div class="ticket-wrap" id="ticketWrap"></div>
+          </div>
+        </div>
+        <div class="panel-foot" id="panelFoot">
+          <button class="btn btn-ghost" id="bBack" type="button"><svg><use href="#i-back"/></svg>Kembali</button>
+          <span class="summary-mini" id="sumMini">Langkah 1 dari 5</span>
+          <button class="btn btn-pri" id="bNext" type="button" disabled>Lanjut<svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bpjs" id="bpjs">
+  <div class="wrap bpjs-grid">
+    <div class="rv">
+      <span class="eyebrow">BPJS &amp; tarif umum</span>
+      <h2 class="title">Peserta JKN? <em>Cukup bawa KTP.</em></h2>
+      <p class="lead">Klinik Kenari adalah faskes tingkat pertama. Bila kartu JKN Anda terdaftar di sini, pemeriksaan dasar tidak dipungut biaya.</p>
+      <div class="switch" role="group" aria-label="Jenis pasien">
+        <button type="button" aria-pressed="true" data-b="bpjs">Saya peserta BPJS</button>
+        <button type="button" aria-pressed="false" data-b="umum">Saya pasien umum</button>
+      </div>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <div class="bpjs-pane show" data-bp="bpjs">
+        <ol class="flow">
+          <li><div><b>Pastikan faskes Anda di Kenari</b><span>Cek di aplikasi JKN. Bila belum, pindah faskes bisa dilakukan setelah 3 bulan terdaftar di faskes lama.</span></div></li>
+          <li><div><b>Ambil antrean online</b><span>Pilih "BPJS Kesehatan" di langkah data diri dan isi nomor kartu 13 digit.</span></div></li>
+          <li><div><b>Datang dan tunjukkan KTP</b><span>Petugas memverifikasi status kepesertaan aktif dalam hitungan detik.</span></div></li>
+          <li><div><b>Diperiksa, dapat obat, atau dirujuk</b><span>Rujukan ke rumah sakit dibuat bila sesuai indikasi medis.</span></div></li>
+        </ol>
+        <div class="cover"><span>Pemeriksaan dokter umum</span><span>Gigi dasar</span><span>Imunisasi</span><span>Pemeriksaan kehamilan</span><span>Prolanis lansia</span><span>Obat sesuai formularium</span></div>
+      </div>
+      <div class="bpjs-pane" data-bp="umum">
+        <div class="tariff">
+          <div><span>Konsultasi dokter umum</span><b>Rp75.000</b></div>
+          <div><span>Konsultasi dokter gigi</span><b>Rp100.000</b></div>
+          <div><span>Pemeriksaan kehamilan + USG</span><b>Rp185.000</b></div>
+          <div><span>Cek gula darah &amp; kolesterol</span><b>Rp60.000</b></div>
+          <div><span>Konseling gizi 45 menit</span><b>Rp90.000</b></div>
+        </div>
+        <p class="note-ex">Tarif contoh untuk demo. Obat dan tindakan dihitung terpisah, dijelaskan sebelum dilakukan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="artikel">
+  <div class="wrap art-head">
+    <div class="rv">
+      <span class="eyebrow">Ruang baca</span>
+      <h2 class="title">Tahu lebih dulu, <em>panik lebih jarang.</em></h2>
+    </div>
+    <div class="arrows rv" style="--d:.1s">
+      <button type="button" aria-label="Artikel sebelumnya" id="aPrev"><svg><use href="#i-back"/></svg></button>
+      <button type="button" aria-label="Artikel berikutnya" id="aNext"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+  <div class="strip rv" style="--d:.15s" id="strip"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h2>Sehat itu dekat, <em>mulai dari sini.</em></h2>
+        <p style="margin-top:20px;max-width:380px">Jl. Kenari Raya No. 8, Kelurahan Sukamaju (alamat fiktif). Parkir motor dan mobil tersedia, akses kursi roda dari pintu samping.</p>
+        <div class="emerg"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Kondisi gawat darurat? Jangan menunggu antrean, hubungi <b>119</b> atau IGD terdekat.</span></div>
+      </div>
+      <div>
+        <h4>Jam layanan</h4>
+        <div class="hours">
+          <div><span>Senin–Jumat</span><span>07.00–21.00</span></div>
+          <div><span>Sabtu</span><span>07.00–17.00</span></div>
+          <div><span>Minggu &amp; libur</span><span>08.00–12.00</span></div>
+        </div>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <div class="hours">
+          <div><span>Poli Umum</span><span>Setiap hari</span></div>
+          <div><span>Poli Gigi</span><span>Sen–Sab</span></div>
+          <div><span>KIA &amp; Imunisasi</span><span>Sen–Sab</span></div>
+          <div><span>Lansia &amp; Gizi</span><span>Terjadwal</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot"><span>© 2026 Klinik Pratama Kenari — merek fiktif untuk demo.</span><span>Nomor izin &amp; data faskes: contoh</span></div>
+  </div>
+</footer>
+
+<a class="zl-ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(function(){
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const HARI = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  const BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+  /* ---------- data ---------- */
+  const POLI = [
+    {id:'umum', nama:'Poli Umum', ket:'Demam, batuk, kontrol rutin', ic:'i-steth', kode:'A'},
+    {id:'gigi', nama:'Poli Gigi', ket:'Tambal, cabut, scaling', ic:'i-tooth', kode:'B'},
+    {id:'kia', nama:'KIA & Imunisasi', ket:'Ibu hamil, bayi, balita', ic:'i-baby', kode:'C'},
+    {id:'lansia', nama:'Poli Lansia', ket:'Hipertensi, diabetes, sendi', ic:'i-elder', kode:'D'},
+    {id:'gizi', nama:'Konseling Gizi', ket:'Diet, tumbuh kembang', ic:'i-leaf', kode:'E'},
+    {id:'lab', nama:'Laboratorium', ket:'Darah rutin, gula, urine', ic:'i-flask', kode:'F'}
+  ];
+  // days: 0=Min..6=Sab
+  const DOKTER = [
+    {id:1, nama:'dr. Anggi Saraswati', poli:'umum', hari:[1,2,3,4,5], jam:'07.00–14.00', seed:1},
+    {id:2, nama:'dr. Fajar Wicaksono', poli:'umum', hari:[0,1,3,5,6], jam:'14.00–21.00', seed:2},
+    {id:3, nama:'drg. Mira Lestiani', poli:'gigi', hari:[1,2,4,6], jam:'08.00–15.00', seed:3},
+    {id:4, nama:'drg. Bagas Purnomo', poli:'gigi', hari:[3,5], jam:'15.00–20.00', seed:4},
+    {id:5, nama:'Bidan Ratna Kusuma', poli:'kia', hari:[1,2,3,4,5,6], jam:'08.00–14.00', seed:5},
+    {id:6, nama:'dr. Yohana Siregar', poli:'lansia', hari:[2,4,6], jam:'08.00–12.00', seed:6},
+    {id:7, nama:'Dimas Ardiansyah, S.Gz', poli:'gizi', hari:[1,3,5], jam:'09.00–15.00', seed:7},
+    {id:8, nama:'Analis Lab. Tim Pagi', poli:'lab', hari:[1,2,3,4,5,6], jam:'07.00–12.00', seed:8}
+  ];
+  const poliById = id => POLI.find(p => p.id === id);
+
+  /* ---------- abstract avatar (no faces) ---------- */
+  const PALS = [
+    ['#DCEBE3','#1F6F5C','#F0B43C','#15202B'],
+    ['#FBEBC6','#D9583B','#1F6F5C','#15202B'],
+    ['#E3E7F1','#3A5A8C','#F0B43C','#15202B'],
+    ['#F3E1DA','#B5523A','#DCEBE3','#15202B'],
+    ['#E6EFD9','#5B7F2E','#F0B43C','#15202B'],
+    ['#ECE8DF','#15202B','#D9583B','#1F6F5C'],
+    ['#DDEEF0','#24707A','#FBEBC6','#15202B'],
+    ['#F0E6F0','#7A4C78','#F0B43C','#15202B']
+  ];
+  const SK = [['#EFD3B6','#E2BF9C'],['#D9A77F','#C9946B'],['#B98463','#A77353']];
+  function avatar(seed){
+    const [bg, body, acc, ink] = PALS[(seed - 1) % PALS.length];
+    const variant = seed % 4;
+    const hair = [
+      `<path d="M70 58c0-20 16-32 30-32s30 12 30 32c-8-8-20-12-30-12s-22 4-30 12z" fill="${ink}"/>`,
+      `<path d="M68 66c-2-26 14-40 32-40s34 14 32 40c-4-14-14-20-32-20s-28 6-32 20z" fill="${ink}"/><circle cx="100" cy="24" r="9" fill="${ink}"/>`,
+      `<path d="M66 62c0-22 16-36 34-36s34 14 34 36v40c-8 0-10-24-10-40-6 6-14 8-24 8s-18-2-24-8c0 16-2 40-10 40z" fill="${ink}"/>`,
+      `<path d="M72 54c6-18 18-26 28-26s22 8 28 26c-10-4-18-6-28-6s-18 2-28 6z" fill="${ink}"/>`
+    ][variant];
+    const deco = [
+      `<circle class="float" cx="160" cy="40" r="14" fill="${acc}"/>`,
+      `<rect class="float" x="148" y="26" width="26" height="26" rx="6" fill="${acc}" transform="rotate(12 161 39)"/>`,
+      `<path class="float" d="M150 52l12-26 12 26z" fill="${acc}"/>`,
+      `<g class="float"><path d="M156 30v20M146 40h20" stroke="${acc}" stroke-width="7" stroke-linecap="round"/></g>`
+    ][variant];
+    return `<svg viewBox="0 0 200 160" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="160" fill="${bg}"/>
+      <circle cx="34" cy="128" r="46" fill="${body}" opacity=".12"/>
+      ${deco}
+      <path d="M40 160c4-36 30-56 60-56s56 20 60 56z" fill="${body}"/>
+      <path d="M86 104l14 22 14-22" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M78 112c-6 16 0 30 12 30" fill="none" stroke="${acc}" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="92" cy="143" r="5" fill="${acc}"/>
+      <rect x="90" y="84" width="20" height="24" rx="8" fill="${SK[seed%3][1]}"/>
+      <ellipse cx="100" cy="66" rx="27" ry="31" fill="${SK[seed%3][0]}"/>
+      ${hair}
+    </svg>`;
+  }
+
+  /* ---------- clock & queue board ---------- */
+  const now = new Date();
+  const todayDow = now.getDay();
+  function tick(){
+    const d = new Date();
+    $('#clock').textContent = String(d.getHours()).padStart(2,'0') + '.' + String(d.getMinutes()).padStart(2,'0') + ' WIB';
+  }
+  tick(); setInterval(tick, 20000);
+
+  const board = [
+    {poli:'Poli Umum', k:'A', n:14, w:'12 mnt', busy:false},
+    {poli:'Poli Gigi', k:'B', n:6, w:'25 mnt', busy:true},
+    {poli:'KIA & Imunisasi', k:'C', n:9, w:'8 mnt', busy:false}
+  ];
+  const qlist = $('#qlist');
+  function renderQ(){
+    qlist.innerHTML = board.map(b => `<div class="q-row"><span>${b.poli}</span><b>${b.k}-${String(b.n).padStart(3,'0')}</b><span class="w"><span class="chip-st ${b.busy?'busy':''}">${b.busy?'Ramai':'Lancar'}</span></span></div>`).join('');
+  }
+  renderQ();
+  let bi = 0;
+  function setFlip(str, animate){
+    const spans = $$('#flip span');
+    str.split('').forEach((ch, i) => {
+      const s = spans[i];
+      if (s.textContent === ch) return;
+      if (animate && !reduce){
+        s.classList.remove('go'); void s.offsetWidth; s.classList.add('go');
+        setTimeout(() => { s.textContent = ch; }, 270 + i * 40);
+      } else s.textContent = ch;
+    });
+  }
+  function cycle(){
+    const b = board[bi % board.length];
+    if (bi >= board.length) b.n++;
+    $('#nowPoli').textContent = b.poli;
+    const num = String(b.n).padStart(2,'0').slice(-2);
+    setFlip(b.k + num, true);
+    renderQ();
+    bi++;
+  }
+  setFlip('A14', false);
+  setInterval(cycle, 3400);
+
+  /* ---------- poli marquee ---------- */
+  const track = $('#poliTrack');
+  const items = POLI.map(p => `<div><svg><use href="#${p.ic}"/></svg>${p.nama}</div>`).join('');
+  track.innerHTML = items + items + items + items;
+
+  /* ---------- counters ---------- */
+  function countUp(el){
+    const to = +el.dataset.count; const t0 = performance.now(); const dur = reduce ? 0 : 1400;
+    (function f(t){ const p = dur ? Math.min(1,(t - t0)/dur) : 1; el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+
+  /* ---------- doctor finder ---------- */
+  const state = {poli:'semua', hari:todayDow};
+  const fPoli = $('#fPoli'), fHari = $('#fHari');
+  fPoli.innerHTML = [{id:'semua', nama:'Semua'}].concat(POLI).map(p => `<button class="chip" type="button" data-v="${p.id}" aria-pressed="${p.id==='semua'}">${p.nama}</button>`).join('');
+  const dayOrder = [1,2,3,4,5,6,0];
+  fHari.innerHTML = `<button class="chip" type="button" data-v="all" aria-pressed="false">Semua hari</button>` + dayOrder.map(d => `<button class="chip day" type="button" data-v="${d}" aria-pressed="${d===todayDow}" aria-label="${HARI[d]}${d===todayDow?' (hari ini)':''}">${HARI[d]}${d===todayDow?'<small>ini</small>':''}</button>`).join('');
+
+  const docsEl = $('#docs');
+  function docCard(d){
+    const p = poliById(d.poli);
+    const on = d.hari.includes(todayDow);
+    const sched = dayOrder.map(x => `<i class="${d.hari.includes(x)?'on':''} ${x===todayDow?'today':''}">${HARI[x].slice(0,2)}</i>`).join('');
+    return `<article class="doc" data-id="${d.id}">
+      <div class="avatar">${avatar(d.seed)}</div>
+      <h3>${d.nama}</h3>
+      <div class="spec">${p.nama}</div>
+      <div class="sched" aria-label="Hari praktik: ${d.hari.map(x=>HARI[x]).join(', ')}">${sched}</div>
+      <div class="hours">${d.jam}</div>
+      <div class="status ${on?'yes':''}"><i></i>${on?'Praktik hari ini':'Tidak praktik hari ini'}</div>
+      <button class="pick" type="button" data-pick="${d.id}">Booking dokter ini</button>
+    </article>`;
+  }
+  function renderDocs(){
+    const list = DOKTER.filter(d => (state.poli === 'semua' || d.poli === state.poli) && (state.hari === 'all' || d.hari.includes(+state.hari)));
+    const hariTxt = state.hari === 'all' ? 'semua hari' : (+state.hari === todayDow ? 'hari ini (' + HARI[todayDow] + ')' : 'hari ' + HARI[state.hari]);
+    $('#resMeta').textContent = list.length + ' dokter tersedia untuk ' + hariTxt + '.';
+    const apply = () => {
+      docsEl.innerHTML = list.length ? list.map(docCard).join('') : `<div class="empty">Tidak ada dokter di poli ini pada hari tersebut. Coba hari lain atau pilih "Semua hari".</div>`;
+      if (!reduce) $$('.doc', docsEl).forEach((c, i) => { c.classList.add('out'); c.style.transitionDelay = (i * 45) + 'ms'; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('out'))); setTimeout(() => c.style.transitionDelay = '', 900); });
+    };
+    const cur = $$('.doc', docsEl);
+    if (cur.length && !reduce){ cur.forEach(c => c.classList.add('out')); setTimeout(apply, 220); } else apply();
+  }
+  function pressGroup(group, btn){ $$('button', group).forEach(b => b.setAttribute('aria-pressed', b === btn)); }
+  fPoli.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pressGroup(fPoli, b); state.poli = b.dataset.v; renderDocs(); });
+  fHari.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pressGroup(fHari, b); state.hari = b.dataset.v === 'all' ? 'all' : +b.dataset.v; renderDocs(); });
+  renderDocs();
+  docsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-pick]'); if (!b) return;
+    const d = DOKTER.find(x => x.id === +b.dataset.pick);
+    bk.poli = d.poli; bk.dokter = d.id; bk.tgl = null; bk.jam = null;
+    go(2, true);
+    document.getElementById('booking').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  });
+
+  /* ---------- booking flow ---------- */
+  const bk = {poli:null, dokter:null, tgl:null, jam:null, bayar:'BPJS'};
+  let step = 0;
+  const panes = $$('.pane'), lis = $$('#stepper li');
+  const bNext = $('#bNext'), bBack = $('#bBack');
+  const optPoli = $('#optPoli'), optDok = $('#optDok'), optDays = $('#optDays'), optSlots = $('#optSlots');
+
+  optPoli.innerHTML = POLI.map(p => `<button class="opt" type="button" role="radio" aria-checked="false" data-v="${p.id}"><span class="ic"><svg><use href="#${p.ic}"/></svg></span><b>${p.nama}</b><span>${p.ket}</span></button>`).join('');
+  optPoli.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; if (bk.poli !== b.dataset.v){ bk.dokter = null; bk.tgl = null; bk.jam = null; } bk.poli = b.dataset.v; sync(); });
+
+  function renderDok(){
+    const list = DOKTER.filter(d => d.poli === bk.poli);
+    $('#hintDok').textContent = list.length + ' tenaga kesehatan di ' + poliById(bk.poli).nama + '.';
+    optDok.innerHTML = list.map(d => `<button class="opt d" type="button" role="radio" aria-checked="${bk.dokter===d.id}" data-v="${d.id}"><span class="mini">${avatar(d.seed)}</span><span><b>${d.nama}</b><span>${d.hari.map(x=>HARI[x]).join(' · ')} · ${d.jam}</span></span></button>`).join('');
+  }
+  optDok.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; if (bk.dokter !== +b.dataset.v){ bk.tgl = null; bk.jam = null; } bk.dokter = +b.dataset.v; sync(); });
+
+  const next7 = Array.from({length:7}, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); return d; });
+  function hash(s){ let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function slotsFor(doc, date){
+    const [a, b] = doc.jam.split('–').map(t => +t.split('.')[0]);
+    const out = [];
+    for (let h = a; h < b; h++){ for (const m of [0, 30]){ const label = String(h).padStart(2,'0') + '.' + (m ? '30' : '00'); const full = hash(doc.id + date.toDateString() + label) % 4 === 0; out.push({label, full}); } }
+    return out.slice(0, 12);
+  }
+  function renderDays(){
+    const doc = DOKTER.find(d => d.id === bk.dokter);
+    $('#hintJadwal').textContent = doc.nama + ' berpraktik ' + doc.hari.map(x => HARI[x]).join(', ') + '. Tanggal yang redup berarti tidak praktik atau sudah penuh.';
+    optDays.innerHTML = next7.map((d, i) => { const ok = doc.hari.includes(d.getDay()) && freeSlots(doc, i).length > 0; return `<button class="dayb" type="button" data-i="${i}" ${ok?'':'disabled'} aria-pressed="${bk.tgl===i}"><small>${i===0?'Hari ini':HARI[d.getDay()]}</small><b>${d.getDate()}</b><small>${BULAN[d.getMonth()]}</small></button>`; }).join('');
+    renderSlots();
+  }
+  function slotPast(i, label){ const [h, m] = label.split('.').map(Number); return i === 0 && (h + m/60) <= now.getHours() + now.getMinutes()/60; }
+  function freeSlots(doc, i){ return slotsFor(doc, next7[i]).filter(s => !s.full && !slotPast(i, s.label)); }
+  function renderSlots(){
+    if (bk.tgl === null){ optSlots.innerHTML = ''; return; }
+    const doc = DOKTER.find(d => d.id === bk.dokter);
+    const nowH = now.getHours() + now.getMinutes()/60;
+    optSlots.innerHTML = slotsFor(doc, next7[bk.tgl]).map(s => { const [h, m] = s.label.split('.').map(Number); const past = bk.tgl === 0 && (h + m/60) <= nowH; const dis = s.full || past; return `<button class="slot" type="button" ${dis?'disabled':''} aria-pressed="${bk.jam===s.label}" aria-label="Jam ${s.label}${s.full?' penuh':past?' sudah lewat':''}">${s.label}</button>`; }).join('');
+  }
+  optDays.addEventListener('click', e => { const b = e.target.closest('.dayb'); if (!b || b.disabled) return; bk.tgl = +b.dataset.i; bk.jam = null; sync(); });
+  optSlots.addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b || b.disabled) return; bk.jam = b.textContent; sync(); });
+
+  const segBayar = $('#segBayar');
+  segBayar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pressGroup(segBayar, b); bk.bayar = b.dataset.v; $('#fBpjsWrap').classList.toggle('show', bk.bayar === 'BPJS'); sync(); });
+  ['fNama','fHp','fBpjs'].forEach(id => $('#' + id).addEventListener('input', () => { $('#' + id).closest('.field').classList.remove('err'); sync(); }));
+
+  function validForm(show){
+    const nama = $('#fNama').value.trim(), hp = $('#fHp').value.replace(/\D/g,''), kartu = $('#fBpjs').value.trim();
+    const errs = {fNama: nama.length < 3, fHp: !/^08\d{8,11}$/.test(hp), fBpjs: bk.bayar === 'BPJS' && !/^\d{13}$/.test(kartu)};
+    if (show) Object.keys(errs).forEach(k => $('#' + k).closest('.field').classList.toggle('err', errs[k]));
+    return !Object.values(errs).some(Boolean);
+  }
+  function canNext(){
+    return [!!bk.poli, !!bk.dokter, bk.tgl !== null && !!bk.jam, true][step];
+  }
+  function sync(){
+    $$('.opt', optPoli).forEach(b => b.setAttribute('aria-checked', b.dataset.v === bk.poli));
+    if (step === 1) renderDok();
+    if (step === 2) renderDays();
+    const doc = DOKTER.find(d => d.id === bk.dokter);
+    const sums = {
+      poli: bk.poli ? poliById(bk.poli).nama : 'Belum dipilih',
+      dokter: doc ? doc.nama : 'Belum dipilih',
+      jadwal: bk.tgl !== null && bk.jam ? HARI[next7[bk.tgl].getDay()] + ' ' + next7[bk.tgl].getDate() + ' ' + BULAN[next7[bk.tgl].getMonth()] + ', ' + bk.jam : 'Belum dipilih',
+      data: $('#fNama').value.trim() || 'Belum diisi'
+    };
+    Object.keys(sums).forEach(k => $('[data-sum="' + k + '"]').textContent = sums[k]);
+    lis.forEach((li, i) => { li.classList.toggle('cur', i === step); li.classList.toggle('done', i < step); });
+    bNext.disabled = !canNext();
+    bBack.style.visibility = step === 0 || step === 4 ? 'hidden' : 'visible';
+    $('#sumMini').textContent = step < 4 ? 'Langkah ' + (step + 1) + ' dari 5' : '';
+    bNext.innerHTML = (step === 3 ? 'Konfirmasi &amp; ambil nomor' : 'Lanjut') + '<svg><use href="#i-arrow"/></svg>';
+    $('#panelFoot').style.display = step === 4 ? 'none' : 'flex';
+  }
+  function go(n, fromFinder){
+    const back = n < step;
+    step = n;
+    panes.forEach((p, i) => { p.classList.remove('show','back'); if (i === n){ p.classList.add('show'); if (back) p.classList.add('back'); } });
+    if (n === 4) renderTicket();
+    sync();
+    if (!fromFinder){ const t = $('.pane.show h3, .pane.show .ticket'); if (t){ t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); } }
+  }
+  bNext.addEventListener('click', () => {
+    if (step === 3){ if (!validForm(true)) return; }
+    if (canNext()) go(step + 1);
+  });
+  bBack.addEventListener('click', () => { if (step > 0) go(step - 1); });
+
+  let counter = 26;
+  function renderTicket(){
+    const doc = DOKTER.find(d => d.id === bk.dokter), p = poliById(bk.poli), d = next7[bk.tgl];
+    counter += 1 + (hash(bk.jam) % 3);
+    const final = p.kode + '-' + String(counter).padStart(3,'0');
+    const bars = Array.from({length:48}, (_, i) => { const w = 1 + hash(final + i) % 3; return w; });
+    let x = 0; const rects = bars.map((w, i) => { const r = i % 2 ? '' : `<rect x="${x}" y="0" width="${w}" height="40" fill="#15202B"/>`; x += w + 1; return r; }).join('');
+    $('#ticketWrap').innerHTML = `
+      <div class="ticket" tabindex="-1" aria-label="Nomor antrean ${final}">
+        <div class="t-head"><span>KLINIK PRATAMA KENARI</span><span>${bk.bayar}</span></div>
+        <div class="t-num" id="tNum">${p.kode}-000</div>
+        <div class="t-sub">Nomor antrean ${p.nama}</div>
+        <div class="t-cut"></div>
+        <div class="t-grid">
+          <div><small>Pasien</small><b>${escapeHtml($('#fNama').value.trim())}</b></div>
+          <div><small>Dokter</small><b>${doc.nama}</b></div>
+          <div><small>Tanggal</small><b>${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}</b></div>
+          <div><small>Jam</small><b>${bk.jam} WIB</b></div>
+        </div>
+        <svg class="bars" viewBox="0 0 ${x} 40" preserveAspectRatio="none" aria-hidden="true">${rects}</svg>
+      </div>
+      <div class="after pane-in">
+        <h3>Nomor Anda sudah <em>dicetak.</em></h3>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span>Datang 15 menit sebelum ${bk.jam}, tunjukkan nomor ini di meja pendaftaran.</span></li>
+          <li><svg><use href="#i-check"/></svg><span>${bk.bayar === 'BPJS' ? 'Bawa KTP dan pastikan kartu JKN aktif.' : 'Pembayaran di kasir setelah pemeriksaan, tunai atau QRIS.'}</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Pengingat dikirim ke WhatsApp ${escapeHtml($('#fHp').value.trim())} satu jam sebelumnya (simulasi).</span></li>
+        </ul>
+        <div class="row"><button class="btn btn-pri" type="button" id="bAgain">Booking pasien lain<svg><use href="#i-arrow"/></svg></button></div>
+      </div>`;
+    const el = $('#tNum'); const t0 = performance.now(); const dur = reduce ? 0 : 1100;
+    (function f(t){ const pr = dur ? Math.min(1, (t - t0)/dur) : 1; const v = Math.round(counter * (1 - Math.pow(1 - pr, 4))); el.textContent = p.kode + '-' + String(v).padStart(3,'0'); if (pr < 1) requestAnimationFrame(f); })(t0);
+    $('#bAgain').addEventListener('click', () => {
+      Object.assign(bk, {poli:null, dokter:null, tgl:null, jam:null});
+      ['fNama','fHp','fBpjs','fKeluhan'].forEach(id => $('#' + id).value = '');
+      go(0);
+    });
+  }
+  function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  sync();
+
+  /* ---------- BPJS switch ---------- */
+  const sw = $('.switch');
+  sw.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pressGroup(sw, b); $$('.bpjs-pane').forEach(p => p.classList.toggle('show', p.dataset.bp === b.dataset.b)); });
+
+  /* ---------- articles ---------- */
+  const ART = [
+    {tag:'Anak', t:'Demam pada anak: kapan cukup di rumah, kapan ke dokter', m:5, c:['#FBEBC6','#D9583B','#F0B43C']},
+    {tag:'Metabolik', t:'Membaca angka gula darah puasa tanpa panik', m:4, c:['#DCEBE3','#1F6F5C','#F0B43C']},
+    {tag:'Gigi', t:'Sakit gigi tengah malam: pertolongan pertama yang aman', m:3, c:['#E3E7F1','#3A5A8C','#F0B43C']},
+    {tag:'Lansia', t:'Tekanan darah tinggi dan kebiasaan kecil yang menurunkannya', m:6, c:['#F3E1DA','#B5523A','#1F6F5C']},
+    {tag:'Kehamilan', t:'Piring makan ibu hamil trimester pertama', m:4, c:['#E6EFD9','#5B7F2E','#D9583B']},
+    {tag:'Imunisasi', t:'Jadwal imunisasi dasar bayi, dirangkum satu halaman', m:5, c:['#DDEEF0','#24707A','#F0B43C']}
+  ];
+  function cover(i, c){
+    const shapes = [
+      `<circle cx="210" cy="120" r="70" fill="${c[1]}"/><path d="M210 50v-26M210 216v-26M140 120h-26M306 120h-26M160 70l-18-18M278 188l-18-18M260 70l18-18M142 188l18-18" stroke="${c[2]}" stroke-width="8" stroke-linecap="round"/>`,
+      `<path d="M60 170 L120 120 L170 150 L230 70 L290 110 L360 60" fill="none" stroke="${c[1]}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="230" cy="70" r="16" fill="${c[2]}"/>`,
+      `<path d="M150 60c-40 0-46 40-38 70 8 26 10 70 28 70 20 0 16-50 70-50s50 50 70 50c18 0 20-44 28-70 8-30 2-70-38-70-24 0-36 12-60 12s-36-12-60-12z" fill="${c[1]}"/><circle cx="320" cy="50" r="14" fill="${c[2]}"/>`,
+      `<rect x="110" y="60" width="200" height="130" rx="20" fill="${c[1]}"/><path d="M140 125h30l14-30 22 60 16-30h38" fill="none" stroke="${c[0]}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<circle cx="210" cy="125" r="80" fill="${c[1]}"/><circle cx="210" cy="125" r="56" fill="${c[0]}"/><path d="M180 110c10-20 50-20 60 0M175 150c20 14 50 14 70 0" stroke="${c[2]}" stroke-width="9" stroke-linecap="round" fill="none"/>`,
+      `<g fill="${c[1]}"><rect x="90" y="70" width="44" height="44" rx="12"/><rect x="150" y="70" width="44" height="44" rx="12"/><rect x="210" y="70" width="44" height="44" rx="12" fill="${c[2]}"/><rect x="270" y="70" width="44" height="44" rx="12"/><rect x="90" y="130" width="44" height="44" rx="12"/><rect x="150" y="130" width="44" height="44" rx="12" fill="${c[2]}"/><rect x="210" y="130" width="44" height="44" rx="12"/><rect x="270" y="130" width="44" height="44" rx="12" opacity=".35"/></g>`
+    ];
+    return `<svg viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="420" height="240" fill="${c[0]}"/>${shapes[i]}</svg>`;
+  }
+  const strip = $('#strip');
+  strip.innerHTML = ART.map((a, i) => `<a class="art" href="#artikel" draggable="false"><div class="cv">${cover(i, a.c)}</div><span class="tag">${a.tag}</span><h3>${a.t}</h3><p>${a.m} menit baca · ditinjau tim dokter Kenari</p></a>`).join('');
+  const stepW = () => (strip.querySelector('.art').offsetWidth + 20);
+  $('#aNext').addEventListener('click', () => strip.scrollBy({left: stepW(), behavior: reduce ? 'auto' : 'smooth'}));
+  $('#aPrev').addEventListener('click', () => strip.scrollBy({left: -stepW(), behavior: reduce ? 'auto' : 'smooth'}));
+  let dragging = false, sx = 0, sl = 0, moved = 0;
+  strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dragging = true; moved = 0; sx = e.clientX; sl = strip.scrollLeft; strip.classList.add('drag'); });
+  window.addEventListener('pointermove', e => { if (!dragging) return; moved = Math.abs(e.clientX - sx); strip.scrollLeft = sl - (e.clientX - sx); });
+  window.addEventListener('pointerup', () => { dragging = false; strip.classList.remove('drag'); });
+  strip.addEventListener('click', e => { if (moved > 6){ e.preventDefault(); moved = 0; } });
+
+  /* ---------- nav + reveal ---------- */
+  const nav = $('#nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive:true});
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  $$('.rv').forEach(el => io.observe(el));
+
+  requestAnimationFrame(() => { document.body.classList.add('loaded'); setTimeout(() => $$('[data-count]').forEach(countUp), 500); });
+})();
+</script>
+</body>
+</html>

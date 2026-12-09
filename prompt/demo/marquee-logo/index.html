@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee Logo — Demo Prompt Zul Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0C0E; --surface:#14161A; --line:#25282E; --text:#F1EFEA; --dim:#8A8D93;
+    --acc:#FF7A1A; --acc2:#3FD0B5; --fade:12%;
+    --display:"Syne",system-ui,sans-serif; --sans:"Manrope",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;color:inherit;text-decoration:none}
+  .hdr-act{display:flex;gap:10px;align-items:center}
+  .btn{font:600 14px/1 var(--sans);border-radius:99px;padding:12px 18px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+  .btn:hover{border-color:var(--dim)}
+  .btn.solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .btn[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+
+  .hero{padding-top:56px;padding-bottom:44px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+  .kicker{font-size:13px;color:var(--dim);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:24px;height:1px;background:var(--acc)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.04em;max-width:1000px}
+  h1 span{color:var(--acc)}
+  .lede{color:var(--dim);font-size:18px;line-height:1.6;max-width:480px;margin-top:26px}
+  .meter{border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:220px;background:var(--surface)}
+  .meter small{font-size:12px;color:var(--dim);display:block}
+  .meter b{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .meter em{font-style:normal;color:var(--dim);font-size:13px;margin-left:4px}
+  .bar{height:3px;background:var(--line);border-radius:3px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:3px}
+
+  .vlabel{display:flex;align-items:baseline;gap:16px;padding-top:26px;padding-bottom:22px;border-top:1px solid var(--line)}
+  .vlabel b{font-size:13px;color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+  .vlabel h2{font-family:var(--display);font-size:clamp(24px,2.8vw,34px);font-weight:700;letter-spacing:-.02em}
+  .vlabel p{margin-left:auto;color:var(--dim);font-size:14.5px;max-width:380px;text-align:right}
+
+  /* marquee */
+  .mq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+  .track{display:flex;width:max-content;will-change:transform}
+  .set{display:flex;align-items:center;flex-shrink:0}
+
+  .logos .set{gap:0}
+  .lg{display:flex;align-items:center;gap:12px;padding:0 44px;height:96px;color:var(--dim);transition:color .4s;white-space:nowrap}
+  .lg svg{width:34px;height:34px;flex-shrink:0}
+  .lg span{font-size:24px}
+  .mq:hover .lg{color:var(--text)}
+  .logos-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .logos-wrap .mq + .mq{border-top:1px solid var(--line)}
+  .f-syne{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+  .f-wide{font-family:var(--sans);font-weight:700;letter-spacing:.22em;font-size:17px!important}
+  .f-serif{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:27px!important}
+  .f-mono{font-family:ui-monospace,Consolas,monospace;font-size:20px!important;letter-spacing:-.02em}
+  .f-light{font-family:var(--sans);font-weight:400;letter-spacing:-.01em}
+  .f-bold{font-family:var(--sans);font-weight:800;letter-spacing:-.04em}
+
+  .giant .word{font-family:var(--display);font-weight:800;font-size:clamp(64px,11.6vw,168px);line-height:1.02;letter-spacing:-.04em;padding:0 .18em;white-space:nowrap}
+  .giant .word.out{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+  .giant .star{width:clamp(34px,4.6vw,64px);height:auto;flex-shrink:0;color:var(--acc)}
+  .giant .track{transform-origin:center}
+  .giant-wrap{padding:12px 0 24px}
+  .giant .set{gap:0}
+  .mq.giant:hover .word.out{-webkit-text-stroke-color:var(--acc)}
+
+  .quotes .set{gap:16px;padding-right:16px}
+  .q{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:12px 24px 12px 12px;white-space:nowrap}
+  .q i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:700;color:var(--bg);flex-shrink:0}
+  .q p{font-size:16px;font-weight:500}
+  .q small{display:block;color:var(--dim);font-size:12.5px;margin-top:3px;font-weight:400}
+  .quotes-wrap{padding:6px 0 0}
+
+  .cta{padding-top:120px;padding-bottom:40px}
+  .cta h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,84px);letter-spacing:-.04em;line-height:1}
+  .cta p{color:var(--dim);margin-top:16px;font-size:17px}
+  .cta .btn{margin-top:28px}
+  footer .wrap{margin-top:80px;padding-top:24px;padding-bottom:96px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .zl-ribbon{position:fixed;right:14px;bottom:14px;z-index:50;font:600 12px/1 var(--sans);color:var(--text);background:rgba(20,22,26,.92);border:1px solid var(--line);padding:9px 13px;border-radius:999px;text-decoration:none;backdrop-filter:blur(8px)}
+  .zl-ribbon:hover{border-color:var(--acc)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .vlabel{flex-wrap:wrap}
+    .vlabel p{margin-left:0;text-align:left;flex-basis:100%}
+  }
+  @media (max-width:640px){
+    :root{--fade:6%}
+    .wrap{padding-left:20px;padding-right:20px}
+    .hdr-act .btn.solid{display:none}
+    .hero{padding-top:48px;padding-bottom:40px}
+    h1{font-size:44px}
+    .lede{font-size:16.5px}
+    .lg{padding:0 28px;height:72px;gap:9px}
+    .lg svg{width:24px;height:24px}
+    .lg span{font-size:17px}
+    .f-wide{font-size:12px!important}.f-serif{font-size:19px!important}.f-mono{font-size:14px!important}
+    .giant .word{font-size:64px}
+    .q{padding:10px 18px 10px 10px}.q i{width:36px;height:36px}.q p{font-size:14px}
+    .zl-ribbon{font-size:10.5px;right:10px;bottom:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .mq{overflow-x:auto;scrollbar-width:thin}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" aria-hidden="true"><path d="M1 7c4-5 8-5 12 0s8 5 12 0" stroke="#FF7A1A" stroke-width="2.6" stroke-linecap="round"/><path d="M5 15c4-5 8-5 12 0s8 5 12 0" stroke="#F1EFEA" stroke-width="2.6" stroke-linecap="round"/></svg>arus</a>
+  <div class="hdr-act">
+    <button class="btn" id="pause" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1" fill="currentColor"/><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor"/></svg><span>Jeda gerak</span></button>
+    <a class="btn solid" href="#mulai">Mulai bicara</a>
+  </div>
+</div></header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="kicker">Komponen · Marquee tanpa ujung</div>
+      <h1>Dipercaya mereka yang bergerak <span>cepat.</span></h1>
+      <p class="lede">Lebih dari 40 tim membangun bersama kami sejak 2019. Gulir halaman — barisan di bawah ikut berlari, dan berbalik arah saat kamu naik.</p>
+    </div>
+    <div class="meter" aria-live="off">
+      <small>Kecepatan gulir</small>
+      <b id="spd">0</b><em>px/dtk</em>
+      <div class="bar"><i id="spdbar"></i></div>
+    </div>
+  </section>
+
+  <div class="wrap vlabel"><b>01</b><h2>Baris Logo</h2><p>Dua baris berlawanan arah. Hover untuk berhenti halus.</p></div>
+  <section class="logos-wrap">
+    <div class="mq logos" data-speed="48" data-dir="-1" aria-label="Logo klien, baris pertama"><div class="track"><div class="set" data-logos="0,1,2,3,4"></div></div></div>
+    <div class="mq logos" data-speed="40" data-dir="1" aria-label="Logo klien, baris kedua"><div class="track"><div class="set" data-logos="5,6,7,8,9"></div></div></div>
+  </section>
+
+  <div class="wrap vlabel" style="margin-top:96px"><b>02</b><h2>Teks Raksasa</h2><p>Kata layanan berukuran besar; miring mengikuti kecepatan gulir, maksimum 8°.</p></div>
+  <section class="giant-wrap">
+    <div class="mq giant" data-speed="70" data-dir="-1" data-skew aria-label="Layanan: Strategi, Desain, Kode">
+      <div class="track"><div class="set">
+        <span class="word">Strategi</span><svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0c1.6 11.2 8.8 18.4 20 20-11.2 1.6-18.4 8.8-20 20C18.4 28.8 11.2 21.6 0 20 11.2 18.4 18.4 11.2 20 0z"/></svg>
+        <span class="word out">Desain</span><svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0c1.6 11.2 8.8 18.4 20 20-11.2 1.6-18.4 8.8-20 20C18.4 28.8 11.2 21.6 0 20 11.2 18.4 18.4 11.2 20 0z"/></svg>
+        <span class="word">Kode</span><svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0c1.6 11.2 8.8 18.4 20 20-11.2 1.6-18.4 8.8-20 20C18.4 28.8 11.2 21.6 0 20 11.2 18.4 18.4 11.2 20 0z"/></svg>
+      </div></div>
+    </div>
+    <div class="mq giant" data-speed="56" data-dir="1" data-skew aria-label="Layanan: Gerak, Riset, Produk">
+      <div class="track"><div class="set">
+        <span class="word out">Gerak</span><svg class="star" viewBox="0 0 40 40" aria-hidden="true" style="color:var(--acc2)"><path fill="currentColor" d="M20 0c1.6 11.2 8.8 18.4 20 20-11.2 1.6-18.4 8.8-20 20C18.4 28.8 11.2 21.6 0 20 11.2 18.4 18.4 11.2 20 0z"/></svg>
+        <span class="word">Riset</span><svg class="star" viewBox="0 0 40 40" aria-hidden="true" style="color:var(--acc2)"><path fill="currentColor" d="M20 0c1.6 11.2 8.8 18.4 20 20-11.2 1.6-18.4 8.8-20 20C18.4 28.8 11.2 21.6 0 20 11.2 18.4 18.4 11.2 20 0z"/></svg>
+        <span class="word out">Produk</span><svg class="star" viewBox="0 0 40 40" aria-hidden="true" style="color:var(--acc2)"><path fill="currentColor" d="M20 0c1.6 11.2 8.8 18.4 20 20-11.2 1.6-18.4 8.8-20 20C18.4 28.8 11.2 21.6 0 20 11.2 18.4 18.4 11.2 20 0z"/></svg>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="wrap vlabel" style="margin-top:72px"><b>03</b><h2>Pita Testimoni</h2><p>Kutipan pendek dalam kapsul — bukti sosial yang tidak memakan tempat.</p></div>
+  <section class="quotes-wrap">
+    <div class="mq quotes" data-speed="34" data-dir="-1" aria-label="Testimoni klien">
+      <div class="track"><div class="set">
+        <div class="q"><i style="background:#FF7A1A">DS</i><p>“Rilis dua minggu lebih cepat dari rencana.”<small>Dewi Saragih · Kepala Produk, Pelita Data</small></p></div>
+        <div class="q"><i style="background:#3FD0B5">RH</i><p>“Mereka bertanya hal yang kami lupa tanyakan.”<small>Rizal Hutapea · Pendiri, Ombak Biru</small></p></div>
+        <div class="q"><i style="background:#F1EFEA">AN</i><p>“Desainnya tenang, angkanya tidak.”<small>Ayu Nasution · CMO, Arunika</small></p></div>
+        <div class="q"><i style="background:#E8C14A">BL</i><p>“Satu-satunya vendor yang dokumentasinya kami baca.”<small>Bima Lubis · CTO, Rimba Kode</small></p></div>
+        <div class="q"><i style="background:#9FB3FF">SM</i><p>“Konversi naik 38% setelah halaman baru.”<small>Sari Marpaung · Growth, Tenun Labs</small></p></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="wrap cta" id="mulai">
+    <h2>Giliran tim kamu.</h2>
+    <p>Ceritakan apa yang sedang kamu bangun — balasan kami datang dalam satu hari kerja.</p>
+    <a class="btn solid" href="#mulai">Mulai bicara <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>arus — agensi produk digital (fiktif). Semua logo di halaman ini rekaan.</span><span>Vanilla JS · satu loop rAF</span></div></footer>
+<a class="zl-ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  // ---------- fictional brand marks (inline SVG) ----------
+  const LOGOS = [
+    {n:'Arunika', f:'f-syne', s:'<circle cx="17" cy="22" r="9" fill="currentColor"/><path d="M17 4v5M5 10l3.5 3.5M29 10l-3.5 3.5M2 22h5M27 22h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="2" y="24" width="30" height="8" style="fill:var(--bg)"/>'},
+    {n:'KALDERA', f:'f-wide', s:'<path d="M3 30 17 5l14 25z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 30l6-9 6 9" fill="currentColor"/>'},
+    {n:'Batu Api', f:'f-serif', s:'<path d="M17 2 31 10v14L17 32 3 24V10z" fill="currentColor"/><path d="M17 9c4 5 6 8 3 13-1-3-3-3-4-6-2 3-4 4-3 8-3-3-2-8 4-15z" style="fill:var(--bg)"/>'},
+    {n:'rimba/kode', f:'f-mono', s:'<path d="M10 7 3 17l7 10M24 7l7 10-7 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 26V12m0 0c0-4 3-6 6-6 0 4-3 6-6 6zm0 4c0-3-2-5-5-5 0 3 2 5 5 5z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>'},
+    {n:'senandika', f:'f-light', s:'<circle cx="17" cy="17" r="4" fill="currentColor"/><circle cx="17" cy="17" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 2.5a14.5 14.5 0 0 1 0 29" fill="none" stroke="currentColor" stroke-width="2"/>'},
+    {n:'Pelita Data', f:'f-bold', s:'<rect x="3" y="18" width="6" height="13" rx="1.5" fill="currentColor"/><rect x="14" y="10" width="6" height="21" rx="1.5" fill="currentColor"/><rect x="25" y="3" width="6" height="28" rx="1.5" fill="currentColor"/>'},
+    {n:'Ombak Biru', f:'f-syne', s:'<path d="M2 13c5-6 10-6 15 0s10 6 15 0M2 23c5-6 10-6 15 0s10 6 15 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>'},
+    {n:'Tenun Labs', f:'f-light', s:'<path d="M17 2 32 17 17 32 2 17z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.5 9.5l15 15M24.5 9.5l-15 15M17 2v30M2 17h30" stroke="currentColor" stroke-width="1.4"/>'},
+    {n:'gerimis', f:'f-bold', s:'<path d="M9 4c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11zM24 12c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z" fill="currentColor"/>'},
+    {n:'Nusa Kirana', f:'f-serif', s:'<path d="M17 2l3.2 9.8L30 15l-9.8 3.2L17 28l-3.2-9.8L4 15l9.8-3.2z" fill="currentColor"/><path d="M3 31c5-3 9-3 14 0s9 3 14 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'}
+  ];
+  document.querySelectorAll('[data-logos]').forEach(set => {
+    set.innerHTML = set.dataset.logos.split(',').map(i => {
+      const l = LOGOS[+i];
+      return `<div class="lg"><svg viewBox="0 0 34 34" aria-hidden="true">${l.s}</svg><span class="${l.f}">${l.n}</span></div>`;
+    }).join('');
+  });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { document.getElementById('pause').hidden = true; return; }
+
+  // ---------- rows ----------
+  const rows = [...document.querySelectorAll('.mq')].map(el => {
+    const track = el.querySelector('.track'), set = track.querySelector('.set');
+    return {el, track, set, base:+el.dataset.speed, dir:+el.dataset.dir, skew:el.hasAttribute('data-skew'),
+            x:0, w:1, hoverF:1, hover:false};
+  });
+  const layout = () => rows.forEach(r => {
+    r.track.querySelectorAll('.clone').forEach(c => c.remove());
+    r.w = r.set.getBoundingClientRect().width || 1;
+    const need = Math.ceil((r.el.clientWidth * 2) / r.w) + 1;
+    for (let i = 0; i < need; i++) {
+      const c = r.set.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden', 'true');
+      r.track.appendChild(c);
+    }
+  });
+  rows.forEach(r => {
+    r.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') r.hover = true; });
+    r.el.addEventListener('pointerleave', () => r.hover = false);
+  });
+  layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+
+  // ---------- scroll velocity ----------
+  const spd = document.getElementById('spd'), bar = document.getElementById('spdbar');
+  let lastY = scrollY, sv = 0, dirF = 1, last = performance.now(), paused = false, pauseF = 1, shown = -1;
+  const pauseBtn = document.getElementById('pause');
+  pauseBtn.addEventListener('click', () => {
+    paused = !paused; pauseBtn.setAttribute('aria-pressed', paused);
+    pauseBtn.querySelector('span').textContent = paused ? 'Lanjutkan gerak' : 'Jeda gerak';
+  });
+
+  const loop = now => {
+    const dt = Math.min(64, now - last) / 1000; last = now;
+    const y = scrollY, v = dt > 0 ? (y - lastY) / dt : 0; lastY = y;
+    sv += (v - sv) * 0.1;
+    if (Math.abs(sv) < .5) sv = 0;
+    const boost = 1 + Math.min(Math.abs(sv) / 300, 5);
+    dirF += ((sv < -20 ? -1 : 1) - dirF) * 0.08;
+    pauseF += ((paused ? 0 : 1) - pauseF) * 0.08;
+    const skew = Math.max(-8, Math.min(8, sv / 120));
+    for (const r of rows) {
+      r.hoverF += ((r.hover ? 0 : 1) - r.hoverF) * 0.08;
+      r.x += r.base * r.dir * dirF * boost * r.hoverF * pauseF * dt;
+      const p = ((r.x % r.w) + r.w) % r.w;
+      r.track.style.transform = `translate3d(${(-p).toFixed(2)}px,0,0)` + (r.skew ? ` skewX(${(-skew * r.dir).toFixed(2)}deg)` : '');
+    }
+    const a = Math.round(Math.abs(sv));
+    if (a !== shown) { shown = a; spd.textContent = a; bar.style.width = Math.min(100, a / 15) + '%'; }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

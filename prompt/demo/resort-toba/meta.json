@@ -1,0 +1,11 @@
+{
+  "slug": "resort-toba",
+  "judul": "Sopo Tao Resort",
+  "tipe": "landing",
+  "industri": "Wisata & Hospitality",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Landing resort tepi danau: lanskap SVG berlapis parallax dan langit fajar ke senja mengikuti guliran.",
+  "efek": ["parallax SVG berlapis", "langit fajar→senja saat gulir", "kabut melayang", "formulir reservasi tervalidasi"],
+  "baru": true
+}

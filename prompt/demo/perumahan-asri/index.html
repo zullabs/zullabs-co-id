@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Griya Asri Kenanga — Demo Prompt Zul Labs</title>
+<meta name="description" content="Griya Asri Kenanga: 50 kavling rumah tapak di tepi taman. Lihat siteplan interaktif, bandingkan tipe rumah, dan hitung simulasi KPR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4EF; --card:#FFFFFF; --ink:#1E2A22; --mut:#5E675F; --forest:#2F5D46; --leaf:#7FAF6B;
+  --clay:#C46A3C; --sand:#E9DFCF; --amber:#E2A93B; --sold:#B9B4AA; --line:rgba(30,42,34,.12);
+  --serif:"DM Serif Display", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit}
+svg{display:block}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.08;letter-spacing:-.005em}
+h2{font-size:clamp(32px,4.4vw,54px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:700;font-size:13.5px;color:var(--forest)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--clay);transform:rotate(45deg)}
+.sub{color:var(--mut);max-width:560px;margin:16px 0 0}
+section{padding:clamp(64px,9vw,112px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:12px;border:0;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .15s,border-color .2s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px}
+.btn-dark{background:var(--forest);color:#fff}
+.btn-dark:hover{background:#244a37}
+.btn-line{background:transparent;border:1.5px solid rgba(30,42,34,.3)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-clay{background:var(--clay);color:#fff}
+.btn-clay:hover{background:#ad5a30}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(246,244,239,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.sc{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.1}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut);letter-spacing:0}
+.brand svg{width:36px;height:36px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
+.nav .sm{display:none}
+
+/* hero */
+.hero{padding:clamp(34px,5vw,64px) 0 0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px)}
+.hero h1 em{font-style:italic;color:var(--forest)}
+.hero .sub{font-size:18px}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.illu{border-radius:22px;background:linear-gradient(180deg,#EFE7D8,#E9DFCF);overflow:hidden;aspect-ratio:560/430;position:relative}
+.illu svg{width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:20px 22px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,36px);line-height:1.1}
+.facts span{font-size:14px;color:var(--mut)}
+
+/* siteplan */
+.sp-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px;border:1.5px solid}
+.legend .t{background:#D8E8CC;border-color:var(--forest)}
+.legend .d{background:radial-gradient(circle,#C98F1F 1.2px,transparent 1.6px) 0 0/6px 6px,#F6E2B4;border-color:#B07A16}
+.legend .j{background:repeating-linear-gradient(45deg,#B9B4AA 0 2px,#E6E2DA 2px 5px);border-color:#A7A196}
+.legend em{font-style:normal;color:var(--mut);font-weight:500}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:#F0EDE6}
+.seg button{min-height:36px;padding:0 13px;border:0;border-radius:8px;background:transparent;font-weight:700;font-size:14px;cursor:pointer;color:var(--mut);transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(30,42,34,.18)}
+.toggle{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;cursor:pointer;padding-left:6px}
+.toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle .sw{width:40px;height:24px;border-radius:20px;background:#D6D1C6;position:relative;transition:background .2s}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.toggle input:checked+.sw{background:var(--forest)}
+.toggle input:checked+.sw::after{transform:translateX(16px)}
+.toggle input:focus-visible+.sw{outline:3px solid var(--clay);outline-offset:2px}
+.hint{display:none;font-size:13px;color:var(--mut);padding:10px 18px 0;align-items:center;gap:6px}
+.mapscroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.mapin{position:relative;padding:8px}
+.map{width:100%;height:auto}
+.map .road{fill:#E4DFD5}
+.map .roadline{stroke:#fff;stroke-width:2;stroke-dasharray:10 10;fill:none}
+.map .rlabel{font:600 11px var(--sans);fill:#8B8578;letter-spacing:.06em}
+.map .blabel{font:800 13px var(--sans);fill:var(--forest)}
+.lot{stroke-width:1.2;transition:fill .2s,stroke-width .15s}
+.st-t .lot{fill:#D8E8CC;stroke:var(--forest)}
+.st-d .lot{fill:url(#dots);stroke:#B07A16}
+.st-j .lot{fill:url(#hatch);stroke:#A7A196}
+.fp{fill:#fff;stroke:rgba(30,42,34,.32);stroke-width:1;transition:fill .2s}
+.st-j .fp{fill:#EEEBE5}
+.door{stroke:var(--clay);stroke-width:2.4;stroke-linecap:round}
+.st-j .door{stroke:#A7A196}
+.lbl{font:700 10.5px var(--sans);fill:#3d4a41;text-anchor:middle;pointer-events:none;transition:fill .2s}
+.st-j .lbl{fill:#857f74}
+.plot{cursor:pointer;outline:none;transition:opacity .2s ease}
+.plot:hover .lot{stroke-width:2.6}
+.plot:focus-visible .lot{stroke:var(--clay);stroke-width:3}
+.plot.sel .lot{fill:var(--forest);stroke:var(--ink);stroke-width:2}
+.plot.sel .fp{fill:var(--leaf);stroke:#fff}
+.plot.sel .lbl{fill:#fff}
+.plot.dim{opacity:.2}
+.pw{opacity:0;transform:scale(.9);transform-box:fill-box;transform-origin:center;transition:opacity .45s ease calc(var(--i)*12ms),transform .45s ease calc(var(--i)*12ms)}
+.map.show .pw{opacity:1;transform:none}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.35;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.tip b{font-weight:800}
+.tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.panel{position:sticky;top:92px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:420px;display:flex;flex-direction:column}
+.panel h3{font-size:32px;margin:8px 0 14px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-t{background:#E3EFDA;color:#2B5A41}
+.b-d{background:#FAEBC9;color:#8A5E0E}
+.b-j{background:#ECE9E3;color:#6B665C}
+.pd dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 18px;font-size:15px}
+.pd dt{color:var(--mut)}
+.pd dd{margin:0;font-weight:700;text-align:right}
+.pd .price{font-family:var(--serif);font-size:34px;line-height:1.1;margin:0}
+.pd .est{font-size:14px;color:var(--mut);margin:6px 0 18px}
+.pd .est b{color:var(--ink)}
+.pd .acts{display:grid;gap:10px;margin-top:auto}
+.pd .x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center}
+.pd .x svg{width:16px;height:16px}
+.pd-top{display:flex;align-items:center}
+.empty{display:flex;flex-direction:column;height:100%;flex:1}
+.empty svg.pin{width:46px;height:46px;color:var(--forest);margin-bottom:14px}
+.empty p{color:var(--mut);margin:6px 0 0}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto;padding-top:22px}
+.stat div{background:#F6F4EF;border-radius:12px;padding:12px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1}
+.stat span{font-size:12.5px;color:var(--mut);font-weight:600}
+
+/* types */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.type{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s}
+.type:hover{transform:translateY(-4px);box-shadow:0 26px 40px -30px rgba(30,42,34,.45)}
+.plan{background:#FAF8F3;border-bottom:1px solid var(--line);padding:18px 18px 10px;background-image:linear-gradient(rgba(47,93,70,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(47,93,70,.06) 1px,transparent 1px);background-size:18px 18px}
+.plan svg{width:100%;height:auto;max-height:230px}
+.plan .wall{fill:#fff;stroke:var(--ink);stroke-width:2}
+.plan .outer{fill:none;stroke:var(--ink);stroke-width:4.5}
+.plan .ext{fill:none;stroke:var(--mut);stroke-width:1.4;stroke-dasharray:5 4}
+.plan text{font:600 10px var(--sans);fill:#4b544d;text-anchor:middle}
+.plan .dim{font-size:9.5px;fill:var(--mut)}
+.tbody{padding:22px;display:flex;flex-direction:column;flex:1}
+.tbody .tt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tbody h3{font-size:28px}
+.tbody .code{font-weight:800;color:var(--clay);font-size:14px}
+.specs{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 16px;padding:0;list-style:none;font-size:14.5px;font-weight:600}
+.specs li{display:inline-flex;align-items:center;gap:7px}
+.specs svg{width:20px;height:20px;color:var(--forest)}
+.tbody .from{font-size:13.5px;color:var(--mut);margin:0}
+.tbody .pr{font-family:var(--serif);font-size:30px;line-height:1.15;margin:0}
+.tbody .left{font-size:14px;font-weight:700;color:var(--forest);margin:6px 0 18px}
+.tbody .btn{margin-top:auto}
+
+/* kpr */
+.kpr{background:#EDEAE2}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:40px}
+.kgrid>*{min-width:0}
+.kin,.kout{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.kf{margin-bottom:24px}
+.kf:last-child{margin-bottom:0}
+.kf .lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.kf label,.kf .lt{font-weight:700;font-size:15px}
+.kf output{font-weight:800;font-size:17px}
+.kf small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--clay);background:#F7E6DC;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.src[hidden]{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--forest) var(--p,50%),#DDD8CD var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--forest) var(--p,50%),#DDD8CD var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--forest);margin-top:-9px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--forest)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:58px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid rgba(30,42,34,.2);background:transparent;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chips button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.rate{display:flex;align-items:center;gap:10px}
+.rate input{width:110px;min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid rgba(30,42,34,.2);font-weight:700;font-size:17px;background:#fff}
+.rate input:focus{outline:0;border-color:var(--forest);box-shadow:0 0 0 4px rgba(127,175,107,.3)}
+.kout .big{font-family:var(--serif);font-size:clamp(40px,5vw,60px);line-height:1;margin:8px 0 4px}
+.kout .per{color:var(--mut);font-size:15px;margin:0}
+.krows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.krows div{background:#F6F4EF;border-radius:12px;padding:12px 14px}
+.krows span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.krows b{font-size:17px}
+.comp{display:flex;height:12px;border-radius:8px;overflow:hidden;background:#eee}
+.comp i{display:block;height:100%;transition:width .4s ease}
+.comp .p{background:var(--forest)}
+.comp .b{background:var(--clay)}
+.ckey{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);font-weight:600;margin-top:8px}
+.ckey span{display:inline-flex;align-items:center;gap:6px}
+.ckey i{width:10px;height:10px;border-radius:3px}
+.chart{margin-top:22px}
+.chart .ct{font-size:14px;font-weight:700;margin:0 0 6px}
+.chart svg{width:100%;height:auto}
+.chart .area{fill:rgba(127,175,107,.28);transition:d .4s ease}
+.chart .ln{fill:none;stroke:var(--forest);stroke-width:2.5;transition:d .4s ease}
+.chart .ax{font:600 10.5px var(--sans);fill:var(--mut)}
+.disc{font-size:13px;color:var(--mut);margin:16px 0 0}
+
+/* env */
+.env{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.env div{padding:22px 22px 6px 0}
+.env svg{width:28px;height:28px;color:var(--clay);margin-bottom:14px}
+.env b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.env span{color:var(--mut);font-size:15px}
+
+.visit{background:var(--forest);color:#fff;border-radius:26px;padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.visit h2{font-size:clamp(30px,3.8vw,46px)}
+.visit p{color:rgba(255,255,255,.8);margin:12px 0 0}
+.visit .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.visit .btn-line{border-color:rgba(255,255,255,.45);color:#fff}
+.visit .btn-line:hover{border-color:#fff}
+.visit svg.deco{position:absolute;right:-40px;bottom:-60px;width:300px;opacity:.12;pointer-events:none}
+
+footer{padding:56px 0 90px;border-top:1px solid var(--line);margin-top:clamp(64px,9vw,112px)}
+.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
+footer p,footer li{color:var(--mut);font-size:15px}
+footer h3{font-family:var(--sans);font-weight:800;font-size:15px;margin:0 0 8px}
+footer ul{list-style:none;margin:0;padding:0}
+.copy{margin-top:34px;font-size:13px;color:var(--mut)}
+
+.ribbon{position:fixed;right:14px;bottom:14px;z-index:60;background:var(--ink);color:#fff;font:700 12.5px/1 var(--sans);padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
+.ribbon:hover{background:var(--clay)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .sp{grid-template-columns:1fr}
+  .panel{position:static;min-height:0}
+  .types{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .nav .btn{margin-left:auto}
+  .hgrid{grid-template-columns:1fr}
+  .kgrid{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+  .visit .acts{justify-content:flex-start}
+}
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){border-left:0;padding-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .hint{display:flex}
+  .mapin{min-width:720px}
+  .types{grid-template-columns:1fr}
+  .env{grid-template-columns:1fr 1fr}
+  .fcols{grid-template-columns:1fr}
+  .krows{grid-template-columns:1fr 1fr}
+  .tools{padding:14px}
+  .brand small{display:none}
+  .brand{font-size:15.5px}
+  .nav .lg{display:none}
+  .nav .sm{display:inline}
+  .ribbon{font-size:11px;padding:8px 11px;right:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+  .rv{opacity:1;transform:none}
+  .pw{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Griya Asri Kenanga, ke atas">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2F5D46"/><path d="M8 19 18 10l10 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 27c0-5 2.6-8.4 7-9.4-.2 5-2.8 8.4-7 9.4Z" fill="#7FAF6B"/><path d="M12 20v7h6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Griya Asri Kenanga<small>Rumah tapak · Tahap 1</small></span>
+    </a>
+    <ul>
+      <li><a href="#siteplan">Siteplan</a></li>
+      <li><a href="#tipe">Tipe Rumah</a></li>
+      <li><a href="#kpr">Simulasi KPR</a></li>
+    </ul>
+    <a class="btn btn-dark" href="#kunjungan"><span class="lg">Jadwalkan kunjungan</span><span class="sm">Kunjungi</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hgrid">
+        <div>
+          <p class="eyebrow">Tahap 1 dibuka · 50 kavling</p>
+          <h1 id="h1">Rumah tapak di tepi taman, <em>12 menit</em> dari pusat kota.</h1>
+          <p class="sub">Griya Asri Kenanga hanya berisi 50 rumah, mengelilingi taman seluas 2.400 m². Lihat langsung kavling mana yang masih tersedia, lalu hitung cicilannya di halaman ini.</p>
+          <div class="hcta">
+            <a class="btn btn-dark" href="#siteplan">Lihat kavling tersedia
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-line" href="#kpr">Hitung cicilan</a>
+          </div>
+        </div>
+        <div class="illu" aria-hidden="true">
+          <svg viewBox="0 0 560 430" preserveAspectRatio="xMidYMid slice">
+            <circle cx="452" cy="92" r="44" fill="#F4EBDC"/>
+            <path d="M0 300 C 120 270 220 286 300 276 C 390 264 470 270 560 258 V430 H0Z" fill="#DCD3C2"/>
+            <rect x="0" y="330" width="560" height="100" fill="#C9D8BC"/>
+            <path d="M0 330 H560" stroke="#B6C8A6" stroke-width="2"/>
+            <!-- house 1 -->
+            <g>
+              <rect x="40" y="214" width="150" height="116" fill="#FBF8F2" stroke="#1E2A22" stroke-width="2"/>
+              <path d="M28 220 115 150 202 220Z" fill="#C46A3C" stroke="#1E2A22" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="60" y="246" width="42" height="40" rx="2" fill="#2F5D46" opacity=".85"/>
+              <path d="M81 246v40M60 266h42" stroke="#FBF8F2" stroke-width="2"/>
+              <rect x="124" y="252" width="40" height="78" rx="2" fill="#8A5A3B"/>
+              <circle cx="156" cy="292" r="2.5" fill="#F4EBDC"/>
+            </g>
+            <!-- house 2 (center, two storey) -->
+            <g>
+              <rect x="206" y="150" width="190" height="180" fill="#FFFFFF" stroke="#1E2A22" stroke-width="2"/>
+              <path d="M192 156 301 86 410 156Z" fill="#2F5D46" stroke="#1E2A22" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="226" y="176" width="66" height="44" rx="2" fill="#E9DFCF" stroke="#1E2A22" stroke-width="1.5"/>
+              <rect x="310" y="176" width="66" height="44" rx="2" fill="#E9DFCF" stroke="#1E2A22" stroke-width="1.5"/>
+              <path d="M259 176v44M343 176v44" stroke="#1E2A22" stroke-width="1.5"/>
+              <path d="M206 236h190" stroke="#1E2A22" stroke-width="2"/>
+              <rect x="226" y="254" width="88" height="76" fill="#EFE7D8" stroke="#1E2A22" stroke-width="1.5"/>
+              <path d="M226 268h88M226 282h88M226 296h88M226 310h88" stroke="#C9BBA2" stroke-width="2"/>
+              <rect x="334" y="254" width="42" height="76" rx="2" fill="#C46A3C"/>
+              <circle cx="368" cy="294" r="2.5" fill="#FBF8F2"/>
+            </g>
+            <!-- house 3 -->
+            <g>
+              <rect x="412" y="222" width="122" height="108" fill="#FBF8F2" stroke="#1E2A22" stroke-width="2"/>
+              <path d="M402 228 473 170 544 228Z" fill="#C46A3C" stroke="#1E2A22" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="428" y="250" width="36" height="36" rx="2" fill="#2F5D46" opacity=".85"/>
+              <path d="M446 250v36" stroke="#FBF8F2" stroke-width="2"/>
+              <rect x="480" y="256" width="36" height="74" rx="2" fill="#8A5A3B"/>
+            </g>
+            <!-- fence & path -->
+            <path d="M0 336 H560" stroke="#FBF8F2" stroke-width="5"/>
+            <g stroke="#FBF8F2" stroke-width="3">
+              <path d="M14 322v20M44 322v20M196 322v20M226 322v20M402 322v20M546 322v20"/>
+            </g>
+            <path d="M310 330 L 280 430 H 372 L 352 330Z" fill="#E9DFCF"/>
+            <!-- trees -->
+            <g>
+              <rect x="14" y="250" width="6" height="84" fill="#8A5A3B"/>
+              <circle cx="17" cy="236" r="30" fill="#7FAF6B"/><circle cx="2" cy="258" r="20" fill="#6C9C5A"/>
+              <rect x="531" y="262" width="6" height="72" fill="#8A5A3B"/>
+              <circle cx="534" cy="250" r="26" fill="#6C9C5A"/><circle cx="552" cy="268" r="18" fill="#7FAF6B"/>
+              <circle cx="96" cy="356" r="22" fill="#7FAF6B"/><circle cx="122" cy="362" r="16" fill="#6C9C5A"/>
+              <circle cx="460" cy="360" r="20" fill="#7FAF6B"/><circle cx="486" cy="366" r="14" fill="#6C9C5A"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="facts rv">
+        <div><b class="num">50</b><span>kavling di tahap 1</span></div>
+        <div><b class="num" id="fAvail">—</b><span>kavling masih tersedia</span></div>
+        <div><b>SHM</b><span>sertifikat hak milik</span></div>
+        <div><b class="num">Rp612 jt</b><span>harga mulai, tipe 36/72</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="siteplan" aria-labelledby="sp-h">
+    <div class="wrap">
+      <div class="sp-head rv">
+        <div>
+          <p class="eyebrow">Siteplan interaktif</p>
+          <h2 id="sp-h">Pilih kavlingnya langsung dari peta.</h2>
+        </div>
+        <p class="sub" style="margin:0;max-width:420px">Sorot atau sentuh kavling untuk melihat tipe, luas, arah hadap, harga, dan statusnya. Data diperbarui setiap hari kerja.</p>
+      </div>
+      <div class="sp">
+        <div class="mapcard rv">
+          <div class="tools">
+            <div class="legend" id="legend"></div>
+            <div class="filters">
+              <div class="seg" role="group" aria-label="Saring tipe rumah" id="seg">
+                <button type="button" data-t="ALL" aria-pressed="true">Semua</button>
+                <button type="button" data-t="36" aria-pressed="false">36</button>
+                <button type="button" data-t="45" aria-pressed="false">45</button>
+                <button type="button" data-t="60" aria-pressed="false">60</button>
+              </div>
+              <label class="toggle"><input type="checkbox" id="onlyAvail"><span class="sw" aria-hidden="true"></span>Hanya yang tersedia</label>
+            </div>
+          </div>
+          <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Geser peta untuk melihat Blok B dan D</p>
+          <div class="mapscroll" id="mapscroll">
+            <div class="mapin" id="mapin">
+              <svg class="map" id="map" viewBox="0 0 1000 720" role="group" aria-label="Siteplan Griya Asri Kenanga, 4 blok, 50 kavling">
+                <defs>
+                  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E6E2DA"/><rect width="2" height="6" fill="#C2BDB3"/></pattern>
+                  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#F6E2B4"/><circle cx="3.5" cy="3.5" r="1.1" fill="#C98F1F"/></pattern>
+                </defs>
+                <rect x="20" y="20" width="960" height="680" rx="18" fill="#F1EDE4"/>
+                <!-- roads -->
+                <rect class="road" x="40" y="40" width="920" height="32" rx="4"/>
+                <rect class="road" x="0" y="282" width="980" height="52"/>
+                <rect class="road" x="460" y="40" width="60" height="536"/>
+                <rect class="road" x="40" y="544" width="920" height="32" rx="4"/>
+                <rect class="road" x="40" y="40" width="30" height="536" rx="4"/>
+                <rect class="road" x="910" y="40" width="30" height="536" rx="4"/>
+                <path class="roadline" d="M10 308 H 970"/>
+                <path class="roadline" d="M490 80 V 282 M490 334 V 540"/>
+                <text class="rlabel" x="160" y="303">JL. KENANGA RAYA</text>
+                <text class="rlabel" x="640" y="303">JL. KENANGA RAYA</text>
+                <!-- gate -->
+                <g>
+                  <rect x="2" y="268" width="14" height="14" rx="2" fill="#2F5D46"/><rect x="2" y="334" width="14" height="14" rx="2" fill="#2F5D46"/>
+                  <text class="rlabel" x="26" y="300" style="fill:#2F5D46">GERBANG</text>
+                </g>
+                <!-- block labels -->
+                <text class="blabel" x="74" y="64">BLOK A · TIPE 36</text>
+                <text class="blabel" x="524" y="64">BLOK B · TIPE 45</text>
+                <text class="blabel" x="74" y="566">BLOK C · TIPE 45</text>
+                <text class="blabel" x="524" y="566">BLOK D · TIPE 60</text>
+                <!-- park -->
+                <rect x="40" y="586" width="920" height="100" rx="14" fill="#CFE0C1"/>
+                <path d="M70 640 C 220 600, 330 676, 500 636 S 800 600, 930 640" fill="none" stroke="#F1EDE4" stroke-width="10" stroke-linecap="round"/>
+                <g fill="#7FAF6B">
+                  <circle cx="110" cy="612" r="14"/><circle cx="160" cy="664" r="12"/><circle cx="250" cy="610" r="15"/><circle cx="330" cy="666" r="11"/>
+                  <circle cx="620" cy="612" r="13"/><circle cx="700" cy="668" r="15"/><circle cx="780" cy="610" r="12"/><circle cx="880" cy="664" r="14"/>
+                </g>
+                <g fill="#6C9C5A"><circle cx="124" cy="620" r="9"/><circle cx="264" cy="620" r="9"/><circle cx="714" cy="676" r="9"/><circle cx="892" cy="672" r="8"/></g>
+                <rect x="440" y="600" width="110" height="64" rx="8" fill="#fff" stroke="#2F5D46" stroke-width="1.5"/>
+                <text class="rlabel" x="495" y="628" text-anchor="middle" style="fill:#2F5D46">TAMAN &amp;</text>
+                <text class="rlabel" x="495" y="644" text-anchor="middle" style="fill:#2F5D46">BALAI WARGA</text>
+                <!-- north arrow & scale -->
+                <g transform="translate(948 118)">
+                  <circle r="16" fill="#fff" stroke="#C9C2B4"/>
+                  <path d="M0 -11 5 5 0 2 -5 5Z" fill="#1E2A22"/>
+                  <text class="rlabel" y="-22" text-anchor="middle" style="fill:#1E2A22">U</text>
+                </g>
+                <g id="plots"></g>
+              </svg>
+              <div class="tip" id="tip" role="presentation"></div>
+            </div>
+          </div>
+        </div>
+        <aside class="panel rv" id="panel" aria-live="polite" aria-label="Detail kavling"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="tipe" aria-labelledby="tipe-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Tipe rumah</p>
+        <h2 id="tipe-h">Tiga denah, satu standar bangunan.</h2>
+        <p class="sub">Struktur beton bertulang, rangka atap baja ringan, plafon gypsum, dan carport untuk semua tipe. Denah di bawah adalah ukuran sebenarnya dalam meter.</p>
+      </div>
+      <div class="types" id="types"></div>
+    </div>
+  </section>
+
+  <section class="kpr" id="kpr" aria-labelledby="kpr-h">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Simulasi KPR</p>
+        <h2 id="kpr-h">Berapa cicilannya per bulan?</h2>
+        <p class="sub">Geser angka di kiri; hasil di kanan langsung menyesuaikan. Rumus anuitas dengan bunga tetap sepanjang tenor.</p>
+      </div>
+      <div class="kgrid">
+        <div class="kin rv">
+          <div class="kf">
+            <div class="lab"><label for="kPrice">Harga rumah <span class="src" id="kSrc" hidden></span></label><output class="num" id="oPrice" for="kPrice"></output></div>
+            <input type="range" id="kPrice" min="300000000" max="1500000000" step="1000000" value="789000000">
+          </div>
+          <div class="kf">
+            <div class="lab"><label for="kDp">Uang muka</label><output class="num" id="oDp" for="kDp"></output></div>
+            <input type="range" id="kDp" min="10" max="50" step="1" value="20">
+          </div>
+          <div class="kf">
+            <div class="lab"><span class="lt" id="tenorL">Tenor</span><output class="num" id="oTenor"></output></div>
+            <div class="chips" id="tenor" role="group" aria-labelledby="tenorL">
+              <button type="button" data-y="5">5 thn</button><button type="button" data-y="10">10 thn</button><button type="button" data-y="15">15 thn</button><button type="button" data-y="20" aria-pressed="true">20 thn</button><button type="button" data-y="25">25 thn</button>
+            </div>
+          </div>
+          <div class="kf">
+            <div class="lab"><label for="kRate">Suku bunga per tahun</label></div>
+            <div class="rate"><input type="number" id="kRate" min="1" max="20" step="0.1" value="7.5" inputmode="decimal" aria-describedby="rateNote"><b>%</b></div>
+            <small id="rateNote">Contoh bunga tetap. Bunga KPR sebenarnya bergantung pada bank dan profil Anda.</small>
+          </div>
+        </div>
+        <div class="kout rv" aria-live="polite">
+          <p class="per">Angsuran per bulan</p>
+          <p class="big num" id="oA">Rp0</p>
+          <p class="per" id="oSum"></p>
+          <div class="krows">
+            <div><span>Pokok pinjaman</span><b class="num" id="oP"></b></div>
+            <div><span>Total bunga</span><b class="num" id="oI"></b></div>
+            <div><span>Total dibayar</span><b class="num" id="oT"></b></div>
+            <div><span>Penghasilan disarankan</span><b class="num" id="oInc"></b></div>
+          </div>
+          <div class="comp" aria-hidden="true"><i class="p" id="cP"></i><i class="b" id="cB"></i></div>
+          <div class="ckey"><span><i style="background:var(--forest)"></i>Pokok <b class="num" id="pctP"></b></span><span><i style="background:var(--clay)"></i>Bunga <b class="num" id="pctB"></b></span></div>
+          <div class="chart">
+            <p class="ct">Sisa pokok pinjaman per tahun</p>
+            <svg viewBox="0 0 400 150" role="img" aria-labelledby="chartDesc">
+              <desc id="chartDesc">Grafik sisa pokok pinjaman yang menurun setiap tahun sampai lunas.</desc>
+              <path d="M10 130 H 390" stroke="#D6D1C6" stroke-width="1"/>
+              <path d="M10 24 H 390" stroke="#ECE8E0" stroke-width="1" stroke-dasharray="3 4"/>
+              <path class="area" id="gArea" d=""/>
+              <path class="ln" id="gLine" d=""/>
+              <text class="ax" x="10" y="146">Tahun 0</text>
+              <text class="ax" x="390" y="146" text-anchor="end" id="gEnd">Tahun 20</text>
+              <text class="ax" x="10" y="14" id="gTop"></text>
+            </svg>
+          </div>
+          <p class="disc">Simulasi ini hanya gambaran, bukan penawaran kredit dari bank mana pun. Belum termasuk biaya provisi, notaris, asuransi, dan BPHTB.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="env-h">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Lingkungan</p>
+        <h2 id="env-h">Semua kebutuhan harian dekat.</h2>
+      </div>
+      <div class="env rv">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5-9-5Zm4 2.3V17c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="num">1,2 km</b><span>SD &amp; SMP negeri</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.5 10h-13L4 9Zm4 0V7a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><b class="num">800 m</b><span>Pasar tradisional</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3 8 3v14M10 20v-5h4v5M12 7v4M10 9h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><b class="num">3,5 km</b><span>Rumah sakit umum</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 5 21M16 3l3 18M12 4v3M12 10v4M12 17v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b class="num">12 mnt</b><span>Gerbang tol &amp; pusat kota</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kunjungan" style="padding-top:0;padding-bottom:0" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="visit rv">
+        <div>
+          <h2 id="visit-h">Lihat rumah contohnya langsung.</h2>
+          <p>Rumah contoh tipe 45 dibuka setiap hari pukul 09.00–17.00. Marketing kami bisa menemani keliling kavling.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-clay" href="#kunjungan">Jadwalkan kunjungan</a>
+          <a class="btn btn-line" href="#siteplan">Kembali ke siteplan</a>
+        </div>
+        <svg class="deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 60 50 25l40 35v30H10Z" fill="none" stroke="#fff" stroke-width="4"/><path d="M50 90c0-20 10-33 28-37-1 20-11 33-28 37Z" fill="#fff"/></svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <p style="color:var(--ink);font-weight:800;font-size:17px;margin:0 0 6px">Griya Asri Kenanga</p>
+        <p style="margin:0">Jl. Kenanga Raya, Kecamatan Sukamaju, Kota Contoh.<br>Pengembang fiktif: PT Contoh Hunian Lestari.</p>
+      </div>
+      <div><h3>Kantor pemasaran</h3><ul><li>Setiap hari 09.00–17.00</li><li>Rumah contoh tipe 45</li></ul></div>
+      <div><h3>Kontak</h3><ul><li>WhatsApp 0812-0000-2024</li><li>pemasaran@asrikenanga.contoh</li></ul></div>
+    </div>
+    <p class="copy">© 2026 Griya Asri Kenanga. Merek, harga, dan data kavling fiktif untuk keperluan demo.</p>
+  </div>
+</footer>
+
+<a class="ribbon" href="https://zullabs.co.id/prompt/">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nf = (n, d = 0) => n.toLocaleString('id-ID', { maximumFractionDigits:d, minimumFractionDigits:0 });
+  const rp = n => 'Rp' + nf(Math.round(n));
+  const rpShort = n => n >= 1e9 ? 'Rp' + nf(n / 1e9, 2) + ' miliar' : 'Rp' + nf(n / 1e6, 1) + ' juta';
+
+  /* ---------- data ---------- */
+  const TYPES = {
+    '36': { nama:'Melati',  lb:36, lt:72,  base:612e6,  corner:84,  kt:2, km:1, car:1 },
+    '45': { nama:'Kenanga', lb:45, lt:90,  base:789e6,  corner:105, kt:2, km:1, car:1 },
+    '60': { nama:'Cempaka', lb:60, lt:120, base:1080e6, corner:140, kt:3, km:2, car:1 }
+  };
+  const BLOCKS = [
+    { b:'A', t:'36', x:70,  y:72,  cols:8, corner:7 },
+    { b:'B', t:'45', x:520, y:72,  cols:6, corner:0 },
+    { b:'C', t:'45', x:70,  y:334, cols:6, corner:5 },
+    { b:'D', t:'60', x:520, y:334, cols:5, corner:0 }
+  ];
+  const SOLD = ['A-02','A-03','A-05','A-10','A-11','A-14','B-01','B-02','B-07','B-08','C-04','C-09','D-01','D-06'];
+  const BOOKED = ['A-07','A-12','B-04','B-10','C-02','C-11','D-03','D-08'];
+  const ST = { t:'Tersedia', d:'Dipesan', j:'Terjual' };
+  const W = 390, RH = 105;
+  const LOTS = [];
+  BLOCKS.forEach(B => {
+    const T = TYPES[B.t], cw = W / B.cols;
+    for (let r = 0; r < 2; r++) for (let c = 0; c < B.cols; c++){
+      const no = r * B.cols + c + 1, id = `${B.b}-${String(no).padStart(2,'0')}`;
+      const hook = c === B.corner, lt = hook ? T.corner : T.lt;
+      LOTS.push({
+        id, blok:B.b, t:B.t, lt, lb:T.lb, hook, hadap: r === 0 ? 'Utara' : 'Selatan', front: r === 0 ? 'top' : 'bottom',
+        harga: Math.round((T.base + (lt - T.lt) * 4.5e6) / 1e6) * 1e6,
+        st: SOLD.includes(id) ? 'j' : BOOKED.includes(id) ? 'd' : 't',
+        x: B.x + c * cw, y: B.y + r * RH, w: cw, h: RH
+      });
+    }
+  });
+  const count = s => LOTS.filter(l => l.st === s).length;
+  $('fAvail').textContent = count('t');
+
+  /* ---------- KPR math ---------- */
+  const K = { price:789e6, dp:20, tenor:20, rate:7.5, src:'' };
+  function annuity(P, ratePct, years){
+    const r = ratePct / 1200, n = years * 12;
+    return r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n;
+  }
+
+  /* ---------- nav ---------- */
+  addEventListener('scroll', () => $('nav').classList.toggle('sc', scrollY > 8), { passive:true });
+
+  /* ---------- siteplan ---------- */
+  const map = $('map'), plotsG = $('plots'), tip = $('tip'), mapin = $('mapin'), panel = $('panel');
+  plotsG.innerHTML = LOTS.map((l, i) => {
+    const fw = l.w * .7, fd = l.h * .48, fx = l.x + (l.w - fw) / 2;
+    const fy = l.front === 'top' ? l.y + l.h * .14 : l.y + l.h - l.h * .14 - fd;
+    const dy = l.front === 'top' ? l.y + 3 : l.y + l.h - 3;
+    const ly = l.front === 'top' ? l.y + l.h - 12 : l.y + 20;
+    const label = l.blok + (+l.id.slice(2));
+    return `<g class="pw" style="--i:${i}"><g class="plot st-${l.st}" data-id="${l.id}" tabindex="0" role="button" aria-pressed="false"
+      aria-label="Kavling ${l.id}, tipe ${l.t}/${l.lt}, ${ST[l.st].toLowerCase()}, ${rpShort(l.harga)}">
+      <rect class="lot" x="${(l.x + 1.5).toFixed(1)}" y="${l.y + 1.5}" width="${(l.w - 3).toFixed(1)}" height="${l.h - 3}" rx="3"/>
+      <rect class="fp" x="${fx.toFixed(1)}" y="${fy.toFixed(1)}" width="${fw.toFixed(1)}" height="${fd.toFixed(1)}" rx="1.5"/>
+      <path class="door" d="M${(l.x + l.w/2 - 7).toFixed(1)} ${dy} h14"/>
+      <text class="lbl" x="${(l.x + l.w/2).toFixed(1)}" y="${ly}">${label}</text>
+    </g></g>`;
+  }).join('');
+  const plotEls = [...plotsG.querySelectorAll('.plot')];
+  const lotOf = el => LOTS.find(l => l.id === el.dataset.id);
+
+  $('legend').innerHTML = ['t','d','j'].map(s => `<span><i class="${s}" aria-hidden="true"></i>${ST[s]} <em class="num">${count(s)}</em></span>`).join('');
+
+  function showTip(el){
+    const l = lotOf(el), r = el.getBoundingClientRect(), m = mapin.getBoundingClientRect();
+    tip.innerHTML = `<b>${l.id}</b> · Tipe ${l.t}/${l.lt} · ${ST[l.st]}`;
+    tip.style.left = (r.left - m.left + r.width / 2) + 'px';
+    tip.style.top = (r.top - m.top) + 'px';
+    tip.classList.add('on');
+  }
+  const hideTip = () => tip.classList.remove('on');
+
+  let selected = null;
+  function select(el){
+    plotEls.forEach(p => { p.classList.toggle('sel', p === el); p.setAttribute('aria-pressed', p === el); });
+    selected = el;
+    renderPanel(el ? lotOf(el) : null);
+  }
+  plotEls.forEach(el => {
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(el); });
+    el.addEventListener('pointerleave', hideTip);
+    el.addEventListener('focus', () => showTip(el));
+    el.addEventListener('blur', hideTip);
+    el.addEventListener('click', () => { select(el); hideTip(); if (matchMedia('(max-width:1080px)').matches) panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'nearest' }); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(el); } });
+  });
+
+  const pinIcon = '<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+  function renderPanel(l){
+    if (!l){
+      panel.innerHTML = `<div class="empty">${pinIcon}<h3 style="margin:0">Pilih kavling di peta</h3>
+        <p>Sorot untuk melihat ringkasan, klik atau sentuh untuk detail lengkap dan perkiraan cicilan.</p>
+        <div class="stat"><div><b class="num">${count('t')}</b><span>Tersedia</span></div><div><b class="num">${count('d')}</b><span>Dipesan</span></div><div><b class="num">${count('j')}</b><span>Terjual</span></div></div></div>`;
+      return;
+    }
+    const T = TYPES[l.t], A = annuity(l.harga * (1 - K.dp / 100), K.rate, K.tenor);
+    const acts = l.st === 'j'
+      ? `<button class="btn btn-dark" type="button" data-act="similar">Lihat tipe ${l.t} yang tersedia</button>`
+      : `<button class="btn btn-dark" type="button" data-act="kpr">Simulasikan KPR</button>
+         <a class="btn btn-line" href="#kunjungan">${l.st === 'd' ? 'Masuk daftar tunggu' : 'Tanya kavling ini'}</a>`;
+    panel.innerHTML = `<div class="pd" style="display:flex;flex-direction:column;flex:1">
+      <div class="pd-top"><span class="badge b-${l.st}">${ST[l.st]}</span>
+        <button class="x" type="button" data-act="close" aria-label="Tutup detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+      <h3>Kavling ${l.id}</h3>
+      <dl>
+        <dt>Tipe</dt><dd>${l.t}/${T.lt} “${T.nama}”</dd>
+        <dt>Luas tanah</dt><dd class="num">${l.lt} m²</dd>
+        <dt>Luas bangunan</dt><dd class="num">${l.lb} m²</dd>
+        <dt>Hadap</dt><dd>${l.hadap}</dd>
+        <dt>Posisi</dt><dd>${l.hook ? 'Hook (sudut)' : 'Standar'}</dd>
+      </dl>
+      <p class="price num" ${l.st === 'j' ? 'style="color:var(--mut);text-decoration:line-through;text-decoration-thickness:2px"' : ''}>${rpShort(l.harga)}</p>
+      <p class="est">${l.st === 'j' ? 'Kavling ini sudah terjual.' : `Perkiraan cicilan <b class="num">${rpShort(A)}/bln</b> dengan DP ${K.dp}%, ${K.tenor} thn, bunga ${nf(K.rate,2)}%.`}</p>
+      <div class="acts">${acts}</div></div>`;
+  }
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b || !selected) return;
+    const l = lotOf(selected);
+    if (b.dataset.act === 'close'){ const s = selected; select(null); s.focus(); }
+    else if (b.dataset.act === 'kpr'){ setPrice(l.harga, l.id); $('kpr').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (b.dataset.act === 'similar'){ setFilter(l.t); $('onlyAvail').checked = true; applyFilter(); }
+  });
+  renderPanel(null);
+
+  /* filters */
+  let fType = 'ALL';
+  function applyFilter(){
+    const only = $('onlyAvail').checked;
+    plotEls.forEach(el => { const l = lotOf(el); el.classList.toggle('dim', (fType !== 'ALL' && l.t !== fType) || (only && l.st !== 't')); });
+  }
+  function setFilter(t){
+    fType = t;
+    $('seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+    applyFilter();
+  }
+  $('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.t); });
+  $('onlyAvail').addEventListener('change', applyFilter);
+
+  /* reveal plots */
+  if (reduce || !('IntersectionObserver' in window)) map.classList.add('show');
+  else {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ map.classList.add('show'); io.disconnect(); } }, { threshold:.2 });
+    io.observe(map);
+  }
+
+  /* ---------- types ---------- */
+  const PLANS = {
+    '36': { w:6, d:6, rooms:[[0,0,3,3,'K. Tidur 1'],[3,0,3,3,'K. Tidur 2'],[0,3,3.6,3,'R. Keluarga'],[3.6,3,2.4,1.6,'Dapur'],[3.6,4.6,2.4,1.4,'KM']], ext:[0,6,6,1.6,'Teras & carport'] },
+    '45': { w:7.5, d:6, rooms:[[0,0,3,3,'K. Tidur 1'],[3,0,2.5,3,'K. Tidur 2'],[5.5,0,2,1.6,'KM'],[5.5,1.6,2,1.4,'Dapur'],[0,3,4.5,3,'R. Keluarga'],[4.5,3,3,3,'R. Tamu']], ext:[0,6,7.5,1.8,'Carport & teras'] },
+    '60': { w:8.5, d:7.5, rooms:[[0,0,3.5,3.5,'K. Utama'],[3.5,0,2.5,3.5,'K. Tidur 2'],[6,0,2.5,3.5,'K. Tidur 3'],[6,3.5,2.5,1.5,'KM'],[6,5,2.5,2.5,'Dapur'],[0,3.5,2,1.6,'KM'],[2,3.5,4,4,'R. Keluarga'],[0,5.1,2,2.4,'Tamu']], ext:[0,7.5,8.5,1.8,'Carport & teras'] }
+  };
+  function planSvg(p){
+    const S = 22, pad = 14, VW = 8.5 * S + pad * 2, VH = (9.3) * S + pad * 2 + 10;
+    const ox = pad + (8.5 - p.w) * S / 2, oy = pad;
+    const R = (x, y, w, h) => `x="${(ox + x*S).toFixed(1)}" y="${(oy + y*S).toFixed(1)}" width="${(w*S).toFixed(1)}" height="${(h*S).toFixed(1)}"`;
+    const T = (x, y, w, h, s) => `<text x="${(ox + (x + w/2)*S).toFixed(1)}" y="${(oy + (y + h/2)*S + 3.5).toFixed(1)}">${s}</text>`;
+    const e = p.ext;
+    return `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Denah lantai ${p.w} kali ${p.d} meter">
+      <rect class="ext" ${R(e[0], e[1], e[2], e[3])} rx="2"/>${T(e[0], e[1], e[2], e[3], e[4])}
+      ${p.rooms.map(r => `<rect class="wall" ${R(r[0], r[1], r[2], r[3])}/>${T(r[0], r[1], r[2], r[3], r[4])}`).join('')}
+      <rect class="outer" ${R(0, 0, p.w, p.d)}/>
+      <path d="M${ox} ${oy + (p.d + e[3]) * S + 10} h${p.w * S}" stroke="#5E675F" stroke-width="1"/>
+      <path d="M${ox} ${oy + (p.d + e[3]) * S + 6} v8 M${ox + p.w * S} ${oy + (p.d + e[3]) * S + 6} v8" stroke="#5E675F" stroke-width="1"/>
+      <text class="dim" x="${ox + p.w * S / 2}" y="${oy + (p.d + e[3]) * S + 22}">${nf(p.w, 1)} m</text>
+    </svg>`;
+  }
+  const ic = {
+    bed:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bath:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2ZM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M4 16v2M20 16v2M7.5 13.5h.01M16.5 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  $('types').innerHTML = Object.entries(TYPES).map(([t, T], i) => {
+    const left = LOTS.filter(l => l.t === t && l.st === 't').length;
+    return `<article class="type rv" style="transition-delay:${i*80}ms">
+      <div class="plan">${planSvg(PLANS[t])}</div>
+      <div class="tbody">
+        <div class="tt"><h3>${T.nama}</h3><span class="code num">Tipe ${t}/${T.lt}</span></div>
+        <ul class="specs"><li>${ic.bed}${T.kt} kamar tidur</li><li>${ic.bath}${T.km} kamar mandi</li><li>${ic.car}Carport</li></ul>
+        <p class="from">Harga mulai</p>
+        <p class="pr num">${rpShort(T.base)}</p>
+        <p class="left">${left} unit tersedia dari ${LOTS.filter(l => l.t === t).length}</p>
+        <button class="btn btn-line" type="button" data-type="${t}">Lihat di siteplan</button>
+      </div></article>`;
+  }).join('');
+  $('types').addEventListener('click', e => {
+    const b = e.target.closest('[data-type]'); if (!b) return;
+    setFilter(b.dataset.type);
+    $('siteplan').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- KPR ui ---------- */
+  const kPrice = $('kPrice'), kDp = $('kDp'), kRate = $('kRate');
+  const fillRange = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  function setPrice(v, src){
+    K.price = Math.min(1.5e9, Math.max(3e8, v)); kPrice.value = K.price; K.src = src || '';
+    $('kSrc').hidden = !K.src; $('kSrc').textContent = K.src ? 'dari kavling ' + K.src : '';
+    update();
+  }
+  kPrice.addEventListener('input', () => { K.price = +kPrice.value; K.src = ''; $('kSrc').hidden = true; update(); });
+  kDp.addEventListener('input', () => { K.dp = +kDp.value; update(); });
+  kRate.addEventListener('input', () => { const v = parseFloat(kRate.value.replace(',', '.')); if (v >= 1 && v <= 20){ K.rate = v; update(); } });
+  $('tenor').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    K.tenor = +b.dataset.y;
+    $('tenor').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    update();
+  });
+  $('tenor').querySelectorAll('button').forEach(b => { if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); });
+
+  let shownA = 0, animTok = 0;
+  function countTo(v){
+    const tok = ++animTok, from = shownA, t0 = performance.now(), D = 400;
+    if (reduce){ shownA = v; $('oA').textContent = rp(v); return; }
+    const step = () => {
+      if (tok !== animTok) return;
+      const p = Math.min(1, (performance.now() - t0) / D), e = 1 - Math.pow(1 - p, 3);
+      shownA = from + (v - from) * e; $('oA').textContent = rp(shownA);
+      if (p < 1){ let f = false; const run = () => { if (!f){ f = true; step(); } }; requestAnimationFrame(run); setTimeout(run, 40); }
+    };
+    step();
+  }
+  function update(){
+    fillRange(kPrice); fillRange(kDp);
+    const P = K.price * (1 - K.dp / 100), A = annuity(P, K.rate, K.tenor), n = K.tenor * 12, tot = A * n, I = tot - P;
+    $('oPrice').textContent = rpShort(K.price);
+    $('oDp').textContent = `${K.dp}% · ${rpShort(K.price * K.dp / 100)}`;
+    $('oTenor').textContent = `${K.tenor} tahun · ${n} bulan`;
+    countTo(A);
+    $('oSum').textContent = `selama ${K.tenor} tahun, bunga ${nf(K.rate, 2)}% per tahun`;
+    $('oP').textContent = rpShort(P); $('oI').textContent = rpShort(I); $('oT').textContent = rpShort(tot);
+    $('oInc').textContent = rpShort(A / .3) + '/bln';
+    const pp = P / tot * 100;
+    $('cP').style.width = pp + '%'; $('cB').style.width = (100 - pp) + '%';
+    $('pctP').textContent = nf(pp, 0) + '%'; $('pctB').textContent = nf(100 - pp, 0) + '%';
+    // remaining principal by year
+    const r = K.rate / 1200, f = 1 + r, pts = [];
+    for (let k = 0; k <= K.tenor; k++){
+      const m = k * 12, B = r ? P * (Math.pow(f, n) - Math.pow(f, m)) / (Math.pow(f, n) - 1) : P * (1 - m / n);
+      pts.push([10 + k / K.tenor * 380, 24 + (1 - B / P) * 106]);
+    }
+    // always 26 points so the CSS path transition can interpolate between tenors
+    const dense = [];
+    for (let i = 0; i <= 25; i++){ const x = i / 25 * K.tenor, k = Math.min(K.tenor - 1, Math.floor(x)), u = x - k; dense.push([pts[k][0] + (pts[k+1][0] - pts[k][0]) * u, pts[k][1] + (pts[k+1][1] - pts[k][1]) * u]); }
+    const line = 'M' + dense.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+    const area = line + ' L390 130 L10 130 Z';
+    $('gLine').setAttribute('d', line); $('gArea').setAttribute('d', area);
+    $('gLine').style.d = `path("${line}")`; $('gArea').style.d = `path("${area}")`;
+    $('gEnd').textContent = 'Tahun ' + K.tenor; $('gTop').textContent = rpShort(P);
+    if (selected) renderPanel(lotOf(selected));
+  }
+  update();
+
+  /* ---------- reveal ---------- */
+  const rvs = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) rvs.forEach(n => n.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin:'0px 0px -8% 0px' });
+    rvs.forEach(n => io.observe(n));
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "slug": "portofolio-foto",
+  "judul": "Nara Halimun",
+  "tipe": "situs",
+  "industri": "Portofolio",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Portofolio fotografer lanskap: galeri masonry dari canvas, filter kategori, dan lightbox navigasi keyboard.",
+  "efek": ["lanskap generatif canvas", "galeri masonry", "filter kategori", "lightbox keyboard & swipe", "parallax hero"],
+  "baru": true
+}

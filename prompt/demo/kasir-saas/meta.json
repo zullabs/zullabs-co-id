@@ -1,0 +1,11 @@
+{
+  "slug": "kasir-saas",
+  "judul": "Kasira",
+  "tipe": "landing",
+  "industri": "SaaS",
+  "nada": "gelap",
+  "harga": "gratis",
+  "ringkas": "Landing aplikasi kasir UMKM: dasbor hidup dengan omzet berjalan, fitur bento, harga Rupiah, dan FAQ.",
+  "efek": ["dasbor simulasi langsung", "hitung naik Rupiah", "grafik batang tumbuh", "sakelar harga bulanan/tahunan", "akordeon FAQ"],
+  "baru": true
+}

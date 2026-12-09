@@ -1,0 +1,11 @@
+{
+  "slug": "bimbel-cendekia",
+  "judul": "Cendekia",
+  "tipe": "landing",
+  "industri": "Pendidikan",
+  "nada": "terang",
+  "harga": "gratis",
+  "ringkas": "Landing bimbel dengan papan tulis yang judulnya ditulis kapur, carousel testimoni, jadwal, formulir daftar.",
+  "efek": ["tulisan kapur SVG beranimasi", "tekstur kapur feTurbulence", "carousel testimoni", "jadwal terfilter + isi formulir otomatis"],
+  "baru": true
+}

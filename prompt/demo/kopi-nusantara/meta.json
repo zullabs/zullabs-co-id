@@ -1,0 +1,11 @@
+{
+  "slug": "kopi-nusantara",
+  "judul": "Lintang Kopi",
+  "tipe": "situs",
+  "industri": "Makanan & Minuman",
+  "nada": "gelap",
+  "harga": "premium",
+  "ringkas": "Situs kopi spesialti: peta Nusantara menyala saat digulir, radar rasa, timer seduh, toko, langganan.",
+  "efek": ["cerita gulir sticky", "peta SVG pan-zoom", "radar rasa beranimasi", "timer seduh", "strip toko seret"],
+  "baru": true
+}

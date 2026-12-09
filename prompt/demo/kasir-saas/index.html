@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasira — Demo Prompt Zul Labs</title>
+<meta name="description" content="Kasira, aplikasi kasir untuk UMKM Indonesia. Demo landing page dari prompt Zul Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0F0D;--sf:#111815;--sf2:#17211C;--tx:#E8F0EC;--mu:#8A9A92;--ln:#1F2A25;
+  --mint:#3DDC97;--warm:#FFB547;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.btn-p{background:var(--mint);color:#04130C}
+.btn-p:hover{background:#5BE6A9;transform:translateY(-1px)}
+.btn-s{border:1px solid #2C3A33;color:var(--tx)}
+.btn-s:hover{border-color:var(--mint)}
+.eyebrow{font-size:13px;color:var(--mint);letter-spacing:.04em;font-weight:500}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.on{background:rgba(10,15,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--ln)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--mint);display:grid;place-items:center}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:15px;color:#C2CEC8}
+.nav ul a{text-decoration:none;transition:color .2s}
+.nav ul a:hover{color:var(--tx)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{padding:128px 0 0;text-align:center;position:relative;overflow-x:clip}
+.hero::before{content:"";position:absolute;left:50%;top:430px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(61,220,151,.13),transparent 70%);pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--ln);border-radius:999px;font-size:13.5px;color:#C2CEC8;background:var(--sf);text-decoration:none}
+.pill b{background:rgba(61,220,151,.14);color:var(--mint);font-weight:600;padding:3px 9px;border-radius:999px;font-size:12px}
+.hero h1{font-size:clamp(38px,5.8vw,76px);margin:24px auto 20px;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero p.sub{font-size:clamp(16px,1.5vw,19px);color:#B4C1BA;max-width:560px;margin:0 auto 32px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{font-size:13.5px;color:var(--mu);margin-top:18px}
+
+/* dashboard */
+.dash-wrap{margin-top:56px;position:relative}
+.dash{background:var(--sf);border:1px solid var(--ln);border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.bar{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-bottom:1px solid var(--ln);background:#0D1411}
+.bar span{width:10px;height:10px;border-radius:50%;background:#26332D}
+.bar .url{margin-left:14px;font:500 12px var(--mono);color:var(--mu);background:var(--sf);border:1px solid var(--ln);padding:3px 12px;border-radius:7px}
+.bar .live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mu)}
+.bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.dbody{display:grid;grid-template-columns:64px 1fr}
+.side{border-right:1px solid var(--ln);padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.side i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--mu)}
+.side i.a{background:var(--sf2);color:var(--mint)}
+.main{padding:22px;display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.head h3{font-size:20px;letter-spacing:-.02em}
+.head small{color:var(--mu);font-size:13px}
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--sf2);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.kpi small{display:block;color:var(--mu);font-size:13px;margin-bottom:6px}
+.kpi .v{font-size:clamp(18px,2.1vw,27px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.kpi .d{font-size:12px;color:var(--mint);margin-top:4px}
+.panel{background:var(--sf2);border:1px solid var(--ln);border-radius:14px;padding:16px 18px;min-width:0}
+.panel h4{font-size:14px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:14px}
+.panel h4 span{font-weight:400;color:var(--mu);font-size:12.5px}
+.chart{height:200px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--ln);position:relative}
+.chart .b{flex:1;background:rgba(61,220,151,.33);border-radius:5px 5px 2px 2px;transform-origin:bottom;transform:scaleY(0);transition:height .6s var(--ease),background .3s}
+.chart .b.now{background:var(--mint)}
+.chart.grow .b{animation:grow .7s var(--ease) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes grow{to{transform:scaleY(1)}}
+.hours{display:flex;gap:6px;margin-top:8px}
+.hours span{flex:1;text-align:center;font:500 10.5px var(--mono);color:var(--mu)}
+.hours span:nth-child(odd){visibility:hidden}
+.txs{list-style:none;display:flex;flex-direction:column}
+.tx{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;overflow:hidden;border-radius:9px;padding:0 6px;margin:0 -6px}
+.tx > *{padding:8px 0}
+.tx .ic{width:30px;height:30px;border-radius:8px;background:#0F1814;display:grid;place-items:center;color:var(--mint);padding:0}
+.tx b{display:block;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx small{color:var(--mu);font-size:12px}
+.tx .tamt{font-size:13px;font-weight:600;text-align:right}
+.tx.new{animation:txin .45s var(--ease),flash 1.6s ease-out}
+@keyframes txin{from{max-height:0;opacity:0}to{max-height:60px;opacity:1}}
+@keyframes flash{0%,25%{background:rgba(61,220,151,.09)}100%{background:transparent}}
+.tx + .tx{border-top:1px solid var(--ln)}
+
+/* marquee */
+.logos{padding:84px 0 20px;text-align:center}
+.logos p{font-size:14px;color:var(--mu);margin-bottom:26px}
+.mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-t{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite}
+.mq-t span{font-family:var(--disp);font-weight:600;font-size:22px;color:#5E6E66;white-space:nowrap;letter-spacing:-.02em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:120px 0 0}
+.sh{max-width:640px;margin-bottom:48px}
+.sh h2{font-size:clamp(32px,4.4vw,56px);margin:12px 0 14px}
+.sh p{color:#B4C1BA;font-size:17px}
+.center{text-align:center;margin-inline:auto;max-width:780px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:26px;display:flex;flex-direction:column;overflow:hidden;position:relative;transition:border-color .3s}
+.tile:hover{border-color:#2E3E36}
+.tile h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.tile p{color:#A9B6AF;font-size:15px;max-width:40ch}
+.t1{grid-column:span 4}.t2{grid-column:span 2}.t3{grid-column:span 2}.t4{grid-column:span 2}.t5{grid-column:span 2}.t6{grid-column:span 6}
+.ill{margin-top:auto;padding-top:26px}
+/* qris */
+.qr-ill{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.qr{width:118px;height:118px;background:#E8F0EC;border-radius:12px;padding:10px;position:relative}
+.qr svg{width:100%;height:100%}
+.qr::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:var(--mint);box-shadow:0 0 12px var(--mint);top:12px;animation:scan 2.4s ease-in-out infinite alternate}
+@keyframes scan{to{top:104px}}
+.paid{flex:1;min-width:190px;background:var(--sf2);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.paid small{color:var(--mu);font-size:12.5px}
+.paid div{font-size:24px;font-weight:600;margin:2px 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--ln);color:#C2CEC8}
+.chips span.ok{border-color:rgba(61,220,151,.4);color:var(--mint)}
+/* stock */
+.stk{display:flex;flex-direction:column;gap:12px}
+.stk div{font-size:13px}
+.stk label{display:flex;justify-content:space-between;color:#C2CEC8;margin-bottom:5px}
+.stk label span{font-family:var(--mono);color:var(--mu)}
+.stk i{display:block;height:7px;border-radius:9px;background:#1C2722;overflow:hidden}
+.stk i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--mint));border-radius:9px}
+.stk .warn label span{color:var(--warm)}
+/* profit */
+.spark{width:100%;height:84px}
+.spark path.l{stroke-dasharray:400;stroke-dashoffset:400}
+.in .spark path.l{animation:draw 1.6s var(--ease) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.big{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.big small{font-size:13px;color:var(--mint);font-family:Inter,sans-serif;margin-left:8px;font-weight:500}
+/* offline */
+.off{display:flex;align-items:center;gap:12px;background:var(--sf2);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.off + .off{margin-top:8px}
+.off em{font-style:normal;margin-left:auto;font-size:12px;font-family:var(--mono)}
+.off .dot{width:8px;height:8px;border-radius:50%}
+/* wa receipt */
+.wa{background:#0F1A15;border:1px solid var(--ln);border-radius:14px 14px 14px 4px;padding:12px 14px;font:500 12.5px/1.65 var(--mono);color:#C9D6CF;max-width:260px}
+.wa b{color:var(--tx)}
+.wa .r{display:flex;justify-content:space-between;gap:14px}
+.wa hr{border:0;border-top:1px dashed #2A3832;margin:6px 0}
+/* outlets */
+.t6{flex-direction:row;gap:40px;align-items:center}
+.t6 .txt{flex:0 0 360px}
+.outs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.out{background:var(--sf2);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.out small{color:var(--mu);font-size:12.5px;display:block}
+.out b{font-family:var(--mono);font-size:19px;font-weight:600;display:block;margin:4px 0 10px}
+.out i{display:block;height:5px;border-radius:9px;background:#1C2722;overflow:hidden}
+.out i::after{content:"";display:block;height:100%;width:var(--w);background:var(--mint)}
+
+/* quote */
+.quote{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:end;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:70px 0}
+.quote blockquote{font-family:var(--disp);font-weight:600;font-size:clamp(26px,3.4vw,44px);line-height:1.15;letter-spacing:-.025em;max-width:22ch}
+.quote blockquote::before{content:"“";color:var(--mint)}
+.quote cite{display:block;font:400 15px Inter,sans-serif;color:var(--mu);margin-top:22px;font-style:normal;letter-spacing:0}
+.quote cite b{color:var(--tx);font-weight:600}
+.stat{text-align:right}
+.stat b{display:block;font-family:var(--disp);font-size:clamp(56px,7vw,96px);line-height:1;color:var(--mint);letter-spacing:-.04em}
+.stat span{color:var(--mu);font-size:14px}
+
+/* pricing */
+.toggle{display:inline-flex;align-items:center;gap:14px;margin:0 auto 44px;font-size:15px;color:var(--mu)}
+.toggle .lb.on{color:var(--tx)}
+.sw{width:54px;height:30px;border-radius:99px;background:var(--sf2);border:1px solid #2C3A33;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mint);transition:transform .3s var(--ease)}
+.sw[aria-checked="true"]::after{transform:translateX(24px)}
+.save{font-size:12px;font-weight:600;color:#1B1203;background:var(--warm);padding:3px 9px;border-radius:99px;transition:opacity .3s}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column}
+.plan.hl{border-color:var(--mint);background:linear-gradient(180deg,rgba(61,220,151,.07),transparent 45%),var(--sf);position:relative}
+.plan.hl .tag{position:absolute;top:-12px;left:28px;background:var(--mint);color:#04130C;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.plan h3{font-size:22px;letter-spacing:-.02em}
+.plan > p{color:var(--mu);font-size:14.5px;margin:6px 0 22px;min-height:46px}
+.amt{display:flex;align-items:baseline;gap:6px;height:54px;overflow:hidden}
+.amt .n{font-size:40px;font-weight:600;letter-spacing:-.03em;display:inline-block}
+.amt .n.out{animation:nout .25s var(--ease) forwards}
+.amt .n.in{animation:nin .25s var(--ease)}
+@keyframes nout{to{transform:translateY(-60%);opacity:0}}
+@keyframes nin{from{transform:translateY(60%);opacity:0}}
+.amt span:not(.n){color:var(--mu);font-size:14px}
+.per{font-size:13px;color:var(--mu);min-height:20px;margin-bottom:22px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:#C9D6CF;margin-bottom:28px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:4px;color:var(--mint)}
+.plan .btn{margin-top:auto;width:100%}
+
+/* faq */
+.faq{max-width:780px;margin-inline:auto}
+.qa{border-bottom:1px solid var(--ln)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;text-align:left;font-size:17px;font-weight:500;min-height:44px}
+.qa button svg{flex:none;transition:transform .3s var(--ease);color:var(--mu)}
+.qa button[aria-expanded="true"] svg{transform:rotate(45deg);color:var(--mint)}
+.qa .pn{overflow:hidden;height:0;transition:height .3s var(--ease)}
+.qa .pn p{padding:0 0 22px;color:#A9B6AF;max-width:64ch}
+
+/* cta */
+.final{margin:120px auto 0;background:var(--sf);border:1px solid var(--ln);border-radius:28px;padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,rgba(61,220,151,.16),transparent);pointer-events:none}
+.final h2{font-size:clamp(32px,5vw,64px);max-width:15ch;margin:0 auto 18px;position:relative}
+.final p{color:#B4C1BA;margin-bottom:30px;position:relative}
+.final .ctas{position:relative}
+footer{padding:60px 0 90px;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:28px}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+.zl{position:fixed;right:12px;bottom:12px;z-index:50;font:500 11px/1 Inter,sans-serif;color:#C2CEC8;background:rgba(17,24,21,.88);border:1px solid var(--ln);padding:8px 11px;border-radius:999px;text-decoration:none;backdrop-filter:blur(6px)}
+.zl:hover{color:var(--mint)}
+
+@media (max-width:980px){
+  .main{grid-template-columns:1fr}
+  .t1{grid-column:span 6}.t2,.t3,.t4,.t5{grid-column:span 3}
+  .t6{flex-direction:column;align-items:stretch;gap:24px}.t6 .txt{flex:none}
+  .prices{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
+  .plan.hl{order:-1}
+  .quote{grid-template-columns:1fr;gap:30px}.stat{text-align:left}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .nav ul{display:none}
+  .hero{padding-top:118px}
+  .hero h1{font-size:clamp(38px,10vw,76px)}
+  .pill{font-size:12.5px}
+  .dash-wrap{margin-top:44px}
+  .dbody{grid-template-columns:1fr}
+  .side{display:none}
+  .main{padding:14px;gap:12px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:12px 14px}.kpi.k3{display:none}
+  .kpi .v{font-size:19px}
+  .chart{height:140px;gap:3px}
+  .bar .url{display:none}
+  .bento{grid-template-columns:1fr}
+  .t1,.t2,.t3,.t4,.t5,.t6{grid-column:auto}
+  .tile{padding:22px}
+  .outs{grid-template-columns:1fr}
+  section.s{padding-top:88px}
+  .final{padding:56px 22px;border-radius:22px;margin-top:88px}
+  .zl{font-size:10px;right:8px;bottom:8px;padding:7px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .chart .b{transform:none}
+  .spark path.l{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Kasira, beranda"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#04130C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>Kasira</a>
+    <nav aria-label="Utama"><ul><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+    <a href="#harga" class="btn btn-p">Coba gratis</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <a class="pill rv" href="#fitur"><b>Baru</b> QRIS dinamis tanpa biaya MDR tambahan</a>
+    <h1 class="rv">Kasir yang ikut <em>menghitung untung.</em></h1>
+    <p class="sub rv">Catat penjualan, terima QRIS, pantau stok, dan lihat laba bersih hari ini dari satu layar. Dibuat untuk warung, kedai, dan toko di seluruh Indonesia.</p>
+    <div class="ctas rv">
+      <a href="#harga" class="btn btn-p">Coba gratis 30 hari <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#fitur" class="btn btn-s">Lihat fitur</a>
+    </div>
+    <p class="note rv">Tanpa kartu kredit · Siap dalam 3 menit</p>
+
+    <div class="dash-wrap rv" id="dashWrap">
+      <div class="dash" role="img" aria-label="Contoh dasbor Kasira: omzet hari ini, jumlah transaksi, grafik penjualan per jam, dan daftar transaksi terbaru">
+        <div class="bar"><span></span><span></span><span></span><div class="url">app.kasira.id/kopi-teduh</div><div class="live">Langsung</div></div>
+        <div class="dbody">
+          <div class="side" aria-hidden="true">
+            <i class="a"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></i>
+            <i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>
+            <i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></i>
+            <i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>
+            <i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2" stroke-linecap="round"/></svg></i>
+          </div>
+          <div class="main">
+            <div class="head"><h3>Kopi Teduh · Dago</h3><small id="clock">Hari ini</small></div>
+            <div class="kpis">
+              <div class="kpi"><small>Omzet hari ini</small><div class="v num" id="kOmzet">Rp0</div><div class="d">+18% dari Kamis lalu</div></div>
+              <div class="kpi"><small>Transaksi</small><div class="v num" id="kTrx">0</div><div class="d">+26 dari kemarin</div></div>
+              <div class="kpi k3"><small>Rata-rata keranjang</small><div class="v num" id="kAvg">Rp0</div><div class="d">+Rp1.250</div></div>
+            </div>
+            <div class="panel">
+              <h4>Penjualan per jam <span>08.00–21.00</span></h4>
+              <div class="chart" id="chart"></div>
+              <div class="hours" id="hours"></div>
+            </div>
+            <div class="panel">
+              <h4>Transaksi langsung <span id="lastT">baru saja</span></h4>
+              <ul class="txs" id="txs" aria-live="off"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos" aria-label="Pengguna Kasira">
+  <p>Dipakai lebih dari 12.000 usaha kecil, dari Medan sampai Makassar</p>
+  <div class="mq"><div class="mq-t" id="mq"></div></div>
+</section>
+
+<section class="s" id="fitur">
+  <div class="wrap">
+    <div class="sh rv"><div class="eyebrow">Fitur</div><h2>Semua yang dibutuhkan meja kasir Anda.</h2><p>Tidak perlu mesin mahal. Cukup HP Android atau tablet yang sudah ada.</p></div>
+    <div class="bento">
+      <article class="tile t1 rv">
+        <h3>QRIS & e-wallet, langsung tercatat</h3>
+        <p>Pelanggan pindai, uang masuk, transaksi tercatat otomatis. Tidak ada lagi mencocokkan mutasi di malam hari.</p>
+        <div class="ill qr-ill">
+          <div class="qr" aria-hidden="true"><svg viewBox="0 0 21 21" shape-rendering="crispEdges" id="qrsvg"></svg></div>
+          <div class="paid"><small>Pembayaran diterima · 14.32</small><div class="num">Rp58.000</div><div class="chips"><span class="ok">QRIS</span><span>GoPay</span><span>OVO</span><span>DANA</span><span>ShopeePay</span></div></div>
+        </div>
+      </article>
+      <article class="tile t2 rv">
+        <h3>Stok yang mengingatkan</h3>
+        <p>Bahan menipis? Kasira memberi tahu sebelum habis.</p>
+        <div class="ill stk">
+          <div><label>Susu UHT 1L <span>42 pak</span></label><i style="--w:78%"></i></div>
+          <div><label>Biji kopi Gayo <span>3,1 kg</span></label><i style="--w:52%"></i></div>
+          <div class="warn"><label>Gula aren cair <span>tersisa 2</span></label><i style="--w:12%;--c:var(--warm)"></i></div>
+        </div>
+      </article>
+      <article class="tile t3 rv">
+        <h3>Laba bersih, bukan sekadar omzet</h3>
+        <p>Harga pokok dihitung per menu.</p>
+        <div class="ill">
+          <div class="big num">Rp1.946.300<small>+12%</small></div>
+          <svg class="spark" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3DDC97" stop-opacity=".25"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></linearGradient></defs><path d="M0 70 L30 62 L60 66 L90 50 L120 54 L150 40 L180 44 L210 28 L240 32 L270 16 L300 10 V84 H0Z" fill="url(#sg)"/><path class="l" d="M0 70 L30 62 L60 66 L90 50 L120 54 L150 40 L180 44 L210 28 L240 32 L270 16 L300 10" fill="none" stroke="#3DDC97" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+      </article>
+      <article class="tile t4 rv">
+        <h3>Tetap jualan saat sinyal hilang</h3>
+        <p>Mode offline menyimpan transaksi dan menyinkronkan otomatis.</p>
+        <div class="ill">
+          <div class="off"><span class="dot" style="background:var(--warm)"></span>Offline · 7 transaksi tersimpan<em style="color:var(--warm)">14.05</em></div>
+          <div class="off"><span class="dot" style="background:var(--mint)"></span>Tersinkron ke awan<em style="color:var(--mint)">14.11</em></div>
+        </div>
+      </article>
+      <article class="tile t5 rv">
+        <h3>Struk lewat WhatsApp</h3>
+        <p>Hemat kertas, pelanggan bisa pesan ulang.</p>
+        <div class="ill"><div class="wa"><b>Kopi Teduh</b> · #0214<hr><div class="r"><span>Es kopi susu ×2</span><span>36.000</span></div><div class="r"><span>Roti bakar</span><span>22.000</span></div><hr><div class="r"><b>Total</b><b>Rp58.000</b></div></div></div>
+      </article>
+      <article class="tile t6 rv">
+        <div class="txt"><h3>Satu akun, banyak cabang</h3><p>Bandingkan penjualan tiap outlet, atur hak akses karyawan, dan kirim menu baru ke semua cabang sekaligus.</p></div>
+        <div class="outs">
+          <div class="out"><small>Dago</small><b>Rp4,87 jt</b><i style="--w:88%"></i></div>
+          <div class="out"><small>Buah Batu</small><b>Rp3,12 jt</b><i style="--w:58%"></i></div>
+          <div class="out"><small>Cimahi</small><b>Rp2,40 jt</b><i style="--w:44%"></i></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="quote rv">
+      <div>
+        <blockquote>Dulu kami tutup kasir jam sebelas malam. Sekarang laporan sudah jadi sebelum lampu dimatikan.</blockquote>
+        <cite><b>Rani Pratiwi</b>, pemilik Kopi Teduh, Bandung</cite>
+      </div>
+      <div class="stat"><b>40%</b><span>antrean lebih pendek di jam sibuk</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="harga">
+  <div class="wrap">
+    <div class="sh center rv" style="text-align:center"><div class="eyebrow">Harga</div><h2>Mulai gratis. Naik kelas saat usaha tumbuh.</h2><p>Semua paket termasuk QRIS, struk WhatsApp, dan mode offline.</p></div>
+    <div style="text-align:center" class="rv">
+      <div class="toggle"><span class="lb on" id="lbM">Bulanan</span><button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Tagih tahunan"></button><span class="lb" id="lbY">Tahunan</span><span class="save" id="save" style="opacity:.35">Hemat 2 bulan</span></div>
+    </div>
+    <div class="prices">
+      <div class="plan rv">
+        <h3>Mulai</h3><p>Untuk usaha yang baru buka.</p>
+        <div class="amt"><span class="n num" data-m="0">Rp0</span><span>/bln</span></div>
+        <div class="per">Gratis selamanya</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>1 perangkat kasir</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>100 transaksi per bulan</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>QRIS & struk WhatsApp</li>
+        </ul>
+        <a href="#" class="btn btn-s">Mulai gratis</a>
+      </div>
+      <div class="plan hl rv">
+        <span class="tag">Paling dipilih</span>
+        <h3>Usaha</h3><p>Untuk kedai dan toko yang ramai setiap hari.</p>
+        <div class="amt"><span class="n num" data-m="79000">Rp79.000</span><span>/bln</span></div>
+        <div class="per" data-m="79000">Ditagih bulanan</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Kasir & transaksi tanpa batas</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Stok otomatis & pengingat</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Laporan laba bersih harian</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Ekspor ke Excel</li>
+        </ul>
+        <a href="#" class="btn btn-p">Coba 30 hari gratis</a>
+      </div>
+      <div class="plan rv">
+        <h3>Cabang</h3><p>Untuk usaha dengan lebih dari satu outlet.</p>
+        <div class="amt"><span class="n num" data-m="199000">Rp199.000</span><span>/bln</span></div>
+        <div class="per" data-m="199000">Ditagih bulanan</div>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Semua fitur paket Usaha</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Multi-outlet & perbandingan</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Hak akses per karyawan</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>API & integrasi akuntansi</li>
+        </ul>
+        <a href="#" class="btn btn-s">Hubungi kami</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="faq">
+  <div class="wrap">
+    <div class="sh center rv" style="text-align:center"><div class="eyebrow">FAQ</div><h2>Pertanyaan yang sering muncul</h2></div>
+    <div class="faq rv" id="faqList"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="final rv">
+    <h2>Tutup kasir lebih cepat malam ini.</h2>
+    <p>Daftar dalam 3 menit. Gratis 30 hari untuk paket Usaha.</p>
+    <div class="ctas"><a href="#harga" class="btn btn-p">Coba Kasira gratis</a><a href="#faq" class="btn btn-s">Tanya dulu</a></div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kasira — merek fiktif untuk demo</span><span>Dibuat untuk UMKM Indonesia</span></div></footer>
+
+<a class="zl" href="https://zullabs.co.id/prompt/" target="_blank" rel="noopener">Dibuat dari prompt Zul Labs · zullabs.co.id/prompt</a>
+
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = new Intl.NumberFormat('id-ID');
+  const rp = n => 'Rp' + fmt.format(Math.round(n));
+  const $ = s => document.querySelector(s);
+
+  // nav
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('on', scrollY > 20);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el => RM ? el.classList.add('in') : io.observe(el));
+
+  // marquee
+  const names = ['Kopi Teduh','Warung Bu Sri','Laundry Kilat 24','Toko Makmur Jaya','Mie Ayam Pak Kumis','Roti Senja','Bakso Mas Gondrong','Sate Padang Ajo'];
+  const mq = $('#mq');
+  mq.innerHTML = names.concat(names).map((n,i) => `<span${i>=names.length?' aria-hidden="true"':''}>${n}</span>`).join('');
+
+  // QR (deterministic pseudo pattern)
+  (() => {
+    const svg = $('#qrsvg'); let r = '', seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const finder = (x,y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#0A0F0D"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#E8F0EC"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0A0F0D"/>`;
+    for (let y=0;y<21;y++) for (let x=0;x<21;x++) {
+      if ((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12)) continue;
+      if (rnd() > .52) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0A0F0D"/>`;
+    }
+    svg.innerHTML = r + finder(0,0) + finder(14,0) + finder(0,14);
+  })();
+
+  // ---------- dashboard ----------
+  const HOURS = [8,9,10,11,12,13,14,15,16,17,18,19,20,21];
+  const NOW_IDX = 6; // 14.00
+  const sales = [180,320,410,380,640,720,520,0,0,0,0,0,0,0]; // ribu rupiah
+  const maxV = 900;
+  const chart = $('#chart'), hours = $('#hours');
+  chart.innerHTML = HOURS.map((h,i) => `<div class="b${i===NOW_IDX?' now':''}" style="--i:${i};height:${Math.max(sales[i]/maxV*100,1.5)}%"></div>`).join('');
+  hours.innerHTML = HOURS.map(h => `<span>${String(h).padStart(2,'0')}</span>`).join('');
+  const bars = chart.children;
+
+  const MENU = [
+    ['Es kopi susu',18000],['Kopi tubruk',12000],['Roti bakar cokelat',22000],['Matcha latte',26000],
+    ['Nasi goreng kampung',28000],['Teh tarik',15000],['Pisang goreng keju',17000],['Americano',20000],['Indomie telur',16000]
+  ];
+  const PAY = ['QRIS','Tunai','GoPay','QRIS','OVO','QRIS','DANA'];
+  const ICON = {
+    QRIS:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>',
+    Tunai:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>',
+    ew:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 7h14a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V7zM4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.2" fill="currentColor"/></svg>'
+  };
+  let seed = 42; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd()*a.length)];
+  let min = 14*60 + 18;
+  const clock = $('#clock');
+  const hhmm = m => String(Math.floor(m/60)).padStart(2,'0') + '.' + String(m%60).padStart(2,'0');
+  const makeTx = () => {
+    const [name, price] = pick(MENU); const q = 1 + Math.floor(rnd()*3); const p = pick(PAY);
+    min += 1 + Math.floor(rnd()*3);
+    return {name, q, p, total: price*q, t: hhmm(min)};
+  };
+  const txHTML = (tx, isNew) => `<li class="tx${isNew?' new':''}"><span class="ic">${ICON[tx.p] || ICON.ew}</span><div><b>${tx.name} ×${tx.q}</b><small>${tx.p} · ${tx.t}</small></div><span class="tamt num">${rp(tx.total)}</span></li>`;
+  const txs = $('#txs');
+  const initial = []; for (let i=0;i<5;i++) initial.push(makeTx());
+  txs.innerHTML = initial.reverse().map(t => txHTML(t,false)).join('');
+  clock.textContent = 'Kamis · ' + hhmm(min) + ' WIB';
+
+  const kO = $('#kOmzet'), kT = $('#kTrx'), kA = $('#kAvg');
+  const state = {omzet:0, trx:0};
+  const FINAL_O = 4872500, FINAL_T = 214;
+  const render = () => { kO.textContent = rp(state.omzet); kT.textContent = fmt.format(Math.round(state.trx)); kA.textContent = state.trx ? rp(state.omzet/state.trx) : 'Rp0'; };
+  const ease = t => 1 - Math.pow(1-t,3);
+  const tween = (to, dur, done) => {
+    const from = {...state}; const t0 = performance.now();
+    const step = now => {
+      const k = Math.min((now - t0)/dur, 1), e = ease(k);
+      for (const key in to) state[key] = from[key] + (to[key]-from[key]) * e;
+      render(); if (k < 1) requestAnimationFrame(step); else done && done();
+    };
+    requestAnimationFrame(step);
+  };
+
+  let started = false, visible = false, timer = null;
+  const tick = () => {
+    timer = null;
+    if (!visible || document.hidden) return;
+    const tx = makeTx();
+    txs.insertAdjacentHTML('afterbegin', txHTML(tx,true));
+    while (txs.children.length > 5) txs.lastElementChild.remove();
+    clock.textContent = 'Kamis · ' + tx.t + ' WIB';
+    tween({omzet: state.omzet + tx.total, trx: state.trx + 1}, 600);
+    sales[NOW_IDX] = Math.min(sales[NOW_IDX] + tx.total/1000, maxV*.97);
+    bars[NOW_IDX].style.height = (sales[NOW_IDX]/maxV*100) + '%';
+    schedule();
+  };
+  const schedule = () => { if (!timer && !RM) timer = setTimeout(tick, 2400); };
+  const startDash = () => {
+    started = true;
+    if (RM) { state.omzet = FINAL_O; state.trx = FINAL_T; render(); return; }
+    chart.classList.add('grow');
+    tween({omzet: FINAL_O, trx: FINAL_T}, 1800, schedule);
+  };
+  new IntersectionObserver(es => {
+    visible = es[0].isIntersecting;
+    if (visible && !started) startDash();
+    else if (visible && started) schedule();
+  }, {threshold:.25}).observe($('#dashWrap'));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && started && visible) schedule(); });
+
+  // ---------- pricing toggle ----------
+  const sw = $('#sw'), save = $('#save');
+  let yearly = false;
+  const setPrices = () => {
+    document.querySelectorAll('.amt .n').forEach(n => {
+      const m = +n.dataset.m, v = yearly ? m*10/12 : m, txt = rp(v);
+      if (n.textContent === txt) return;
+      if (RM) { n.textContent = txt; return; }
+      n.classList.remove('in'); n.classList.add('out');
+      setTimeout(() => { n.textContent = txt; n.classList.remove('out'); void n.offsetWidth; n.classList.add('in'); }, 250);
+    });
+    document.querySelectorAll('.per[data-m]').forEach(p => { p.textContent = yearly ? rp(+p.dataset.m*10) + ' ditagih per tahun' : 'Ditagih bulanan'; });
+    sw.setAttribute('aria-checked', yearly);
+    $('#lbM').classList.toggle('on', !yearly); $('#lbY').classList.toggle('on', yearly);
+    save.style.opacity = yearly ? 1 : .35;
+  };
+  sw.addEventListener('click', () => { yearly = !yearly; setPrices(); });
+  $('#lbM').addEventListener('click', () => { yearly = false; setPrices(); });
+  $('#lbY').addEventListener('click', () => { yearly = true; setPrices(); });
+  $('#lbM').style.cursor = $('#lbY').style.cursor = 'pointer';
+
+  // ---------- FAQ ----------
+  const FAQ = [
+    ['Apakah saya perlu membeli mesin kasir khusus?','Tidak. Kasira berjalan di HP Android, iPhone, tablet, atau laptop yang sudah Anda miliki. Printer struk Bluetooth boleh dipakai, tapi tidak wajib karena struk bisa dikirim lewat WhatsApp.'],
+    ['Berapa biaya QRIS-nya?','Biaya MDR mengikuti ketentuan Bank Indonesia (0% untuk transaksi usaha mikro sampai batas tertentu). Kasira tidak menambah potongan apa pun di atasnya.'],
+    ['Bagaimana kalau internet mati?','Mode offline tetap mencatat transaksi tunai dan menyimpannya di perangkat. Begitu sinyal kembali, data otomatis tersinkron ke awan.'],
+    ['Apakah data penjualan saya aman?','Data dienkripsi saat dikirim dan disimpan, dicadangkan setiap hari, dan hanya bisa dibuka oleh akun yang Anda beri akses.'],
+    ['Bisa pindah dari aplikasi kasir lain?','Bisa. Unggah daftar menu dan stok dari Excel atau CSV, tim kami membantu impor gratis untuk paket Usaha dan Cabang.'],
+    ['Bisakah berhenti langganan kapan saja?','Ya. Tidak ada kontrak. Jika berhenti, akun turun ke paket Mulai dan data Anda tetap bisa diekspor.']
+  ];
+  const list = $('#faqList');
+  list.innerHTML = FAQ.map(([q,a],i) => `<div class="qa"><button aria-expanded="false" aria-controls="p${i}" id="q${i}">${q}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="pn" id="p${i}" role="region" aria-labelledby="q${i}" hidden><p>${a}</p></div></div>`).join('');
+  list.querySelectorAll('.qa button').forEach(b => b.addEventListener('click', () => {
+    const p = b.nextElementSibling, open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', !open);
+    if (!open) {
+      p.hidden = false; const h = p.scrollHeight; p.style.height = '0px';
+      requestAnimationFrame(() => { p.style.height = h + 'px'; });
+      const end = () => { p.style.height = 'auto'; p.removeEventListener('transitionend', end); };
+      RM ? (p.style.height = 'auto') : p.addEventListener('transitionend', end);
+    } else {
+      p.style.height = p.scrollHeight + 'px'; void p.offsetHeight; p.style.height = '0px';
+      const end = () => { p.hidden = true; p.removeEventListener('transitionend', end); };
+      RM ? (p.hidden = true) : p.addEventListener('transitionend', end);
+    }
+  }));
+})();
+</script>
+</body>
+</html>
