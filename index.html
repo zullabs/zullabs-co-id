@@ -25,14 +25,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "PT Zul Labs Teknologi",
-    "alternateName": "Zul Labs",
-    "url": "https://zullabs.co.id/",
-    "email": "admin@zullabs.co.id",
-    "description": "Studio video AI, aplikasi mobile & web, alat kerja digital, dan cetak 3D presisi.",
-    "address": { "@type": "PostalAddress", "streetAddress": "Jl. KH Dewantara Blok C11 RT/RW 001/001, Kel. Pandan Wangi", "addressLocality": "Pandan, Kab. Tapanuli Tengah", "addressRegion": "Sumatera Utara", "postalCode": "22611", "addressCountry": "ID" },
-    "sameAs": ["https://www.instagram.com/zullabs.id/", "https://www.youtube.com/@zullabs"]
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://zullabs.co.id/#org",
+        "name": "PT Zul Labs Teknologi",
+        "alternateName": "Zul Labs",
+        "url": "https://zullabs.co.id/",
+        "email": "admin@zullabs.co.id",
+        "description": "Studio video AI, aplikasi mobile & web, alat kerja digital, produk SaaS TitikBilas, dan cetak 3D presisi.",
+        "address": { "@type": "PostalAddress", "streetAddress": "Jl. KH Dewantara Blok C11 RT/RW 001/001, Kel. Pandan Wangi", "addressLocality": "Pandan, Kab. Tapanuli Tengah", "addressRegion": "Sumatera Utara", "postalCode": "22611", "addressCountry": "ID" },
+        "sameAs": ["https://www.instagram.com/zullabs.id/", "https://www.youtube.com/@zullabs", "https://titikbilas.com/"],
+        "owns": [{ "@id": "https://titikbilas.com/#app" }]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://titikbilas.com/#app",
+        "name": "TitikBilas",
+        "alternateName": "TitikBilas Laundry OS",
+        "url": "https://titikbilas.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Android, Web, iOS",
+        "description": "Aplikasi kasir laundry Indonesia beli putus dan langganan SaaS dengan cetak struk Bluetooth 58/80mm, nota WhatsApp otomatis, portal jemput GPS, dan Radar Anti-Curang Owner.",
+        "creator": { "@id": "https://zullabs.co.id/#org" },
+        "publisher": { "@id": "https://zullabs.co.id/#org" },
+        "sameAs": ["https://www.youtube.com/@titikbilasid", "https://www.instagram.com/titikbilas.id/"]
+      }
+    ]
   }
   </script>
 </head>
@@ -107,7 +126,7 @@
             <p class="door__n mono">03 / 04 · Tools</p>
             <h3>Alat kerja digital</h3>
             <p>Alat siap pakai untuk kerja kantoran dan produktivitas AI. Lebih sedikit klik, lebih banyak selesai.</p>
-            <p class="tags mono">GasPDF · AI Agent · Template</p>
+            <p class="tags mono">TitikBilas · GasPDF · AI Agent</p>
           </article>
           <article class="door" data-door="3" data-from="0.8975" data-to="2">
             <p class="door__n mono">04 / 04 · Cetak 3D</p>
@@ -153,6 +172,18 @@
           </figcaption>
         </figure>
 
+        <figure class="reel__item reel__item--wide" data-r>
+          <a class="reel__link" href="https://titikbilas.com/" target="_blank" rel="noopener" aria-label="Buka situs resmi TitikBilas — Aplikasi Kasir Laundry Beli Putus">
+            <img class="reel__media" src="media/titikbilas.jpg" alt="Tampilan TitikBilas, aplikasi kasir laundry beli putus dengan struk Bluetooth, nota WhatsApp otomatis, dan portal jemput GPS" loading="lazy" />
+          </a>
+          <figcaption>
+            <p class="mono">Dev &amp; SaaS · Produk Resmi · Tayang</p>
+            <h3><a class="reel__title-link" href="https://titikbilas.com/" target="_blank" rel="noopener">TitikBilas</a></h3>
+            <p>Aplikasi kasir laundry Indonesia beli putus &amp; SaaS: struk Bluetooth 58/80mm, nota WhatsApp otomatis 24/7, portal jemput GPS, dan Radar Anti-Curang Owner.</p>
+            <p class="reel__meta mono"><a class="link" href="https://titikbilas.com/" target="_blank" rel="noopener">Kunjungi titikbilas.com →</a> <span class="muted">·</span> <a class="link" href="https://titikbilas.com/app/" target="_blank" rel="noopener">Coba Demo 1-Klik</a></p>
+          </figcaption>
+        </figure>
+
         <figure class="reel__item reel__item--tall reel__item--late" data-r>
           <video class="reel__media" data-autoplay muted loop playsinline preload="none" poster="media/luma.jpg" aria-label="Cuplikan iklan LUMA">
             <source src="media/luma.mp4" type="video/mp4" />
@@ -180,7 +211,7 @@
           <li data-r><span class="mono">06</span><b>MVP aplikasi navigasi motor</b><span>Aplikasi Flutter: peta, rute, dan dasbor perjalanan</span><span class="mono">Dev · Selesai</span></li>
           <li data-r><span class="mono">07</span><b>GasPDF</b><span>19 alat PDF dalam satu halaman, termasuk ringkasan AI</span><span class="mono">Tools · Tayang</span></li>
           <li data-r><span class="mono">08</span><b>SupervisiAja</b><span>Platform AI merancang produk digital dari ide sampai PRD</span><span class="mono">Dev · Tayang</span></li>
-          <li data-r><span class="mono">09</span><b>Titik Bilas</b><span>SaaS laundry: web kasir dan aplikasi mobile pelanggan</span><span class="mono">Dev · Pengembangan</span></li>
+          <li data-r><span class="mono">09</span><b><a class="index__link" href="https://titikbilas.com/" target="_blank" rel="noopener">TitikBilas</a></b><span>Aplikasi kasir laundry beli putus &amp; SaaS: struk Bluetooth, nota WA otomatis, portal jemput GPS</span><span class="mono"><a class="link" href="https://titikbilas.com/" target="_blank" rel="noopener">titikbilas.com ↗</a></span></li>
           <li data-r><span class="mono">10</span><b>NOOR &amp; LUMA</b><span>Iklan vertikal 20 detik berbasis AI untuk merek contoh</span><span class="mono">Studio · Selesai</span></li>
           <li data-r><span class="mono">11</span><b>Produk digital di Lynk.id</b><span>E-book &amp; kelas: AI Influencer, 100 Prompt Kerja Kantoran</span><span class="mono">Tools · Tayang</span></li>
         </ol>
@@ -254,7 +285,7 @@
   <footer class="foot">
     <p class="mono">© 2026 PT Zul Labs Teknologi · NIB 1810260016169</p>
     <p class="muted">Jl. KH Dewantara Blok C11 RT/RW 001/001, Kel. Pandan Wangi, Kec. Pandan, Kab. Tapanuli Tengah, Sumatera Utara 22611</p>
-    <p><a href="kebijakan-privasi.html">Kebijakan privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; ketentuan</a> · <a href="profil/">Profil perusahaan</a> · <span class="muted">Dibuat di Indonesia</span></p>
+    <p><a href="https://titikbilas.com/" target="_blank" rel="noopener">TitikBilas</a> · <a href="kebijakan-privasi.html">Kebijakan privasi</a> · <a href="syarat-ketentuan.html">Syarat &amp; ketentuan</a> · <a href="profil/">Profil perusahaan</a> · <span class="muted">Dibuat di Indonesia</span></p>
   </footer>
 
   <script type="module" src="v3/app.js"></script>
