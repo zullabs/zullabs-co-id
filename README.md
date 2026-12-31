@@ -1,8 +1,11 @@
 # zullabs.co.id — situs resmi PT Zul Labs Teknologi
 
-Situs statis tanpa build. Beranda (v2, 14 Nov 2026): gaya gelap sinematik, satu file `index.html` (CSS/JS inline, GSAP + Lenis dari CDN), aset di `media/`. Halaman legal & 404 masih memakai `assets/styles.css`.
+Situs statis (GitHub Pages). Beranda dan halaman jasa memakai desain "Studio Terang" (31 Des 2026).
 
-- `index.html` — empat pintu (Studio, Dev, Tools, 3D), karya, ulasan klien, riwayat kerja, katalog cetak 3D, kontak
+- `index.html` — beranda, ditulis langsung
+- `video/`, `web-app/`, `cetak-3d/`, `profil/` — DIHASILKAN dari `terang/src/halaman.py`; jangan sunting `index.html`-nya langsung
+- `terang/` — CSS, JS gabungan, dan sumbernya di `src/`. Setelah mengubah sumber: `ESBUILD=/jalur/esbuild bash terang/bangun.sh`
+- `v3/` — desain lama; `v3/vendor/` (Three.js, Lenis) masih dipakai saat membangun, dan `404.html` masih memakai gaya v3
 - `media/` — video & foto; foto katalog 3D = ilustrasi Wikimedia Commons (atribusi di halaman)
 - `kebijakan-privasi.html`, `syarat-ketentuan.html` — halaman legal (UU PDP No. 27/2022)
 - `CNAME` — domain kustom GitHub Pages (zullabs.co.id)
