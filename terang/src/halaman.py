@@ -154,7 +154,7 @@ video = f'''<section class="buka buka--video">
 
 # ---------- WEB ----------
 DEMO = [
- ("karakter", "Karakter", "https://zullabs-id.github.io/interactive-character-hero/", "Karakter yang menoleh dan bereaksi mengikuti kursor. Gerakkan kursor Anda di dekatnya."),
+ ("coach-reagen", "Coach Reagen", "https://reagen.zullabs.co.id/", "Situs portofolio seorang coach. Karakternya menoleh dan bereaksi mengikuti kursor Anda."),
  ("jejak3d", "Jejak3D", "https://jejak3d.web.app/", "Ubah tempat atau jalur pendakian mana pun menjadi peta 3D siap cetak. Coba ketik Danau Toba."),
  ("titikbilas-app", "TitikBilas", "https://titikbilas.com/app/", "Kasir laundry. Pilih Coba Demo 1-Klik untuk masuk tanpa mendaftar."),
  ("supervisiaja", "SupervisiAja", "https://supervisiai-ja-7bf7f.web.app/", "Ruang kerja untuk membuat produk digital dengan bantuan AI.")]
@@ -175,7 +175,7 @@ web = f'''<section class="buka buka--web">
 </section>
 <section class="demo" id="bukti" data-demo-ruang aria-label="Demo yang bisa dicoba">
   <div class="demo__tabs" role="group" aria-label="Pilih demo">{tab}</div>
-  <div class="demo__layar" data-layar><img src="../media/demo-karakter.jpg" width="1440" height="900" alt="" data-demo-gambar /><button type="button" class="btn btn--hot demo__mulai" data-demo-mulai>Coba langsung</button></div>
+  <div class="demo__layar" data-layar><img src="../media/demo-coach-reagen.jpg" width="1440" height="900" alt="" data-demo-gambar /><button type="button" class="btn btn--hot demo__mulai" data-demo-mulai>Coba langsung</button></div>
   <div class="demo__ket"><p data-demo-ket aria-live="polite">{DEMO[0][3]}</p><a class="tonton" data-demo-luar href="{DEMO[0][2]}" {LUAR}>Buka di tab baru</a></div>
 </section>
 <section class="produk" aria-labelledby="produk-h"><h2 id="produk-h" class="judul">Produk kami sendiri, dari nol sampai tayang</h2>
