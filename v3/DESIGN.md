@@ -50,7 +50,7 @@ Pembaruan opsi **1A**: mempertahankan identitas khas v3 *"Lapis demi Lapis"* (Th
    - 3 Paket Jasa (Reels & Iklan 9:16 · Launch & Demo Produk ⭐ · Seri Tutorial & Onboarding) dengan harga transparan ID + opsi proyek global, estimasi waktu, & tombol pesan WA per paket.
    - FAQ khusus klien video & CTA akhir.
 3. **`/web-app/` (Halaman Jualan Jasa Pembuatan Website, Aplikasi Mobile & Integrasi AI)**
-   - Hero + showcase produk live (`TitikBilas` + Demo 1-Klik, `GasPDF`, `Jejak3D`, `Interactive Character Hero`, `SupervisiAja`).
+   - Hero + showcase produk live (`TitikBilas` + Demo 1-Klik, `GasPDF`, `Jejak3D`, `Interactive Character Hero`).
    - 3 Paket Jasa (Landing Page Interaktif Kelas Studio ⭐ Rp2.900.000 promo / Rp4.500.000 normal · Asisten Chat AI & Otomasi UMKM mulai Rp1.500.000 · Aplikasi Mobile Flutter / Web App & SaaS Custom).
    - Blok **"Standar Keamanan & Kredensial Terverifikasi"** (Fortinet NSE 3, IBM Cybersecurity Fundamentals, AttackIQ AI Security, Cisco Modern AI & Cybersecurity, Elements of AI + tautan verifikasi Credly).
    - FAQ & CTA WA per paket.

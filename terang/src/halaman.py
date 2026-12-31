@@ -156,8 +156,7 @@ video = f'''<section class="buka buka--video">
 DEMO = [
  ("coach-reagen", "Coach Reagen", "https://reagen.zullabs.co.id/", "Situs portofolio seorang coach. Karakternya menoleh dan bereaksi mengikuti kursor Anda."),
  ("jejak3d", "Jejak3D", "https://jejak3d.web.app/", "Ubah tempat atau jalur pendakian mana pun menjadi peta 3D siap cetak. Coba ketik Danau Toba."),
- ("titikbilas-app", "TitikBilas", "https://titikbilas.com/app/", "Kasir laundry. Pilih Coba Demo 1-Klik untuk masuk tanpa mendaftar."),
- ("supervisiaja", "SupervisiAja", "https://supervisiai-ja-7bf7f.web.app/", "Ruang kerja untuk membuat produk digital dengan bantuan AI.")]
+ ("titikbilas-app", "TitikBilas", "https://titikbilas.com/app/", "Kasir laundry. Pilih Coba Demo 1-Klik untuk masuk tanpa mendaftar.")]
 tab = "".join(f'<button type="button" class="demo__tab" data-demo="{u}" data-gambar="../media/demo-{f}.jpg" data-ket="{escape(k)}" aria-pressed="{"true" if i == 0 else "false"}">{n}</button>' for i, (f, n, u, k) in enumerate(DEMO))
 KRED = [
  ("Fortinet NSE 3, FortiGate 7.6 Operator", "Keamanan jaringan, firewall, dan kontrol akses. Lulus NSE 1 sampai 3.", "", "Kode 0727174623ZZ"),
@@ -170,7 +169,7 @@ def kredensial(judul, ket):
     return f'<section class="kred" id="kredensial" aria-labelledby="kred-h"><div><h2 id="kred-h" class="judul">{judul}</h2><p>{ket}</p></div><ul>' + "".join(f'<li><h3>{n}</h3><p>{k}</p>' + (f'<a href="{u}" {LUAR}>{t}<span class="sr">, {n}</span></a>' if u else f'<span>{t}</span>') + '</li>' for n, k, u, t in KRED) + '</ul></section>'
 web = f'''<section class="buka buka--web">
   <h1>Jangan percaya dulu. Coba saja.</h1>
-  <div class="buka__teks"><p>Kami membuat landing page, aplikasi, dan asisten chat untuk usaha Anda. Empat karya di bawah ini sudah tayang, dan bisa langsung Anda coba.</p>
+  <div class="buka__teks"><p>Kami membuat landing page, aplikasi, dan asisten chat untuk usaha Anda. Tiga karya di bawah ini sudah tayang, dan bisa langsung Anda coba.</p>
   <div class="aksi"><a class="btn btn--hot" href="#paket">Lihat paket dan harga</a><a class="btn btn--line" href="#kontak">Ceritakan kebutuhan</a></div></div>
 </section>
 <section class="demo" id="bukti" data-demo-ruang aria-label="Demo yang bisa dicoba">
@@ -216,7 +215,7 @@ cetak = f'''<section class="vas" data-vas-ruang>
 
 # ---------- PROFIL ----------
 FAKTA = [("Nama badan hukum", "PT Zul Labs Teknologi"), ("Merek", "Zul Labs"), ("Bentuk", "Perseroan Perorangan, PMDN"), ("Direktur", "Zulhendra"), ("Pengesahan Kemenkum", "AHU-A132220.AH.01.30.Tahun 2026"), ("Bidang usaha (KBLI)", "62199, Aktivitas Pemrograman Komputer Lainnya"), ("Alamat", "Jl. KH Dewantara Blok C11, RT/RW 001/001, Kel. Pandan Wangi, Kec. Pandan, Kab. Tapanuli Tengah, Sumatera Utara 22611"), ("Situs resmi", '<a href="../">zullabs.co.id</a>, <a href="https://titikbilas.com/">titikbilas.com</a>')]
-LINI = [("../video/", "Video", "Demo produk, iklan, animasi penjelasan, dan seri tutorial."), ("../web-app/", "Website dan aplikasi", "Landing page, aplikasi web dan Android, serta asisten chat AI. Dibangun dengan React, TypeScript, Firebase, dan Flutter."), ("../web-app/index.html#bukti", "Produk sendiri", "TitikBilas untuk laundry, GasPDF dengan 19 alat PDF, Jejak3D untuk peta 3D, dan SupervisiAja."), ("../cetak-3d/", "Cetak 3D", "Purwarupa, casing, miniatur, dan dekorasi dari PLA atau PETG.")]
+LINI = [("../video/", "Video", "Demo produk, iklan, animasi penjelasan, dan seri tutorial."), ("../web-app/", "Website dan aplikasi", "Landing page, aplikasi web dan Android, serta asisten chat AI. Dibangun dengan React, TypeScript, Firebase, dan Flutter."), ("../web-app/index.html#bukti", "Produk sendiri", "TitikBilas untuk laundry, GasPDF dengan 19 alat PDF, dan Jejak3D untuk peta 3D."), ("../cetak-3d/", "Cetak 3D", "Purwarupa, casing, miniatur, dan dekorasi dari PLA atau PETG.")]
 profil = f'''<section class="papan"><h1>PT Zul Labs Teknologi</h1><div><p>Studio video, web, aplikasi, dan cetak 3D dari Pandan, Tapanuli Tengah. Kami bekerja untuk klien di dalam dan luar negeri, sebagai perusahaan resmi.</p><div class="aksi"><a class="btn btn--ink" href="#legalitas">Lihat legalitas</a><a class="btn btn--line" href="#kontak">Ajukan kerja sama</a></div></div></section>
 <section class="legal" id="legalitas" aria-labelledby="legal-h"><h2 id="legal-h" class="judul">Legalitas</h2><p class="legal__nib"><span>Nomor Induk Berusaha</span>1810260016169</p><dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in FAKTA)}</dl><p class="legal__kaki">Setiap proyek dapat disertai penawaran, perjanjian cakupan kerja, dan invoice resmi.</p></section>
 <section class="lini" aria-labelledby="lini-h"><h2 id="lini-h" class="judul">Yang kami kerjakan</h2>{"".join(f'<a href="{u}"><h3>{n}</h3><p>{k}</p></a>' for u, n, k in LINI)}</section>
