@@ -120,7 +120,7 @@ export function createCetak(canvas, { reduced = false } = {}) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.6 : 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    if (mobile) camera.setViewOffset(w, h, 0, h * 0.18, w, h); else camera.setViewOffset(w, h, -w * 0.2, 0, w, h);
+    if (mobile) camera.setViewOffset(w, h, 0, h * 0.27, w, h); else camera.setViewOffset(w, h, -w * 0.2, 0, w, h);
     camera.updateProjectionMatrix();
     const tf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const usableW = mobile ? 0.92 : 0.56, usableH = mobile ? 0.62 : 0.86;

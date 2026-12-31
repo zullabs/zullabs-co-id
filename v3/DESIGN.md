@@ -1,54 +1,66 @@
-# zullabs.co.id v3 — "Lapis demi Lapis"
+# zullabs.co.id v3.5 — "Lapis demi Lapis × Studio Showcase"
+
+Pembaruan opsi **1A**: mempertahankan identitas khas v3 *"Lapis demi Lapis"* (Three.js r170 + Lenis), memadatkan panggung cetak 3D agar pengunjung cepat masuk ke layanan & karya, lalu mengadopsi DNA showcase visual **RunwayML** (media penuh & antarmuka tenang) + kartu terstruktur **Framer** (permukaan arang `#141414`, border hairline `#262626`, tombol pil kontras tinggi) dan memecah alur jualan ke halaman khusus per jasa.
 
 ## Kartu konsep
 
-- **Idea:** Zul Labs membangun semuanya lapis demi lapis: video, aplikasi, alat, sampai benda fisik.
-- **Anchor:** Zul Labs benar-benar mencetak 3D (PLA/PETG, layer 0,4 mm). Merek lain tidak bisa meminjam konsep ini.
-- **Metaphor:** printer FDM dan slicer: G-code, nozel panas, garis lapisan, pratinjau jalur.
-- **Signature:**
-  - Huruf Z 3D dicetak mengikuti scroll: nozel menelusuri tepi, lapisan teratas menyala jingga.
-  - Setelah selesai, Z mendingin lalu terurai menjadi 4 lempeng, yaitu 4 pintu (Studio, Dev, Tools, 3D).
-  - Saat diam, printer tetap bekerja mencetak lapisan awal (intro) dan nozel terus menelusuri jalur.
-- **Emotion (3 dtk pertama):** "mesin presisi sedang bekerja untuk saya": tenang, hangat, teknis.
-- **Motion verb:** *mengendap seperti filamen*. Elemen muncul dari bawah ke atas lewat clip, tidak pernah fade-up generik.
-- **Screenshot:** Z setengah tercetak, lapisan atas menyala, garis pratinjau jingga di atasnya, dan HUD G-code di pojok.
+- **Idea:** Satu studio rekayasa yang membangun produk digital dan visual lapis demi lapis — dari video demo SaaS & iklan AI, website & aplikasi mobile, hingga benda cetak 3D.
+- **Anchor:** Hanya Zul Labs yang memadukan tiga lini kerja nyata dalam satu atap PT Perorangan Indonesia (PT Zul Labs Teknologi, NIB `1810260016169`) dengan bukti terverifikasi: Upwork 5,0 ★ Top Rated, produk SaaS tayang (`TitikBilas`, `GasPDF`), dan printer FDM fisik.
+- **Metaphor:** Bed printer presisi + layar monitoring ruang sunting (RunwayML cinema frame + Framer dark artboard).
+- **Signature (dipertahankan & dipadatkan):**
+  - Huruf Z 3D dicetak mengikuti scroll, kini dalam rentang padat **`310vh`** (desktop) / **`280vh`** (mobile) — bukan `760vh` — sehingga panggung tetap memukau tanpa menahan pengunjung terlalu lama.
+  - Di layar pertama (above the fold), pengunjung langsung bisa melompat ke halaman jasa (`/video/`, `/web-app/`, `/cetak-3d/`) atau melihat Showreel.
+- **Emotion (3 dtk pertama):** Presisi, meyakinkan, dan langsung jelas jasa apa yang bisa dibeli hari ini.
+- **Motion verb:** *mengendap seperti filamen* (clip-path reveal dari bawah ke atas, ease `cubic-bezier(.2,.7,0,1)`).
 
-## Sistem
+## Sistem Desain (Warisan v3 + RunwayML + Framer)
 
-| Peran | Hex |
-|---|---|
-| ground | `#0D0D0B` (bed printer gelap) |
-| ground-2 | `#151512` |
-| ink | `#EEEAE2` (PLA bone) |
-| muted | `#8E897F` |
-| line | `#2B2A26` |
-| hot | `#FF5B1F` (nozel 215 °C), satu-satunya aksen |
+| Peran | Hex | Referensi |
+|---|---|---|
+| `ground` | `#0D0D0B` | Bed printer gelap (v3) |
+| `surface-1` | `#141414` | Kartu & panel showcase (Framer) |
+| `surface-2` | `#1B1B18` | Panel hover / sorotan halus |
+| `ink` | `#EEEAE2` | Teks utama PLA bone (v3) |
+| `muted` | `#9A9489` | Teks pendukung kontras ≥ 5.5:1 di `#0D0D0B` |
+| `line` | `#272724` | Garis batas tipis 1px (RunwayML/Framer) |
+| `hot` | `#FF5B1F` | Satu-satunya aksen chromatic (nozel 215 °C) |
 
-**Huruf:**
-- Archivo lebar 112–125: display industrial.
-- Instrument Serif italic: suara manusia, mis. "lapis demi lapis".
-- JetBrains Mono: G-code, label, dan angka.
+**Tipografi:**
+- **Display & UI:** `Archivo` variable (`wdth 62..125`, `wght 300..900`) dengan negative tracking `-0.03em` s.d. `-0.04em` (gaya poster Framer/RunwayML).
+- **Suara Manusia / Editorial:** `Instrument Serif` italic untuk aksen frasa kunci.
+- **Teknis / Data / Harga:** `JetBrains Mono` untuk G-code, metadata durasi, harga, dan angka tabular.
 
-**Grid & bentuk:**
-- 12 kolom dengan gutter `clamp(16px,2vw,28px)`.
-- Radius 0 pada kartu (presisi mesin); pil hanya untuk tombol.
+**Aturan anti-tampilan-AI:**
+- Maksimal **1 warna aksen** (`#FF5B1F`); nol gradien ungu-biru generik; nol shadow neon melayang.
+- Radius tajam terukur (`0px` pada frame video full-bleed RunwayML, `12px` pada kartu paket Framer, `999px` pil hanya untuk tombol aksi & filter).
+- Media karya nyata (video MP4 + screenshot asli produk), nol screenshot palsu buatan CSS.
 
-**Gerak:**
-- Ease `cubic-bezier(.2,.7,0,1)`, durasi 0,9 dtk.
-- Satu pengendali (`p` = progres section `#cetak`) memetakan potongan, panas, ledakan, kamera, teks, dan HUD.
+## Arsitektur Halaman & Funnel Penjualan
 
-**Fase `p`:**
-- 0–0,50: cetak;
-- 0,50–0,58: mendingin;
-- 0,58–0,70: terurai;
-- 0,62–1: pintu 1–4 bergiliran.
+1. **`/` (Beranda — Pintu Masuk & Showreel)**
+   - Navbar responsif + **mobile drawer menu** (memperbaiki bug menu hilang di `< 820px`).
+   - Hero 3D "Lapis demi Lapis" (padat `310vh`) + pintasan cepat ke 3 jasa utama (`/video/`, `/web-app/`, `/cetak-3d/`).
+   - **Trust Strip 1 baris** (PT Zul Labs Teknologi NIB resmi · Upwork 5,0 ★ Top Rated · 4 Kredensial Terverifikasi Credly & Fortinet NSE 3).
+   - **Pintu Jasa (Framer Bento Cards):** 3 kartu jasa utama (`Video & Iklan AI`, `Website & Aplikasi`, `Alat & Cetak 3D`) lengkap dengan estimasi harga mulai & tautan langsung ke halaman masing-masing.
+   - **Showcase Karya (RunwayML Cinema Grid):** Filter kategori (`Semua`, `Video & Iklan`, `Web & Aplikasi`) + Showreel 2026 besar + Relayline, Kova, TitikBilas, GasPDF, NOOR, LUMA dengan pemutar video inline & kontrol suara/lightbox.
+   - **Daftar 11+ Proyek Terverifikasi**, **Ulasan Asli Upwork**, **Cara Kerja 3 Lapis**, dan **CTA WhatsApp Pintar** (pilih layanan → pesan WA pra-isi otomatis).
+2. **`/video/` (Halaman Jualan Jasa Video Editing, Demo SaaS & Iklan AI)**
+   - Hero + Showreel 2026 penuh dengan kontrol putar/suara.
+   - Galeri karya video per kategori (SaaS Launch 16:9: Relayline, Kova, PulseFlow; Explainer: Decoy Effect; Iklan Vertikal 9:16: NOOR, LUMA).
+   - 3 Paket Jasa (Reels & Iklan 9:16 · Launch & Demo Produk ⭐ · Seri Tutorial & Onboarding) dengan harga transparan ID + opsi proyek global, estimasi waktu, & tombol pesan WA per paket.
+   - FAQ khusus klien video & CTA akhir.
+3. **`/web-app/` (Halaman Jualan Jasa Pembuatan Website, Aplikasi Mobile & Integrasi AI)**
+   - Hero + showcase produk live (`TitikBilas` + Demo 1-Klik, `GasPDF`, `Jejak3D`, `Interactive Character Hero`, `SupervisiAja`).
+   - 3 Paket Jasa (Landing Page Interaktif Kelas Studio ⭐ Rp2.900.000 promo / Rp4.500.000 normal · Asisten Chat AI & Otomasi UMKM mulai Rp1.500.000 · Aplikasi Mobile Flutter / Web App & SaaS Custom).
+   - Blok **"Standar Keamanan & Kredensial Terverifikasi"** (Fortinet NSE 3, IBM Cybersecurity Fundamentals, AttackIQ AI Security, Cisco Modern AI & Cybersecurity, Elements of AI + tautan verifikasi Credly).
+   - FAQ & CTA WA per paket.
+4. **`/cetak-3d/` (Halaman Jasa Cetak 3D Presisi)**
+   - Memindahkan katalog 6 produk + panduan bahan PLA/PETG + pengiriman seluruh Indonesia ke halaman sendiri agar beranda tetap tajam di jasa digital.
+   - CTA utama ke **WhatsApp pra-isi kirim file STL/3MF/OBJ** (bukan hanya `mailto:`), tetap menyertakan atribusi Wikimedia yang jujur.
 
-## Uji generik
+## Pustaka & Performa
 
-Pola situs agensi umum dihindari:
-- Ganti: gradien ungu-biru dan kartu kaca. Diganti: bed printer gelap dengan satu aksen panas.
-- Ganti: hero "We build digital experiences" dengan blob 3D. Diganti: objek yang benar-benar dicetak dengan logika printer (G-code nyata di HUD).
-
-## Pustaka
-
-Three.js r170 (MIT) dan Lenis 1.3 (MIT), disimpan sebagai salinan lokal di `v3/vendor/`. Situs tetap statis tanpa build.
+- Tetap statis murni tanpa build step (HTML + CSS + ES Modules), kompatibel penuh dengan GitHub Pages.
+- Vendor lokal: Three.js r170 (MIT) + Lenis 1.3 (MIT) di `v3/vendor/`.
+- Shared CSS: `v3/site.css` (token + base + beranda) & `v3/pages.css` (komponen halaman jasa, kartu Framer, pemutar video RunwayML, lightbox, mobile drawer, WA brief builder).
+- Shared JS: `v3/ui.js` (navigasi mobile, filter karya, pemutar video inline/suara + lightbox, generator link WA pra-isi).

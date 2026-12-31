@@ -1,5 +1,6 @@
-// app.js — orkestrasi beranda v3: scroll halus, satu progres p untuk adegan cetak, HUD, teks, reveal.
+// app.js — orkestrasi beranda v3.5: scroll halus, adegan cetak padat, HUD, teks, reveal, dan UI bersama.
 import Lenis from './vendor/lenis.mjs';
+import { initSharedUI } from './ui.js';
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7,10 +8,12 @@ const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+initSharedUI({ manageScroll: false });
+
 // ---------- scroll halus
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, anchors: { offset: 0 } });
+  lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, anchors: { offset: 0 } });
   root.classList.add('lenis');
 }
 
@@ -18,24 +21,17 @@ if (!reduced) {
 const nav = $('[data-nav]');
 let lastY = 0;
 function onNav(y) {
-  nav.classList.toggle('is-solid', y > innerHeight * 0.9);
-  nav.classList.toggle('is-hidden', y > 200 && y > lastY + 2);
-  if (y < lastY - 2) nav.classList.remove('is-hidden');
+  nav.classList.toggle('is-solid', y > innerHeight * 0.45);
+  nav.classList.toggle('is-hidden', y > 220 && y > lastY + 3);
+  if (y < lastY - 3) nav.classList.remove('is-hidden');
   lastY = y;
 }
 
 // ---------- reveal: clip dari bawah, sekali
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-}), { rootMargin: '0px 0px -8% 0px' });
-$$('[data-r]').forEach((el, i) => { el.style.setProperty('--d', `${(i % 4) * 70}ms`); io.observe(el); });
-
-// ---------- video autoplay saat terlihat
-const vio = new IntersectionObserver((es) => es.forEach((e) => {
-  const v = e.target;
-  if (e.isIntersecting && !reduced) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-}), { threshold: 0.35 });
-$$('video[data-autoplay]').forEach((v) => vio.observe(v));
+}), { rootMargin: '0px 0px -6% 0px' });
+$$('[data-r]').forEach((el, i) => { el.style.setProperty('--d', `${(i % 4) * 65}ms`); io.observe(el); });
 
 // ---------- adegan cetak
 const sec = $('[data-cetak]');
@@ -88,7 +84,7 @@ async function initScene() {
   }
 }
 
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' }).observe(sec);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '120px' }).observe(sec);
 addEventListener('pointermove', (e) => {
   tp.x = (e.clientX / innerWidth) * 2 - 1; tp.y = (e.clientY / innerHeight) * 2 - 1;
 }, { passive: true });
@@ -113,11 +109,11 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// pintu tetap bisa diakses tanpa scroll halus: tautan #pintu menuju awal fase pintu
+// tautan #pintu menuju fase 4 pintu
 $$('a[href="#pintu"]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   const top = sec.offsetTop + (sec.offsetHeight - innerHeight) * 0.64;
-  lenis ? lenis.scrollTo(top, { duration: 1.6 }) : scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+  lenis ? lenis.scrollTo(top, { duration: 1.2 }) : scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
 }));
 
 initScene().finally(() => {
