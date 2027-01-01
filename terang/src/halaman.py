@@ -3,7 +3,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 AKAR = Path(__file__).resolve().parent.parent.parent
-WA = "https://wa.me/62895626932545?text="
+WA = "https://wa.me/6285355610162?text="
 def wa(t): return WA + quote(t, safe="")
 LUAR = 'target="_blank" rel="noopener"'
 Z = '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M0 0h24v6.2L10 23.8h14V30H0v-6.2L14 6.2H0z"/></svg>'
@@ -107,7 +107,7 @@ def kontak(judul, ket, chips, l1, l2, contoh, subjek, sapa, alamat=""):
     return f'''<section class="kontak" id="kontak" aria-labelledby="kontak-h">
   <div><h2 id="kontak-h">{judul}</h2><p>{ket}</p>{alamat}
     <p class="langsung"><a href="{wa(sapa)}" {LUAR}>WhatsApp</a><a href="mailto:admin@zullabs.co.id?subject={quote(subjek)}">admin@zullabs.co.id</a><a href="https://www.instagram.com/zullabs.id/" {LUAR}>Instagram</a><a href="https://www.youtube.com/@zullabs" {LUAR}>YouTube</a></p></div>
-  <form action="https://wa.me/62895626932545" target="_blank" data-brief-form data-default-service="{escape(chips[0][1])}">
+  <form action="https://wa.me/6285355610162" target="_blank" data-brief-form data-default-service="{escape(chips[0][1])}">
     <div class="chips" role="group" aria-label="Pilih kebutuhan">{c}</div>
     <label for="nama">{l1}</label><input id="nama" name="nama" type="text" autocomplete="name" />
     <label for="butuh">{l2}</label><textarea id="butuh" name="text" rows="4" aria-describedby="contoh"></textarea>

@@ -1,5 +1,5 @@
 // ui.js — Interaksi bersama semua halaman Zul Labs: mobile drawer, filter karya, pemutar lightbox, brief WA, reveal.
-export const WA_NUMBER = '62895626932545';
+export const WA_NUMBER = '6285355610162';
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
