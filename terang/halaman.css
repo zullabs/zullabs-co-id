@@ -125,6 +125,9 @@ s{font-weight:400;font-size:.5em;letter-spacing:0;opacity:.75}
 .kat{padding:var(--jeda) var(--sela) 0}
 .kat__atas{padding:0 calc(var(--pad) - var(--sela));display:grid;grid-template-columns:1.25fr 1fr;gap:20px clamp(32px,5vw,90px);align-items:end;margin-bottom:clamp(36px,4.5vw,72px)}
 .kat__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,4vw,60px) var(--sela)}
+.kat--peta .kat__grid{grid-template-columns:1fr 1fr}
+.kat__atas .aksi{margin-top:22px}
+.kat__cat{padding:28px calc(var(--pad) - var(--sela)) 0}
 .kat img{width:100%;height:auto;border-radius:var(--r)}
 .kat article>div{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 8px 0 6px}
 .kat h3{font-size:clamp(22px,1.9vw,30px);letter-spacing:-.025em}
